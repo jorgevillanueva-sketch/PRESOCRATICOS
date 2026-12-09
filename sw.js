@@ -1,6 +1,6 @@
 /* Service worker: permite usar ARJÉ sin conexión. Cambia VERSION al actualizar. */
-const VERSION = "arje-v1.1.0";
-const ARCHIVOS = ["./", "index.html", "styles.css", "app.js", "data.js", "config.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
+const VERSION = "arje-v2.0.0";
+const ARCHIVOS = ["./", "index.html", "styles.css", "app.js", "data.js", "chats.js", "fonts/fredoka-latin.woff2", "config.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k))))); self.clients.claim(); });
 self.addEventListener("fetch", e => {
