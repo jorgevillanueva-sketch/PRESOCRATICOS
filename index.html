@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARJÉ · Presocráticos</title>
+<meta name="claude:search" content="App educativa gamificada para aprender los filósofos presocráticos: ruta de 14 estaciones con fichas, fragmentos Diels-Kranz y retos, juegos como ¿Quién lo dijo?, duelo Heráclito vs. Parménides, Aquiles y la tortuga y examen final con certificado. Estilo cielo nocturno griego con dorado. Incluye panel docente con trazabilidad del progreso.">
+<meta name="description" content="Aprende los filósofos presocráticos jugando: ruta, fragmentos, retos y juegos.">
+<meta name="theme-color" content="#14213d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="estrellas" aria-hidden="true"></div>
+<header class="barra">
+  <button class="logo" onclick="ir('#/')" aria-label="Inicio"><span class="logo-a">Α</span> ARJÉ</button>
+  <div class="barra-xp" id="barraXP"></div>
+</header>
+<main id="app" tabindex="-1"></main>
+<nav class="tabbar" id="tabbar">
+  <button data-r="#/" onclick="ir('#/')"><span>🏛️</span>Inicio</button>
+  <button data-r="#/ruta" onclick="ir('#/ruta')"><span>🧭</span>Ruta</button>
+  <button data-r="#/juegos" onclick="ir('#/juegos')"><span>🎲</span>Juegos</button>
+  <button data-r="#/logros" onclick="ir('#/logros')"><span>🏆</span>Logros</button>
+  <button data-r="#/perfil" onclick="ir('#/perfil')"><span>👤</span>Perfil</button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="confeti" aria-hidden="true"></canvas>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
