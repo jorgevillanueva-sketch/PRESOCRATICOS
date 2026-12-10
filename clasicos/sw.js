@@ -1,5 +1,5 @@
 /* Service worker de PAIDEÍA: permite usarla sin conexión. Cambia VERSION al actualizar. */
-const VERSION = "paideia-v1.0.0";
+const VERSION = "paideia-v1.0.1";
 const ARCHIVOS = ["./", "index.html", "styles.css", "app.js", "data.js", "chats.js", "config.js", "manifest.webmanifest",
   "fonts/fredoka-latin.woff2", "fonts/cinzel-latin.woff2", "fonts/cinzel-latinext.woff2", "fonts/didot-greekext.woff2", "fonts/didot-greek.woff2", "fonts/didot-latin.woff2",
   "icons/icon-192.png", "icons/icon-512.png"];

@@ -202,6 +202,7 @@ function pintarBarra() {
 }
 function render() {
   try { speechSynthesis.cancel(); } catch { }
+  document.body.classList.remove("sin-scroll"); G.abierta = -1; const hz0 = $("#hoja"); if (hz0) hz0.innerHTML = "";
   const partes = (location.hash || "#/").slice(2).split("/");
   const r = partes[0] || "";
   document.querySelectorAll(".tabbar button").forEach(b => b.classList.toggle("activo", b.dataset.r === "#/" + r || (r === "" && b.dataset.r === "#/")));
@@ -483,6 +484,7 @@ const JUEGOS = [
   { id: "causas", e: "🔎", n: "Las cuatro causas", d: "De la estatua de bronce a tu celular." },
   { id: "silogismos", e: "🧩", n: "Fábrica de silogismos", d: "¿Válido o inválido? Cuidado con las trampas." },
   { id: "medio", e: "⚖️", n: "El justo medio", d: "Encuentra la virtud entre dos vicios." },
+  { id: "vocab", e: "Ω", n: "Reto de vocabulario griego", d: "¿Qué significa psychḗ? ¿Y eudaimonía? 10 palabras, 25 segundos." },
   { id: "cronos", e: "⏳", n: "Cronos", d: "Ordena los grandes momentos de Atenas." },
   { id: "oraculo", e: "📜", n: "Examen del Oráculo", d: "15 preguntas. Con 80 % ganas tu certificado." }
 ];
@@ -503,7 +505,7 @@ function resultadoJuego(id, pct, extra = "", esPuntos = false) {
 function vistaJuego(id) {
   const j = JUEGOS.find(x => x.id === id); if (!j) return ir("#/juegos");
   pinta(`<button class="btn peq sec no-print" onclick="ir('#/juegos')">← Juegos</button><h1 class="titulo peq">${j.e} ${j.n}</h1><div id="zona"></div>`);
-  ({ arena: jArena, quien: jQuien, elenchos: jElenchos, caverna: jCaverna, linea: jLinea, auriga: jAuriga, causas: jCausas, silogismos: jSilogismos, medio: jMedio, cronos: jCronos, oraculo: jOraculo })[id]($("#zona"));
+  ({ arena: jArena, quien: jQuien, elenchos: jElenchos, caverna: jCaverna, linea: jLinea, auriga: jAuriga, causas: jCausas, silogismos: jSilogismos, medio: jMedio, vocab: jVocab, cronos: jCronos, oraculo: jOraculo })[id]($("#zona"));
 }
 const todasPreguntas = () => PARADAS.flatMap(p => p.quiz.map(q => ({ ...q, e: `${q.e} (${p.quien})` })));
 function jArena(z) {
@@ -780,11 +782,63 @@ function vistaDiario() {
 
 /* --------------------------- glosario griego --------------------------- */
 const ALFABETO = [["Α α", "alfa", "a"], ["Β β", "beta", "b"], ["Γ γ", "gamma", "g"], ["Δ δ", "delta", "d"], ["Ε ε", "épsilon", "e"], ["Ζ ζ", "dseta", "z"], ["Η η", "eta", "ē"], ["Θ θ", "theta", "th"], ["Ι ι", "iota", "i"], ["Κ κ", "kappa", "k"], ["Λ λ", "lambda", "l"], ["Μ μ", "mi", "m"], ["Ν ν", "ni", "n"], ["Ξ ξ", "xi", "x"], ["Ο ο", "ómicron", "o"], ["Π π", "pi", "p"], ["Ρ ρ", "rho", "r"], ["Σ σ ς", "sigma", "s"], ["Τ τ", "tau", "t"], ["Υ υ", "ípsilon", "y"], ["Φ φ", "phi", "ph"], ["Χ χ", "khi", "kh"], ["Ψ ψ", "psi", "ps"], ["Ω ω", "omega", "ō"]];
-const GLOSARIO = [["ἀρετή", "aretḗ", "virtud, excelencia"], ["ψυχή", "psychḗ", "alma"], ["λόγος", "lógos", "palabra, razón, argumento"], ["ἰδέα / εἶδος", "idéa / eîdos", "Idea, Forma"], ["ἔλεγχος", "élenchos", "refutación"], ["ἀπορία", "aporía", "callejón sin salida"], ["εἰρωνεία", "eirōneía", "ironía, fingir ignorancia"], ["ἀνάμνησις", "anámnēsis", "reminiscencia"], ["δόξα", "dóxa", "opinión"], ["ἐπιστήμη", "epistḗmē", "ciencia, conocimiento firme"], ["πόλις", "pólis", "ciudad-Estado"], ["παιδεία", "paideía", "educación, formación"], ["οὐσία", "ousía", "sustancia, esencia"], ["ὕλη", "hýlē", "materia"], ["μορφή", "morphḗ", "forma"], ["δύναμις", "dýnamis", "potencia"], ["ἐνέργεια", "enérgeia", "acto"], ["τέλος", "télos", "fin, finalidad"], ["εὐδαιμονία", "eudaimonía", "felicidad, vida plena"], ["φρόνησις", "phrónēsis", "prudencia"], ["μεσότης", "mesótēs", "término medio"], ["φιλία", "philía", "amistad"], ["κάθαρσις", "kátharsis", "purificación"], ["φιλοσοφία", "philosophía", "amor a la sabiduría"]];
+const QUIEN_G = { socrates: ["Sócrates", "var(--terracota)"], platon: ["Platón", "var(--azul)"], aristoteles: ["Aristóteles", "var(--verde)"], todos: ["Los tres", "var(--oro)"] };
+let G = { filtro: "", busca: "", abierta: -1 };
+const aprendidas = () => (E.glosario ||= {});
+function glosarioFiltrado() {
+  const b = G.busca.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const n = (x) => String(x).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  return GLOSARIO.map((w, i) => ({ w, i })).filter(({ w }) => (!G.filtro || w.quien === G.filtro) && (!b || n(`${w.g} ${w.t} ${w.lit} ${w.def} ${w.deriv.join(" ")}`).includes(b)));
+}
 function vistaGlosario() {
-  pinta(`<h1 class="titulo peq">Ω Glosario griego</h1><p class="muted">Las palabras que pensaron el mundo. Toca una para escucharla (pronunciación moderna).</p>
-  <div class="glosario">${GLOSARIO.map(([g, t, s]) => `<button class="papiro mini click" onclick='leer(${JSON.stringify(g.split(" /")[0])},"el")'><div class="griego">${g}</div><div class="translit">${t}</div><div>${s}</div></button>`).join("")}</div>
-  <h2>El alfabeto</h2><p class="muted">Transliteración académica: ē = eta, ō = omega; el espíritu áspero (ʽ) se escribe «h».</p><div class="alfabeto">${ALFABETO.map(([l, n, t]) => `<div><b class="griego">${l}</b><small>${n} · ${t}</small></div>`).join("")}</div>`);
+  const total = GLOSARIO.length, ya = GLOSARIO.filter(w => aprendidas()[w.t]).length, pct = Math.round(ya / total * 100);
+  pinta(`<div class="glos-hero"><div><h1 class="titulo peq">Ω Glosario griego</h1><p class="muted">30 palabras que pensaron el mundo. <b>Toca un óstracon</b> para descubrir qué significa, cómo se lee y por qué importa. No necesitas saber griego: ¡para eso está!</p></div>
+  <div class="anillo" style="--p:${pct}"><b>${ya}</b><small>de ${total}<br>aprendidas</small></div></div>
+  <div class="glos-barra"><input id="gBusca" type="search" placeholder="🔎 Busca: alma, felicidad, psicología…" value="${esc(G.busca)}" aria-label="Buscar en el glosario">
+  <div class="filtros">${[["", "Todas"], ["socrates", "Sócrates"], ["platon", "Platón"], ["aristoteles", "Aristóteles"], ["todos", "Los tres"]].map(([k, n]) => `<button class="${G.filtro === k ? "on" : ""}" data-f="${k}" style="--c:${k ? QUIEN_G[k][1] : "var(--oro)"}">${n}</button>`).join("")}</div></div>
+  <div class="ostraka" id="ostraka"></div>
+  <button class="btn rojo full" style="margin-top:16px" onclick="ir('#/j/vocab')">🎯 Pon a prueba tu vocabulario griego</button>
+  <details class="card alfa"><summary><b>🔤 El alfabeto griego</b> <span class="muted">(toca para abrir)</span></summary><p class="muted">Transliteración académica: ē = eta (e larga), ō = omega (o larga); el espíritu áspero (῾) se escribe «h». La χ suena como nuestra «j»; la θ, como la «th» inglesa de <i>think</i>.</p><div class="alfabeto">${ALFABETO.map(([l, n, t]) => `<div><b class="griego">${l}</b><small>${n} · ${t}</small></div>`).join("")}</div></details>`);
+  pintarOstraka();
+  $("#gBusca").oninput = (e) => { G.busca = e.target.value; pintarOstraka(); };
+  document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { G.filtro = b.dataset.f; document.querySelectorAll("[data-f]").forEach(x => x.classList.toggle("on", x === b)); pintarOstraka(); });
+}
+function pintarOstraka() {
+  const L = glosarioFiltrado(), z = $("#ostraka"); if (!z) return;
+  z.innerHTML = L.map(({ w, i }) => `<button class="ostracon f${i % 5} ${aprendidas()[w.t] ? "ya" : ""}" style="--c:${QUIEN_G[w.quien][1]};--d:${(i % 7) * 40}ms" onclick="abrirPalabra(${i})" aria-label="${esc(w.t)}: ${esc(w.lit)}"><span class="pt"></span><span class="griego">${esc(w.g)}</span><span class="tr">${esc(w.t)}</span>${aprendidas()[w.t] ? `<span class="visto">✓</span>` : ""}</button>`).join("") || `<p class="muted" style="grid-column:1/-1;text-align:center">No encontré esa palabra. Prueba con otra 🤔</p>`;
+}
+function abrirPalabra(i) {
+  const L = glosarioFiltrado().map(x => x.i), w = GLOSARIO[i]; G.abierta = i;
+  const pos = L.indexOf(i), ant = L[pos - 1], sig = L[pos + 1], [qn, qc] = QUIEN_G[w.quien];
+  const silabas = w.lee.split(" · ").map(p => p.split("-").map(s => `<span class="${s === s.toUpperCase() && /[A-ZÁÉÍÓÚ]/.test(s) ? "ton" : ""}">${esc(s.toLowerCase())}</span>`).join("")).join(`<span class="sep">·</span>`);
+  let hz = $("#hoja"); if (!hz) { hz = document.createElement("div"); hz.id = "hoja"; document.body.appendChild(hz); }
+  hz.innerHTML = `<div class="velo" onclick="cerrarPalabra()"></div><div class="hoja" role="dialog" aria-modal="true" aria-label="${esc(w.t)}" style="--c:${qc}">
+  <div class="hoja-top"><button class="cerrar" onclick="cerrarPalabra()" aria-label="Cerrar">✕</button><span class="chip osc">${esc(qn)}</span>
+  <div class="griego grande">${esc(w.g)}</div><div class="translit">${esc(w.t)}</div><button class="btn peq oscuro" onclick='leer(${JSON.stringify(w.g.split(" · ")[0])},"el")'>🔊 Oír en griego</button></div>
+  <div class="hoja-cuerpo">
+   <div class="bloque"><span class="ic">🗣️</span><div><h4>Se lee más o menos así</h4><div class="silabas">${silabas}</div><small class="muted">La sílaba resaltada lleva el acento.</small></div></div>
+   <div class="bloque"><span class="ic">📖</span><div><h4>Significa literalmente</h4><p class="lit">${esc(w.lit)}</p></div></div>
+   <div class="bloque destaca"><span class="ic">🧠</span><div><h4>En filosofía</h4><p>${esc(w.def)}</p><small class="ref">📜 ${esc(w.ref)}</small></div></div>
+   <div class="bloque"><span class="ic">📱</span><div><h4>Míralo en tu vida</h4><p>${esc(w.hoy)}</p></div></div>
+   ${w.deriv.length ? `<div class="bloque"><span class="ic">🌱</span><div><h4>Palabras del español que vienen de aquí</h4><div class="hijas">${w.deriv.map(d => `<span>${esc(d)}</span>`).join("")}</div></div></div>` : ""}
+  </div>
+  <div class="hoja-pie"><button class="btn sec peq" ${ant === undefined ? "disabled" : `onclick="abrirPalabra(${ant})"`} aria-label="Palabra anterior">◀</button>
+  <button class="btn ${aprendidas()[w.t] ? "sec" : "verde"}" style="flex:1" onclick="aprenderPalabra(${i})">${aprendidas()[w.t] ? "✓ Ya la aprendiste" : "✓ ¡Ya la aprendí!"}</button>
+  <button class="btn sec peq" ${sig === undefined ? "disabled" : `onclick="abrirPalabra(${sig})"`} aria-label="Palabra siguiente">▶</button></div></div>`;
+  document.body.classList.add("sin-scroll"); sfx("msg");
+  registrar("glosario", w.t, "Abrió la palabra");
+}
+function cerrarPalabra() { const h = $("#hoja"); if (!h) return; h.innerHTML = ""; G.abierta = -1; document.body.classList.remove("sin-scroll"); pintarOstraka(); const ya = GLOSARIO.filter(w => aprendidas()[w.t]).length, a = $(".anillo"); if (a) { a.style.setProperty("--p", Math.round(ya / GLOSARIO.length * 100)); a.querySelector("b").textContent = ya; } }
+function aprenderPalabra(i) {
+  const w = GLOSARIO[i];
+  if (!aprendidas()[w.t]) { aprendidas()[w.t] = new Date().toISOString(); guardar(); sumarXP(3, `Aprendiste «${w.t}»`); sfx("ok"); if (GLOSARIO.every(x => aprendidas()[x.t])) darInsignia("lexico"); }
+  const L = glosarioFiltrado().map(x => x.i), sig = L[L.indexOf(i) + 1];
+  if (sig !== undefined && !aprendidas()[GLOSARIO[sig].t]) abrirPalabra(sig); else abrirPalabra(i);
+}
+document.addEventListener("keydown", (e) => { if (G.abierta < 0 || !$("#hoja .hoja")) return; if (e.key === "Escape") cerrarPalabra(); const L = glosarioFiltrado().map(x => x.i), p = L.indexOf(G.abierta); if (e.key === "ArrowRight" && L[p + 1] !== undefined) abrirPalabra(L[p + 1]); if (e.key === "ArrowLeft" && L[p - 1] !== undefined) abrirPalabra(L[p - 1]); });
+function jVocab(z) {
+  const ps = barajar(GLOSARIO).slice(0, 10).map(w => ({ html: true, txt: w.t, p: `<div class="griego" style="font-size:1.8rem">${esc(w.g)}</div><div class="translit">${esc(w.t)}</div><div style="font-size:1rem;margin-top:6px">¿Qué significa?</div>`, o: [w.lit, ...barajar(GLOSARIO.filter(x => x !== w)).slice(0, 3).map(x => x.lit)], r: 0, e: w.def }));
+  quiz(z, ps, { titulo: "Vocabulario", item: "vocab", tiempo: 25, alTerminar: (ac, t) => resultadoJuego("vocab", Math.round(ac / t * 100), `<p><a class="btn sec" href="#/griego">Repasar el glosario Ω</a></p>`) });
 }
 
 /* -------------------------------- mapa -------------------------------- */
@@ -910,7 +964,7 @@ async function verEstudiante(id) {
   try {
     const j = await (await fetch(`${urlRegistro()}?accion=estudiante&app=${APP}&id=${encodeURIComponent(id)}&clave=${encodeURIComponent(claveProfe())}`)).json();
     const ev = (j.eventos || []).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
-    const et = { registro: "📝 Registro", chat: "💬 Chat", ficha: "📜 Historias", griego: "Ω Griego", video: "🎬 Video", respuesta: "❓ Respuesta", reto: "⚔️ Reto", juego: "🎲 Juego", reflexion: "🖋️ Reflexión", insignia: "🏅 Insignia", nivel: "⬆️ Nivel", tiempo: "⏱️ Tiempo", ingreso: "🔥 Ingreso", mapa: "🗺️ Mapa", perfil: "✏️ Perfil" };
+    const et = { glosario: "Ω Glosario", registro: "📝 Registro", chat: "💬 Chat", ficha: "📜 Historias", griego: "Ω Griego", video: "🎬 Video", respuesta: "❓ Respuesta", reto: "⚔️ Reto", juego: "🎲 Juego", reflexion: "🖋️ Reflexión", insignia: "🏅 Insignia", nivel: "⬆️ Nivel", tiempo: "⏱️ Tiempo", ingreso: "🔥 Ingreso", mapa: "🗺️ Mapa", perfil: "✏️ Perfil" };
     const z = $("#det"); if (!z) return;
     z.innerHTML = `<div class="card"><h3>🖋️ Reflexiones</h3>${ev.filter(e => e.tipo === "reflexion").map(e => `<div style="margin:10px 0;border-left:3px solid var(--oro);padding-left:10px"><span class="muted">${new Date(e.fecha).toLocaleString("es-CO")} · ${esc(NOMBRE_ITEM(e.item))}</span><p>${esc(e.detalle)}</p></div>`).join("") || `<p class="muted">Sin reflexiones.</p>`}</div>
     <div class="card"><h3>🧾 Trazabilidad (últimos ${ev.length} registros)</h3><div class="scroll-x"><table class="tabla"><tr><th>Fecha</th><th>Acción</th><th>Detalle</th><th></th></tr>
