@@ -1,8 +1,18 @@
 /**
- * ARJÉ · Registro automático de progreso (Google Apps Script independiente)
- * Guarda cada acción de los estudiantes en la hoja "ARJÉ – Registro de estudiantes"
+ * ARJÉ + PAIDEÍA · Registro automático de progreso (Google Apps Script independiente)
+ * VERSIÓN 3. Guarda cada acción de los estudiantes en la hoja "ARJÉ – Registro de estudiantes"
  * del Drive del docente y entrega los datos al Panel del profe (solo con la clave).
+ * - ARJÉ (presocráticos) usa las pestañas "Eventos" y "Resumen" (igual que antes).
+ * - PAIDEÍA (Sócrates, Platón y Aristóteles) usa "PAIDEÍA – Eventos" y "PAIDEÍA – Resumen".
+ * Misma clave del profe para las dos apps.
  */
+
+const VERSION_CARTERO = 3;
+/** Pestañas y prefijo del ranking de cada app. */
+function conf_(app) {
+  if (app === 'paideia') return { eventos: 'PAIDEÍA – Eventos', resumen: 'PAIDEÍA – Resumen', rk: 'rkp_' };
+  return { eventos: 'Eventos', resumen: 'Resumen', rk: 'rk_' };
+}
 
 const ID_HOJA = 'PEGUE-AQUI-EL-ID-DE-SU-HOJA';
 const CLAVE_MASTER = 'CAMBIE-ESTA-CLAVE';
@@ -28,20 +38,21 @@ function hoja_(nombre, encabezados) {
 
 /** Prepara la hoja. Se ejecuta sola la primera vez; también puede ejecutarse a mano. */
 function configurar() {
-  hoja_('Eventos', COLUMNAS);
-  hoja_('Resumen', ['nombre', 'apodo', 'grado', 'grupo', 'codigo', 'xp', 'nivel', 'estaciones superadas',
-    'respuestas', 'aciertos', '% aciertos', 'reflexiones', 'minutos', 'primer ingreso', 'último ingreso', 'estudianteId']);
+  ['arje', 'paideia'].forEach(a => { hoja_(conf_(a).eventos, COLUMNAS); hoja_(conf_(a).resumen, ENC_RESUMEN); });
   const h1 = libro_().getSheetByName('Hoja 1') || libro_().getSheetByName('Sheet1');
   if (h1 && libro_().getSheets().length > 2 && h1.getLastRow() === 0) libro_().deleteSheet(h1);
   return 'ok';
 }
+const ENC_RESUMEN = ['nombre', 'apodo', 'grado', 'grupo', 'codigo', 'xp', 'nivel', 'estaciones superadas',
+    'respuestas', 'aciertos', '% aciertos', 'reflexiones', 'minutos', 'primer ingreso', 'último ingreso', 'estudianteId'];
 
 /** Recibe los registros que envía la app de cada estudiante. */
 function doPost(e) {
   try {
     const datos = JSON.parse(e.postData.contents);
     const eventos = (datos.eventos || []).slice(0, 200);
-    const h = hoja_('Eventos', COLUMNAS);
+    const C = conf_(datos.app);
+    const h = hoja_(C.eventos, COLUMNAS);
     const ahora = new Date();
     const filas = eventos.filter(ev => ev && ev.id && ev.estudianteId)
       .map(ev => COLUMNAS.map(c => c === 'recibido' ? ahora : limpiar_(ev[c])));
@@ -50,7 +61,7 @@ function doPost(e) {
       lock.waitLock(25000);
       try {
         h.getRange(h.getLastRow() + 1, 1, filas.length, COLUMNAS.length).setValues(filas);
-        actualizarRanking_(eventos);
+        actualizarRanking_(eventos, C.rk);
       } finally { lock.releaseLock(); }
     }
     return json_({ ok: true, guardados: filas.length });
@@ -62,25 +73,27 @@ function doPost(e) {
 /** Panel del profe (con clave) y ranking por apodos (sin datos personales). */
 function doGet(e) {
   const p = (e && e.parameter) || {};
-  if (p.accion === 'ranking') return json_({ ok: true, ranking: ranking_(p.grupo || '') });
+  const C = conf_(p.app);
+  if (p.accion === 'version') return json_({ ok: true, version: VERSION_CARTERO, apps: ['arje', 'paideia'] });
+  if (p.accion === 'ranking') return json_({ ok: true, ranking: ranking_(p.grupo || '', C.rk) });
   if (p.clave !== CLAVE_MASTER) return json_({ ok: false, error: 'Clave incorrecta' });
   if (p.accion === 'ping') return json_({ ok: true });
-  if (p.accion === 'estudiante') return json_({ ok: true, eventos: eventosDe_(p.id || '') });
-  const r = calcular_();
-  escribirResumen_(r.estudiantes);
+  if (p.accion === 'estudiante') return json_({ ok: true, eventos: eventosDe_(p.id || '', C.eventos) });
+  const r = calcular_(C.eventos);
+  escribirResumen_(r.estudiantes, C.resumen);
   return json_({ ok: true, estudiantes: r.estudiantes, filosofos: r.filosofos, preguntas: r.preguntas, total: r.total, actualizado: new Date().toISOString() });
 }
 
-function filas_() {
-  const h = hoja_('Eventos', COLUMNAS);
+function filas_(pestana) {
+  const h = hoja_(pestana || 'Eventos', COLUMNAS);
   const n = h.getLastRow() - 1;
   return n > 0 ? h.getRange(2, 1, n, COLUMNAS.length).getValues() : [];
 }
 
-function calcular_() {
+function calcular_(pestana) {
   const I = {}; COLUMNAS.forEach((c, i) => I[c] = i);
   const vistos = {}, est = {}, fil = {}, pre = {};
-  const v = filas_();
+  const v = filas_(pestana);
   v.forEach(r => {
     const idEv = r[I.id]; if (vistos[idEv]) return; vistos[idEv] = 1;
     const id = String(r[I.estudianteId]);
@@ -110,8 +123,8 @@ function calcular_() {
   return { estudiantes: estudiantes, filosofos: fil, preguntas: preguntas, total: Object.keys(vistos).length };
 }
 
-function escribirResumen_(lista) {
-  const h = hoja_('Resumen', []);
+function escribirResumen_(lista, pestana) {
+  const h = hoja_(pestana || 'Resumen', ENC_RESUMEN);
   if (h.getLastRow() > 1) h.getRange(2, 1, h.getLastRow() - 1, Math.max(16, h.getLastColumn())).clearContent();
   const filas = lista.sort((a, b) => (a.grupo + a.nombre).localeCompare(b.grupo + b.nombre)).map(s =>
     [s.nombre, s.apodo, s.grado, s.grupo, s.codigo, s.xp, s.nivel, s.estaciones.length, s.resp, s.ok,
@@ -119,9 +132,9 @@ function escribirResumen_(lista) {
   if (filas.length) h.getRange(2, 1, filas.length, 16).setValues(filas);
 }
 
-function eventosDe_(id) {
+function eventosDe_(id, pestana) {
   if (!id) return [];
-  const h = hoja_('Eventos', COLUMNAS);
+  const h = hoja_(pestana || 'Eventos', COLUMNAS);
   const celdas = h.getRange(2, 3, Math.max(1, h.getLastRow() - 1), 1).createTextFinder(id).matchEntireCell(true).findAll();
   return celdas.slice(-400).map(c => {
     const r = h.getRange(c.getRow(), 1, 1, COLUMNAS.length).getValues()[0];
@@ -132,28 +145,30 @@ function eventosDe_(id) {
 
 /** Ranking: solo apodo, grupo y XP. Se guarda por grupo en las propiedades del script,
  *  así no hay que leer toda la hoja cada vez (rápido aunque haya 300 estudiantes). */
-function actualizarRanking_(eventos) {
+function actualizarRanking_(eventos, pref) {
+  pref = pref || 'rk_';
   const props = PropertiesService.getScriptProperties();
   const cambios = {};
   eventos.forEach(ev => {
     if (!ev || !ev.estudianteId) return;
     const g = String(ev.grupo || '').slice(0, 20), xp = Number(ev.xpTotal) || 0;
-    const t = cambios[g] || (cambios[g] = JSON.parse(props.getProperty('rk_' + g) || '{}'));
+    const t = cambios[g] || (cambios[g] = JSON.parse(props.getProperty(pref + g) || '{}'));
     const prev = t[ev.estudianteId];
     if (!prev || xp >= prev[1]) t[ev.estudianteId] = [String(ev.apodo || 'Anónimo').slice(0, 20), xp];
   });
-  Object.keys(cambios).forEach(g => props.setProperty('rk_' + g, JSON.stringify(cambios[g])));
+  Object.keys(cambios).forEach(g => props.setProperty(pref + g, JSON.stringify(cambios[g])));
 }
 
-function ranking_(grupo) {
+function ranking_(grupo, pref) {
+  pref = pref || 'rk_';
   const cache = CacheService.getScriptCache();
-  const clave = 'rk2_' + grupo;
+  const clave = 'rk3_' + pref + grupo;
   const c = cache.get(clave); if (c) return JSON.parse(c);
   const todas = PropertiesService.getScriptProperties().getProperties();
   const lista = [];
   Object.keys(todas).forEach(k => {
-    if (k.indexOf('rk_') !== 0) return;
-    const g = k.slice(3); if (grupo && g !== grupo) return;
+    if (k.indexOf(pref) !== 0) return;
+    const g = k.slice(pref.length); if (grupo && g !== grupo) return;
     const t = JSON.parse(todas[k]);
     Object.keys(t).forEach(id => lista.push({ apodo: t[id][0], grupo: g, xp: t[id][1] }));
   });
@@ -165,9 +180,12 @@ function ranking_(grupo) {
 /** Por si hiciera falta: reconstruye el ranking leyendo toda la hoja (ejecutar a mano). */
 function reconstruirRanking() {
   const props = PropertiesService.getScriptProperties();
-  Object.keys(props.getProperties()).forEach(k => { if (k.indexOf('rk_') === 0) props.deleteProperty(k); });
-  const ev = filas_().map(r => { const o = {}; COLUMNAS.forEach((c, i) => o[c] = r[i]); return o; });
-  for (let i = 0; i < ev.length; i += 5000) actualizarRanking_(ev.slice(i, i + 5000));
+  ['arje', 'paideia'].forEach(a => {
+    const C = conf_(a);
+    Object.keys(props.getProperties()).forEach(k => { if (k.indexOf(C.rk) === 0) props.deleteProperty(k); });
+    const ev = filas_(C.eventos).map(r => { const o = {}; COLUMNAS.forEach((c, i) => o[c] = r[i]); return o; });
+    for (let i = 0; i < ev.length; i += 5000) actualizarRanking_(ev.slice(i, i + 5000), C.rk);
+  });
   return 'ok';
 }
 
