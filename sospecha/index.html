@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SOSPECHA · Los maestros de la sospecha</title>
+<meta name="claude:search" content="App educativa gamificada sobre los maestros de la sospecha y sus vecinos: Schopenhauer (voluntad, pesimismo, compasión), Kierkegaard (estadios de la existencia, angustia), Feuerbach (crítica de la religión), Marx (alienación, materialismo histórico, lucha de clases), Flora Tristán (Unión obrera y feminismo), Nietzsche (Apolo y Dioniso, la muerte de Dios, genealogía de la moral, superhombre y eterno retorno) y Freud (inconsciente, ello, yo y superyó, el malestar en la cultura). 15 expedientes con interrogatorios, textos en alemán con su cita y juegos como ¿Quién es el sospechoso? y ¿Ello, yo o superyó? Estética de tablero de detective con corcho e hilo rojo.">
+<meta name="description" content="Aprende a Kant jugando: Ilustración, razón pura, imperativo categórico, dignidad, belleza y paz perpetua, con chats, alemán, juegos y retos.">
+<meta name="theme-color" content="#e9dfcb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/work-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anton-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="tema.css">
+</head>
+<body>
+<div id="fondo" aria-hidden="true"></div>
+<header class="barra">
+  <button class="yo" id="yo" onclick="ir('#/perfil')" aria-label="Mi perfil"></button>
+  <button class="icono" id="btnSfx" onclick="alternar('sfx')" aria-label="Efectos de sonido">🔊</button>
+  <button class="icono" id="btnMusica" onclick="alternar('musica')" aria-label="Música: minueto de Königsberg">🎹</button>
+</header>
+<main id="app" tabindex="-1"></main>
+<nav class="tabbar" id="tabbar">
+  <button data-r="#/" onclick="ir('#/')"><span>🕵️</span>Inicio</button>
+  <button data-r="#/ruta" onclick="ir('#/ruta')"><span>🗂️</span>Expedientes</button>
+  <button data-r="#/juegos" onclick="ir('#/juegos')"><span>🎲</span>Juegos</button>
+  <button data-r="#/ranking" onclick="ir('#/ranking')"><span>🏆</span>Ranking</button>
+  <button data-r="#/logros" onclick="ir('#/logros')"><span>🏅</span>Logros</button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="confeti" aria-hidden="true"></canvas>
+<script src="config.js"></script>
+<script src="../serie.js"></script>
+<script src="tema.js"></script>
+<script src="data.js"></script>
+<script src="chats.js"></script>
+<script src="juegos.js"></script>
+<script src="motor.js"></script>
+</body>
+</html>
