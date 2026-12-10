@@ -1,0 +1,167 @@
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-italic-400-latin-ext.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-italic-400-latin.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-normal-400-latin-ext.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-normal-400-latin.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-normal-700-latin-ext.woff2) format("woff2");font-style:normal;font-weight:700;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-normal-700-latin.woff2) format("woff2");font-style:normal;font-weight:700;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-italic-500-latin-ext.woff2) format("woff2");font-style:italic;font-weight:500;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-italic-500-latin.woff2) format("woff2");font-style:italic;font-weight:500;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-normal-500-latin-ext.woff2) format("woff2");font-style:normal;font-weight:500 700;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-normal-500-latin.woff2) format("woff2");font-style:normal;font-weight:500 700;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Kalam";src:url(fonts/kalam-normal-400-latin-ext.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Kalam";src:url(fonts/kalam-normal-400-latin.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Kalam";src:url(fonts/kalam-normal-700-latin-ext.woff2) format("woff2");font-style:normal;font-weight:700;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Kalam";src:url(fonts/kalam-normal-700-latin.woff2) format("woff2");font-style:normal;font-weight:700;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* COGITO — identidad visual: «la pizarra del siglo XVII».
+   VOZ: clara, demostrativa, con humor de profe de matemáticas.
+   IDEA: pizarra verde con polvo de tiza; cuadrícula de geómetra; un plano cartesiano
+         donde las estaciones son puntos de una espiral; tarjetas con borde de tiza
+         dibujado a mano; teoremas como encabezados (Q. E. D.).
+   COLOR: verde pizarra, tiza blanca; tizas de color: amarillo (Descartes), rosa (objeciones),
+         verde menta (Spinoza) y azul cielo (Leibniz).
+   TIPO: Kalam (letra a mano, como tiza) para títulos; Atkinson Hyperlegible para leer
+         (diseñada para máxima legibilidad); Cormorant Garamond para los originales del XVII. */
+:root{
+  --bg:#22332c; --bg2:#1b2a24; --card:#2a3d35; --card2:#31473e; --linea:#4d6359;
+  --acento:#ffd166; --acento2:#7cb8ff; --acento3:#ef6f8c; --texto:#f4f1e8; --suave:#c3cfc8; --ok:#7bdcb5; --mal:#ef6f8c;
+  --btn-txt:#1b2a24; --btn-sombra:rgba(0,0,0,.35); --r:10px; --rb:10px;
+  --tiza:#f4f1e8; --amarillo:#ffd166; --rosa:#ef6f8c; --menta:#7bdcb5; --cielo:#7cb8ff;
+  --f:"Atkinson Hyperlegible",system-ui,sans-serif; --tit:"Kalam","Comic Sans MS",cursive; --orig:"Cormorant Garamond",Georgia,serif;
+  --barra-bg:rgba(27,42,36,.94); --tab-bg:rgba(27,42,36,.97);
+  color-scheme:dark;
+}
+html,body{background:var(--bg);font-size:17.5px}
+body{color:var(--texto);background:
+  radial-gradient(900px 500px at 20% -10%,rgba(255,255,255,.07),transparent 70%),
+  radial-gradient(700px 400px at 100% 110%,rgba(255,255,255,.05),transparent 70%),var(--bg)}
+/* Cuadrícula de geómetra y polvo de tiza */
+#fondo{overflow:hidden;background:
+  linear-gradient(rgba(244,241,232,.045) 1px,transparent 1px) 0 0/28px 28px,
+  linear-gradient(90deg,rgba(244,241,232,.045) 1px,transparent 1px) 0 0/28px 28px}
+#fondo::after{content:"";position:absolute;inset:0;opacity:.35;background:
+  radial-gradient(circle at 12% 22%,rgba(255,255,255,.08) 0 1px,transparent 2px) 0 0/37px 41px,
+  radial-gradient(circle at 70% 60%,rgba(255,255,255,.06) 0 1px,transparent 2px) 0 0/53px 47px}
+.titulo{font-family:var(--tit);font-weight:700;letter-spacing:.04em;color:var(--tiza);text-shadow:0 0 1px rgba(255,255,255,.4)}
+.titulo.peq{font-size:clamp(1.4rem,6vw,2rem)}
+h1,h2,h3{font-family:var(--tit);font-weight:700;color:var(--tiza)} h2{font-size:1.4rem} h3{font-size:1.12rem}
+.hero-orig{font-family:var(--orig);font-style:italic;color:var(--amarillo);font-size:1.5rem}
+.muted{color:var(--suave)}
+a{color:var(--cielo)}
+.l-la,.l-fr{font-family:var(--orig)}
+/* Barra superior y pestañas: el borde de madera de la pizarra */
+.barra{border-bottom:5px solid #7a5a3a;box-shadow:0 2px 0 #4f3a25}
+.yo .av{background:var(--amarillo);color:#1b2a24;border:2px solid var(--tiza);border-radius:50%;font-family:var(--tit)}
+.yo b.marca{font-family:var(--tit);font-size:1.15rem;letter-spacing:.08em;color:var(--tiza)}
+.icono{background:var(--card);border:1.5px dashed var(--tiza);border-radius:10px}
+.tabbar{border-top:5px solid #7a5a3a}
+.tabbar button{color:var(--suave);font-family:var(--tit);font-size:.8rem}
+.tabbar button.activo{color:var(--amarillo);background:none;text-decoration:underline wavy var(--amarillo) 1.5px;text-underline-offset:4px}
+/* Tarjetas con borde de tiza a mano (radios irregulares) */
+.card{background:var(--card);border:2px solid rgba(244,241,232,.75);border-radius:14px 9px 16px 8px / 9px 15px 8px 14px;box-shadow:0 0 0 1px rgba(244,241,232,.08),0 8px 18px rgba(0,0,0,.25)}
+.btn{background:var(--amarillo);color:#1b2a24;border:2px solid var(--tiza);border-radius:12px 8px 12px 8px / 8px 12px 8px 12px;font-family:var(--tit);font-weight:700;font-size:1.05rem;box-shadow:0 4px 0 rgba(0,0,0,.35);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.btn.prim{background:var(--cielo);color:#14202b}
+.btn.sec3{background:var(--rosa);color:#2a1219}
+.btn.sec,.btn.sec2{background:transparent;color:var(--tiza);border:2px dashed var(--tiza)}
+.btn.oscuro{background:var(--bg2);color:var(--tiza)}
+.chip{background:transparent;color:var(--tiza);border:1.5px solid var(--tiza);border-radius:999px;font-family:var(--tit);font-size:.8rem}
+.chip.osc{background:var(--tiza);color:#1b2a24}
+.aviso{background:rgba(124,184,255,.1);border:2px dashed var(--cielo);border-radius:12px;color:var(--texto)}
+.explica{background:rgba(255,209,102,.09);border-left:4px solid var(--amarillo);color:var(--texto)}
+input,textarea,select{background:var(--bg2);color:var(--texto);border:2px solid var(--linea);border-radius:10px;font-family:var(--f)}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--amarillo);outline-offset:1px}
+::placeholder{color:#93a69c}
+/* Inicio: el plano cartesiano con la espiral */
+.hero-plano{display:grid;place-items:center;margin:2px auto 4px}
+.plano{max-width:72vw;height:auto;filter:drop-shadow(0 0 1px rgba(255,255,255,.25))}
+.plano .luz{animation:brilla 3.2s ease-in-out infinite}
+.plano .tiza{stroke-dashoffset:0;animation:traza 1.6s ease-out both}
+@keyframes brilla{50%{opacity:.7}}
+@keyframes traza{from{stroke-dashoffset:300}}
+.continuar{background:var(--card);color:var(--texto);border:2px solid var(--c);border-radius:14px 9px 16px 8px / 9px 15px 8px 14px;box-shadow:inset 6px 0 0 var(--c)}
+.continuar .muted,.continuar .sec-n{color:var(--suave)}
+.frase-dia{background:var(--card);border:2px dashed var(--amarillo)}
+.frase-dia .original{color:var(--amarillo);font-size:1.5rem;font-style:italic}
+.frase-dia q{font-family:var(--orig);font-style:italic;font-size:1.18rem}
+.tile{text-align:center;border:2px solid var(--tiza)}
+.tile .emo{font-size:2.2rem}
+.tile h3{color:#1b2a24} .tile .muted{color:#1b2a24;opacity:.85}
+.t-genio{background:var(--rosa)} .t-bin{background:var(--cielo)} .t-plano{background:var(--amarillo)} .t-rank{background:var(--menta)}
+.grid2 .tile:not([class*=" t-"]){background:var(--card)}
+.grid2 .tile:not([class*=" t-"]) h3{color:var(--tiza)} .grid2 .tile:not([class*=" t-"]) .muted{color:var(--suave)}
+/* Ruta: teoremas en la pizarra; nodos como puntos marcados con tiza */
+.teorema{margin:34px auto 12px;max-width:360px;text-align:left;padding:10px 14px;border-left:4px solid var(--c);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 14%,transparent),transparent)}
+.teorema small{display:block;font-family:var(--tit);color:var(--c);font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
+.teorema b{display:block;font-family:var(--tit);font-size:1.3rem;color:var(--tiza);line-height:1.2}
+.teorema i{color:var(--suave);font-family:var(--orig);font-size:1.1rem}
+.camino::before{border-left:2px dashed rgba(244,241,232,.45)}
+.nodo .bola{border-radius:50%;border:2.5px dashed var(--c);background:var(--bg2);box-shadow:none}
+.nodo.hecha .bola{background:var(--c);border:2.5px solid var(--tiza);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 30%,transparent)}
+.nodo.siguiente .bola{background:var(--card);border:3px solid var(--c);box-shadow:0 0 18px color-mix(in srgb,var(--c) 60%,transparent);animation:latido 2.4s ease-in-out infinite}
+.nodo .nn{background:var(--bg2);color:var(--tiza);border:1.5px solid rgba(244,241,232,.5);border-radius:8px;padding:2px 8px;font-family:var(--tit);font-size:.82rem}
+/* Estación */
+.portada{background:var(--card);color:var(--texto);border:2px solid var(--tiza);border-radius:16px 10px 18px 9px / 10px 17px 9px 16px;box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 30%,transparent)}
+.portada .deco{position:absolute;inset:0;pointer-events:none;opacity:.5;background:
+  linear-gradient(color-mix(in srgb,var(--c) 22%,transparent) 1px,transparent 1px) 0 0/18px 18px,
+  linear-gradient(90deg,color-mix(in srgb,var(--c) 22%,transparent) 1px,transparent 1px) 0 0/18px 18px;
+  -webkit-mask:linear-gradient(135deg,#000,transparent 60%);mask:linear-gradient(135deg,#000,transparent 60%)}
+.portada h1{font-size:1.6rem;color:var(--tiza)}
+.portada .sec-n{color:var(--c);font-family:var(--tit)}
+.portada .lema{color:var(--amarillo);font-family:var(--orig);font-style:italic;font-size:1.2rem}
+.pasos button{background:transparent;border:1.5px solid rgba(244,241,232,.55);color:var(--tiza);border-radius:9px;font-family:var(--tit);font-size:.72rem;padding-left:2px;padding-right:2px}
+.pasos button.activo{background:var(--tiza);color:#1b2a24}
+.burbuja.f{background:var(--card2);border:1.5px solid rgba(244,241,232,.5);color:var(--texto);border-radius:4px 16px 16px 16px}
+.burbuja.yo{background:var(--amarillo);color:#1b2a24;border-radius:16px 4px 16px 16px}
+.escribiendo{background:var(--card2);border:1px solid var(--linea)}
+.opciones button{background:transparent;border:2px dashed var(--amarillo);color:var(--amarillo);border-radius:12px;font-family:var(--f)}
+.historia{border:2px solid var(--tiza);border-radius:16px}
+.historia .num{background:rgba(0,0,0,.35)}
+/* Textos originales: tiza amarilla sobre pizarra */
+.pergamino{background:var(--bg2);color:var(--texto);border:2px solid var(--tiza);border-radius:14px 9px 16px 8px / 9px 15px 8px 14px;box-shadow:inset 0 0 0 6px var(--bg2),inset 0 0 0 7px rgba(244,241,232,.25)}
+.pergamino .original{color:var(--amarillo);font-family:var(--orig);font-size:1.5rem;line-height:1.35;font-style:italic;font-weight:500}
+.pergamino .ref{color:var(--cielo);font-family:var(--tit);font-size:.95rem}
+.pergamino blockquote{font-family:var(--orig);font-size:1.18rem;border-left:3px solid var(--menta);padding-left:10px}
+.pergamino .muted,.pergamino small,.pergamino .translit{color:var(--suave)}
+/* Quiz */
+.opcion{background:var(--card2);border:2px solid rgba(244,241,232,.55);color:var(--texto);border-radius:12px;font-family:var(--f)}
+.opcion.ok{background:color-mix(in srgb,var(--ok) 25%,var(--card2));border-color:var(--ok)}
+.reloj i{background:linear-gradient(90deg,var(--amarillo),var(--rosa),var(--cielo))}
+/* Juegos */
+.carta-burbuja{background:var(--bg2);color:var(--texto);border:2px solid var(--tiza);border-radius:16px}
+.carta-burbuja p{color:var(--tiza);font-family:var(--f);font-size:1.15rem}
+.carta-burbuja .chip{background:var(--tiza);color:#1b2a24;border:0}
+.cajas button{border:2px solid var(--tiza);background:var(--c);color:#1b2a24;border-radius:12px;font-family:var(--tit);font-weight:700;font-size:.95rem}
+.cajas button.ok-sel{box-shadow:0 0 0 4px var(--ok)}
+.cajas button.mal-sel{filter:grayscale(.6) brightness(.8)}
+.cajas button:disabled:not(.ok-sel):not(.mal-sel){opacity:.45}
+.lista-orden button{background:var(--card2);border:2px solid rgba(244,241,232,.55);color:var(--texto);border-radius:12px}
+.lista-orden button.elegido{border-color:var(--amarillo);box-shadow:0 0 0 2px var(--amarillo)}
+.lista-orden .num{font-family:var(--tit)}
+.escalera .peldano{background:linear-gradient(90deg,rgba(255,209,102,calc(.25 - var(--i)*.03)),transparent);border:1.5px solid rgba(244,241,232,.4);border-radius:10px}
+/* Glosario */
+.ficha{background:var(--card);border:2px dashed rgba(244,241,232,.5);border-radius:12px;min-height:118px}
+.ficha .original{color:var(--tiza);font-family:var(--orig);font-size:1.35rem;font-style:italic;font-weight:500}
+.ficha.ya{border:2px solid var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+.ficha.ya .original{color:var(--c)}
+.hoja{background:var(--card);color:var(--texto);border:2px solid var(--tiza)}
+.hoja .muted,.hoja small{color:var(--suave)} .hoja h2,.hoja .original{color:var(--tiza)}
+.hoja .chip{background:var(--tiza);color:#1b2a24}
+.glos-barra{background:linear-gradient(var(--bg) 70%,transparent)}
+.anillo{background:radial-gradient(closest-side,var(--bg) 78%,transparent 80% 100%),conic-gradient(var(--amarillo) calc(var(--p)*1%),var(--linea) 0)}
+.anillo b{color:var(--tiza);font-family:var(--tit)}
+/* Logros, ranking, certificado */
+.insignia{background:var(--card);border:2px dashed var(--linea);border-radius:12px;filter:grayscale(.9);opacity:.6}
+.insignia.si{filter:none;opacity:1;border:2px solid var(--amarillo)}
+.kpi{background:var(--card);border:2px solid rgba(244,241,232,.5);border-radius:12px}
+.podio .p1{background:var(--amarillo);color:#1b2a24} .podio .p2{background:#c9d3ce;color:#1b2a24} .podio .p3{background:#d89a6a;color:#1b2a24}
+.rk{background:var(--card);border:1.5px solid rgba(244,241,232,.4);border-radius:12px}
+.certificado{background:var(--bg2);color:var(--texto);border:6px solid #7a5a3a;box-shadow:inset 0 0 0 2px var(--tiza);border-radius:8px;padding:38px 24px}
+.certificado .deco{height:6px;background:linear-gradient(90deg,#ffd166 0 25%,#ef6f8c 25% 50%,#7bdcb5 50% 75%,#7cb8ff 75%)}
+.certificado h1{color:var(--amarillo);font-family:var(--tit)}
+.certificado .muted{color:var(--suave)}
+.mapa svg{background:#22332c;border:5px solid #7a5a3a;border-radius:6px}
+.mapa .rot{fill:var(--tiza);paint-order:stroke;stroke:#22332c;stroke-width:.7px;font-family:var(--f)}
+#toast{background:var(--tiza);color:#1b2a24;border:2px solid var(--amarillo);border-radius:12px}
+.video{border:2px solid var(--tiza);border-radius:12px}
+@media (prefers-reduced-motion:reduce){.plano .luz,.plano .tiza{animation:none}}
+@media print{body{background:#fff;color:#000}#fondo{display:none}.card,.pergamino,.certificado{background:#fff;color:#000}}

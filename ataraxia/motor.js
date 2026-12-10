@@ -140,6 +140,7 @@ const TIMBRES = {
   campana: (f, t, d, v, x) => { nota(f, t, d * 1.8, "sine", v, x); nota(f * 2.76, t, d * .7, "sine", v * .25, x); nota(f * 5.4, t, d * .3, "sine", v * .1, x); },
   organo: (f, t, d, v, x) => { nota(f, t, d, "sine", v * .8, x); nota(f * 2, t, d, "sine", v * .4, x); nota(f * 3, t, d, "sine", v * .2, x); },
   flauta: (f, t, d, v, x) => { nota(f, t, d, "sine", v, x); nota(f * 2, t, d * .5, "triangle", v * .12, x); },
+  clave: (f, t, d, v, x) => { nota(f, t, d * .35, "sawtooth", v * .3, x); nota(f, t, d * .5, "square", v * .12, x); nota(f * 2, t, d * .2, "triangle", v * .3, x); },
   laud: (f, t, d, v, x) => { nota(f, t, d * .55, "sawtooth", v * .35, x); nota(f, t, d * .9, "triangle", v * .8, x); nota(f * 2, t, d * .3, "sine", v * .2, x); }
 };
 const instrumento = (...a) => (TIMBRES[TEMA.musica?.timbre] || TIMBRES.lira)(...a);
