@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LUCES · La Ilustración</title>
+<meta name="claude:search" content="App educativa gamificada sobre la Ilustración del siglo XVIII: Diderot y la Enciclopedia, Voltaire y la tolerancia, Émilie du Châtelet, Condorcet, Montesquieu (separación de poderes), Rousseau (contrato social, desigualdad, Emilio), Beccaria (contra la tortura y la pena de muerte), Adam Smith, Olympe de Gouges, Mary Wollstonecraft, Antonio Nariño y la Expedición Botánica de Mutis y Caldas. 14 estaciones con chats, textos en francés, italiano e inglés con su cita, y juegos como ¿Qué poder es?, ¿Cita real o falsa? y Juicio ilustrado. Estética de salón parisino de noche con una araña de velas.">
+<meta name="description" content="Aprende la Ilustración jugando: Voltaire, Montesquieu, Rousseau, Beccaria, Olympe de Gouges, Nariño y más, con chats, francés, italiano, inglés y retos.">
+<meta name="theme-color" content="#141a33">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/sourcesans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/playfair-normal-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="tema.css">
+</head>
+<body>
+<div id="fondo" aria-hidden="true"></div>
+<header class="barra">
+  <button class="yo" id="yo" onclick="ir('#/perfil')" aria-label="Mi perfil"></button>
+  <button class="icono" id="btnSfx" onclick="alternar('sfx')" aria-label="Efectos de sonido">🔊</button>
+  <button class="icono" id="btnMusica" onclick="alternar('musica')" aria-label="Música: gavota de salón">🎶</button>
+</header>
+<main id="app" tabindex="-1"></main>
+<nav class="tabbar" id="tabbar">
+  <button data-r="#/" onclick="ir('#/')"><span>🕯️</span>Inicio</button>
+  <button data-r="#/ruta" onclick="ir('#/ruta')"><span>💡</span>Estaciones</button>
+  <button data-r="#/juegos" onclick="ir('#/juegos')"><span>🎲</span>Juegos</button>
+  <button data-r="#/ranking" onclick="ir('#/ranking')"><span>🏆</span>Ranking</button>
+  <button data-r="#/logros" onclick="ir('#/logros')"><span>🏅</span>Logros</button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="confeti" aria-hidden="true"></canvas>
+<script src="config.js"></script>
+<script src="../serie.js"></script>
+<script src="tema.js"></script>
+<script src="data.js"></script>
+<script src="chats.js"></script>
+<script src="juegos.js"></script>
+<script src="motor.js"></script>
+</body>
+</html>
