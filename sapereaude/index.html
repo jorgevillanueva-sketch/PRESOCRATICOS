@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAPERE AUDE · Immanuel Kant</title>
+<meta name="claude:search" content="App educativa gamificada sobre Immanuel Kant: la Ilustración (Sapere aude), el despertar por Hume, el giro copernicano, espacio y tiempo, categorías, fenómeno y cosa en sí, la buena voluntad, el imperativo categórico, la dignidad, la autonomía y el caso del asesino en la puerta, el cielo estrellado, lo bello y lo sublime, la paz perpetua y la historia cosmopolita. 15 estaciones con chats, textos en alemán en letra gótica con su cita, y juegos como ¿Y si todos lo hicieran?, ¿Medio o fin? y Los siete puentes de Königsberg. Estética de cartel de vanguardia con el reloj de Königsberg.">
+<meta name="description" content="Aprende a Kant jugando: Ilustración, razón pura, imperativo categórico, dignidad, belleza y paz perpetua, con chats, alemán, juegos y retos.">
+<meta name="theme-color" content="#f4efe4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/plex-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/grotesk-normal-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="tema.css">
+</head>
+<body>
+<div id="fondo" aria-hidden="true"></div>
+<header class="barra">
+  <button class="yo" id="yo" onclick="ir('#/perfil')" aria-label="Mi perfil"></button>
+  <button class="icono" id="btnSfx" onclick="alternar('sfx')" aria-label="Efectos de sonido">🔊</button>
+  <button class="icono" id="btnMusica" onclick="alternar('musica')" aria-label="Música: minueto de Königsberg">🎹</button>
+</header>
+<main id="app" tabindex="-1"></main>
+<nav class="tabbar" id="tabbar">
+  <button data-r="#/" onclick="ir('#/')"><span>⏱️</span>Inicio</button>
+  <button data-r="#/ruta" onclick="ir('#/ruta')"><span>📐</span>Estaciones</button>
+  <button data-r="#/juegos" onclick="ir('#/juegos')"><span>🎲</span>Juegos</button>
+  <button data-r="#/ranking" onclick="ir('#/ranking')"><span>🏆</span>Ranking</button>
+  <button data-r="#/logros" onclick="ir('#/logros')"><span>🏅</span>Logros</button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="confeti" aria-hidden="true"></canvas>
+<script src="config.js"></script>
+<script src="../serie.js"></script>
+<script src="tema.js"></script>
+<script src="data.js"></script>
+<script src="chats.js"></script>
+<script src="juegos.js"></script>
+<script src="motor.js"></script>
+</body>
+</html>

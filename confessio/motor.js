@@ -549,7 +549,7 @@ const JB = TEMA.juegosBase || {};
 const JUEGOS = [
   ...JUEGOS_APP,
   { id: "arena", e: JB.arena?.e || "⚡", n: JB.arena?.n || "Relámpago", d: "Preguntas sin fin, 3 vidas y 15 segundos.", fn: jArena },
-  { id: "quien", e: "🗣️", n: "¿Quién lo dijo?", d: "Lee la frase original y adivina su autor.", fn: jQuien },
+  { id: "quien", e: JB.quien?.e || "🗣️", n: JB.quien?.n || "¿Quién lo dijo?", d: JB.quien?.d || "Lee la frase original y adivina su autor.", fn: jQuien },
   { id: "vocab", e: TEMA.glosario.icono, n: "Reto de vocabulario", d: "10 palabras clave, 25 segundos cada una.", fn: jVocab },
   { id: "cronos", e: "⏳", n: "Línea del tiempo", d: "Ordena los grandes momentos de la época.", fn: jCronos },
   { id: TEMA.examen.id, e: TEMA.examen.e, n: TEMA.examen.n, d: "15 preguntas. Con 80 % ganas tu certificado.", fn: jExamen }
@@ -584,7 +584,7 @@ function jQuien(z) {
   const autores = [...new Set(pool.map(x => x.fr.autor))];
   const preguntas = barajar(pool).slice(0, 10).map(({ fr }) => ({ html: true, txt: fr.o, p: `<div class="original l-${fr.l}" lang="${fr.l}">${esc(fr.o)}</div>${fr.t ? `<div class="translit">${esc(fr.t)}</div>` : ""}<div class="muted" style="margin-top:6px">«${esc(fr.es)}»</div>`, o: [fr.autor, ...barajar(autores.filter(a => a !== fr.autor)).slice(0, 3)], r: 0, e: `${fr.ref}.` }));
   z.innerHTML = `<p class="aviso">${TEMA.avisoQuien || "Lee la frase en su lengua original (con su traducción) y elige quién la dijo o escribió."}</p><div id="zq"></div>`;
-  quiz($("#zq"), preguntas, { titulo: "¿Quién lo dijo?", item: "quien", tiempo: 30, alTerminar: (ac, t) => { const pct = Math.round(ac / t * 100); if (ac >= 8) darInsignia("quien"); return resultadoJuego("quien", pct); } });
+  quiz($("#zq"), preguntas, { titulo: JB.quien?.n || "¿Quién lo dijo?", item: "quien", tiempo: 30, alTerminar: (ac, t) => { const pct = Math.round(ac / t * 100); if (ac >= 8) darInsignia("quien"); return resultadoJuego("quien", pct); } });
 }
 function jExamen(z) {
   const X = TEMA.examen;
