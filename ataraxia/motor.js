@@ -498,7 +498,7 @@ function quiz(zona, preguntas, { titulo, item, alTerminar, n, tiempo = 0, vidas 
 
 /* ------------------------------- juegos ------------------------------- */
 /* Motor de clasificación: cada carta va a una de varias cajas. */
-function clasificar(z, cartas, cajas, { id, titulo, intro, insignia, umbral = 80, n = 10 }) {
+function clasificar(z, cartas, cajas, { id, titulo, intro, insignia, umbral = 80, n = 10, cols }) {
   const lista = barajar(cartas).slice(0, n);
   let i = 0, bien = 0;
   const paso = () => {
@@ -511,7 +511,7 @@ function clasificar(z, cartas, cajas, { id, titulo, intro, insignia, umbral = 80
     const c = lista[i];
     z.innerHTML = `${i === 0 && intro ? `<p class="aviso">${intro}</p>` : ""}<div class="progreso"><i style="width:${i / lista.length * 100}%"></i></div>
     <div class="carta-burbuja"><span class="chip">${esc(titulo)} · ${i + 1}/${lista.length}</span><p>${esc(c.t)}</p></div>
-    <div class="cajas" style="grid-template-columns:repeat(${cajas.length},minmax(0,1fr))">${cajas.map((b, k) => `<button data-k="${k}" style="--c:${b.c}"><span>${b.e}</span>${esc(b.n)}</button>`).join("")}</div><div id="fb"></div>`;
+    <div class="cajas" style="grid-template-columns:repeat(${cols || cajas.length},minmax(0,1fr))">${cajas.map((b, k) => `<button data-k="${k}" style="--c:${b.c}"><span>${b.e}</span>${esc(b.n)}</button>`).join("")}</div><div id="fb"></div>`;
     z.querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
       const k = +b.dataset.k, ok = k === c.k;
       z.querySelectorAll("[data-k]").forEach(x => { x.disabled = true; if (+x.dataset.k === c.k) x.classList.add("ok-sel"); });

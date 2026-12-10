@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SUMMA · Escolástica y tres culturas</title>
+<meta name="claude:search" content="App educativa gamificada sobre la filosofía medieval: nacimiento de la universidad, Anselmo, Abelardo y Eloísa, Avicena, Averroes, Maimónides, los traductores de Toledo, Tomás de Aquino (cinco vías, ley natural, ley injusta, estado de necesidad) y Ockham. 14 estaciones con chats, textos latinos con su cita y retos; juegos como Disputatio, La navaja de Ockham, ¿Ley o violencia? y ¿Robo o necesidad? Estética de manuscrito universitario con sellos de cera.">
+<meta name="description" content="Aprende la escolástica y la filosofía de las tres culturas jugando: chats, latín, videos y retos.">
+<meta name="theme-color" content="#efe3c8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/crimson-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/grenze-normal-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="tema.css">
+</head>
+<body>
+<div id="fondo" aria-hidden="true"></div>
+<header class="barra">
+  <button class="yo" id="yo" onclick="ir('#/perfil')" aria-label="Mi perfil"></button>
+  <button class="icono" id="btnSfx" onclick="alternar('sfx')" aria-label="Efectos de sonido">🔊</button>
+  <button class="icono" id="btnMusica" onclick="alternar('musica')" aria-label="Música de organum">🔔</button>
+</header>
+<main id="app" tabindex="-1"></main>
+<nav class="tabbar" id="tabbar">
+  <button data-r="#/" onclick="ir('#/')"><span>📖</span>Inicio</button>
+  <button data-r="#/ruta" onclick="ir('#/ruta')"><span>🏵️</span>Quaestiones</button>
+  <button data-r="#/juegos" onclick="ir('#/juegos')"><span>🎲</span>Juegos</button>
+  <button data-r="#/ranking" onclick="ir('#/ranking')"><span>🏆</span>Ranking</button>
+  <button data-r="#/logros" onclick="ir('#/logros')"><span>🏅</span>Logros</button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="confeti" aria-hidden="true"></canvas>
+<script src="config.js"></script>
+<script src="../serie.js"></script>
+<script src="tema.js"></script>
+<script src="data.js"></script>
+<script src="chats.js"></script>
+<script src="juegos.js"></script>
+<script src="motor.js"></script>
+</body>
+</html>
