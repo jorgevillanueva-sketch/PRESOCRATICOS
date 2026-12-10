@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CONFESSIO · Agustín, Boecio y los Padres</title>
+<meta name="claude:search" content="App educativa gamificada sobre la filosofía de los Padres de la Iglesia y el fin de la Antigüedad: Pablo en el Areópago, Justino, Tertuliano, Clemente y Orígenes, Macrina, Agustín de Hipona y Boecio. 14 estaciones con chats, textos en latín y griego con su cita, videos y retos; juegos como La rueda de la Fortuna, ¿Reino o banda?, ¿Qué es el tiempo? y Si me engaño, existo. Estética de catedral nocturna con vitrales y un rosetón que se enciende con el progreso.">
+<meta name="description" content="Aprende a Agustín, Boecio y los Padres de la Iglesia jugando: chats, latín y griego, videos y retos.">
+<meta name="theme-color" content="#110d1a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/alegreya-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/uncial-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="tema.css">
+</head>
+<body>
+<div id="fondo" aria-hidden="true"></div>
+<header class="barra">
+  <button class="yo" id="yo" onclick="ir('#/perfil')" aria-label="Mi perfil"></button>
+  <button class="icono" id="btnSfx" onclick="alternar('sfx')" aria-label="Efectos de sonido">🔊</button>
+  <button class="icono" id="btnMusica" onclick="alternar('musica')" aria-label="Música de canto llano">🔔</button>
+</header>
+<main id="app" tabindex="-1"></main>
+<nav class="tabbar" id="tabbar">
+  <button data-r="#/" onclick="ir('#/')"><span>🌹</span>Inicio</button>
+  <button data-r="#/ruta" onclick="ir('#/ruta')"><span>🕯️</span>Vitrales</button>
+  <button data-r="#/juegos" onclick="ir('#/juegos')"><span>🎲</span>Juegos</button>
+  <button data-r="#/ranking" onclick="ir('#/ranking')"><span>🏆</span>Ranking</button>
+  <button data-r="#/logros" onclick="ir('#/logros')"><span>🏅</span>Logros</button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="confeti" aria-hidden="true"></canvas>
+<script src="config.js"></script>
+<script src="../serie.js"></script>
+<script src="tema.js"></script>
+<script src="data.js"></script>
+<script src="chats.js"></script>
+<script src="juegos.js"></script>
+<script src="motor.js"></script>
+</body>
+</html>

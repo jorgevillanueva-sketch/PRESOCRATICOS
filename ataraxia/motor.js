@@ -497,6 +497,52 @@ function quiz(zona, preguntas, { titulo, item, alTerminar, n, tiempo = 0, vidas 
 }
 
 /* ------------------------------- juegos ------------------------------- */
+/* Motor de clasificación: cada carta va a una de varias cajas. */
+function clasificar(z, cartas, cajas, { id, titulo, intro, insignia, umbral = 80, n = 10 }) {
+  const lista = barajar(cartas).slice(0, n);
+  let i = 0, bien = 0;
+  const paso = () => {
+    if (i >= lista.length) {
+      const pct = Math.round(bien / lista.length * 100);
+      if (insignia && pct >= umbral) darInsignia(insignia);
+      z.innerHTML = resultadoJuego(id, pct, `<p>${bien} de ${lista.length} bien clasificadas.</p>`);
+      return;
+    }
+    const c = lista[i];
+    z.innerHTML = `${i === 0 && intro ? `<p class="aviso">${intro}</p>` : ""}<div class="progreso"><i style="width:${i / lista.length * 100}%"></i></div>
+    <div class="carta-burbuja"><span class="chip">${esc(titulo)} · ${i + 1}/${lista.length}</span><p>${esc(c.t)}</p></div>
+    <div class="cajas" style="grid-template-columns:repeat(${cajas.length},minmax(0,1fr))">${cajas.map((b, k) => `<button data-k="${k}" style="--c:${b.c}"><span>${b.e}</span>${esc(b.n)}</button>`).join("")}</div><div id="fb"></div>`;
+    z.querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
+      const k = +b.dataset.k, ok = k === c.k;
+      z.querySelectorAll("[data-k]").forEach(x => { x.disabled = true; if (+x.dataset.k === c.k) x.classList.add("ok-sel"); });
+      if (ok) { bien++; sfx("ok"); vibrar(30); } else { b.classList.add("mal-sel"); sfx("mal"); vibrar([60, 30, 60]); }
+      registrar("respuesta", id, c.t, ok);
+      $("#fb").innerHTML = `<div class="explica">${ok ? "✅ " : "❌ "}${esc(c.e)}</div><button class="btn full" style="margin-top:10px" id="sigC">${i + 1 >= lista.length ? "Ver resultado" : "Siguiente"} ➜</button>`;
+      $("#sigC").onclick = () => { i++; paso(); };
+    });
+  };
+  paso();
+}
+
+/* Motor de orden: tocar los elementos en el orden correcto (items ya en orden). */
+function ordenar(z, items, { id, intro, insignia, cierre = "" }) {
+  const sel = barajar(items); let elegidos = [];
+  const pintar = () => {
+    z.innerHTML = `<p class="muted">${intro}</p>
+    <div class="lista-orden">${sel.map((e, k) => { const n = elegidos.indexOf(k); return `<button data-k="${k}" class="${n >= 0 ? "elegido" : ""}"><span class="num ${n >= 0 ? "" : "vacio"}">${n >= 0 ? n + 1 : "?"}</span><span>${esc(e.t)}${e.d ? `<br><small class="muted">${esc(e.d)}</small>` : ""}</span></button>`; }).join("")}</div>
+    <button class="btn sec peq" id="reset">Reiniciar</button>`;
+    z.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { const k = +b.dataset.k; if (elegidos.includes(k)) return; elegidos.push(k); sfx("tic"); if (elegidos.length === sel.length) fin(); else pintar(); });
+    $("#reset").onclick = () => { elegidos = []; pintar(); };
+  };
+  const fin = () => {
+    const bien = elegidos.filter((k, i) => sel[k] === items[i]).length, pct = Math.round(bien / items.length * 100);
+    if (insignia && bien === items.length) darInsignia(insignia);
+    registrar("respuesta", id, "Orden", bien === items.length);
+    z.innerHTML = `<div class="card escalera">${items.map((e, i) => `<div class="peldano" style="--i:${i}"><span class="num" style="${sel[elegidos[i]] === e ? "" : "background:var(--mal);color:#fff"}">${i + 1}</span><b>${esc(e.t)}</b></div>`).join("")}${cierre ? `<p class="muted">${cierre}</p>` : ""}</div>` + resultadoJuego(id, pct);
+  };
+  pintar();
+}
+
 const JB = TEMA.juegosBase || {};
 const JUEGOS = [
   ...JUEGOS_APP,
