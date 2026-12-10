@@ -1,17 +1,26 @@
 /**
- * ARJÉ + PAIDEÍA · Registro automático de progreso (Google Apps Script independiente)
- * VERSIÓN 3. Guarda cada acción de los estudiantes en la hoja "ARJÉ – Registro de estudiantes"
+ * Registro automático de progreso de la serie de apps de filosofía (Google Apps Script independiente)
+ * VERSIÓN 4 (universal). Guarda cada acción de los estudiantes en la hoja "ARJÉ – Registro de estudiantes"
  * del Drive del docente y entrega los datos al Panel del profe (solo con la clave).
  * - ARJÉ (presocráticos) usa las pestañas "Eventos" y "Resumen" (igual que antes).
- * - PAIDEÍA (Sócrates, Platón y Aristóteles) usa "PAIDEÍA – Eventos" y "PAIDEÍA – Resumen".
- * Misma clave del profe para las dos apps.
+ * - Cada app nueva usa sus propias pestañas, que se crean SOLAS la primera vez que llega un dato:
+ *   "PAIDEÍA – Eventos", "ATARAXÍA – Eventos", "SUMMA – Eventos", etc.
+ * Misma clave del profe para todas las apps. No hay que volver a pegar este código cuando salga una app nueva.
  */
 
-const VERSION_CARTERO = 3;
+const VERSION_CARTERO = 4;
+/** Nombre bonito de cada app (las que no estén aquí también funcionan: se usa su código en mayúsculas). */
+const APPS = { arje: 'ARJÉ', paideia: 'PAIDEÍA', ataraxia: 'ATARAXÍA', confessio: 'CONFESSIO', summa: 'SUMMA',
+  rinascita: 'RINASCITA', cogito: 'COGITO', tabularasa: 'TABULA RASA', luces: 'LUCES', sapereaude: 'SAPERE AUDE',
+  geist: 'GEIST', sospecha: 'SOSPECHA', utilidad: 'UTILIDAD', existencia: 'EXISTENCIA', lenguaje: 'LENGUAJE',
+  critica: 'CRÍTICA', abyayala: 'ABYA YALA' };
 /** Pestañas y prefijo del ranking de cada app. */
 function conf_(app) {
+  app = String(app || 'arje').toLowerCase();
+  if (app === 'arje' || !/^[a-z]{3,16}$/.test(app)) return { eventos: 'Eventos', resumen: 'Resumen', rk: 'rk_' };
   if (app === 'paideia') return { eventos: 'PAIDEÍA – Eventos', resumen: 'PAIDEÍA – Resumen', rk: 'rkp_' };
-  return { eventos: 'Eventos', resumen: 'Resumen', rk: 'rk_' };
+  const n = APPS[app] || app.toUpperCase();
+  return { eventos: n + ' – Eventos', resumen: n + ' – Resumen', rk: 'rk.' + app + '_' };
 }
 
 const ID_HOJA = 'PEGUE-AQUI-EL-ID-DE-SU-HOJA';
@@ -74,7 +83,7 @@ function doPost(e) {
 function doGet(e) {
   const p = (e && e.parameter) || {};
   const C = conf_(p.app);
-  if (p.accion === 'version') return json_({ ok: true, version: VERSION_CARTERO, apps: ['arje', 'paideia'] });
+  if (p.accion === 'version') return json_({ ok: true, version: VERSION_CARTERO, apps: Object.keys(APPS) });
   if (p.accion === 'ranking') return json_({ ok: true, ranking: ranking_(p.grupo || '', C.rk) });
   if (p.clave !== CLAVE_MASTER) return json_({ ok: false, error: 'Clave incorrecta' });
   if (p.accion === 'ping') return json_({ ok: true });
@@ -180,7 +189,7 @@ function ranking_(grupo, pref) {
 /** Por si hiciera falta: reconstruye el ranking leyendo toda la hoja (ejecutar a mano). */
 function reconstruirRanking() {
   const props = PropertiesService.getScriptProperties();
-  ['arje', 'paideia'].forEach(a => {
+  Object.keys(APPS).forEach(a => {
     const C = conf_(a);
     Object.keys(props.getProperties()).forEach(k => { if (k.indexOf(C.rk) === 0) props.deleteProperty(k); });
     const ev = filas_(C.eventos).map(r => { const o = {}; COLUMNAS.forEach((c, i) => o[c] = r[i]); return o; });

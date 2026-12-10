@@ -1,0 +1,141 @@
+/* ATARAXÍA — identidad visual: «app de bienestar al amanecer sobre el mar».
+   Tema CLARO (a diferencia de ARJÉ y PAIDEÍA), pastel, cristal esmerilado,
+   formas orgánicas, una ola que respira. Títulos en Cormorant Garamond,
+   texto en Nunito, griego en GFS Didot. */
+@font-face{font-family:"Nunito";src:url(fonts/nunito-normal-latin.woff2) format("woff2");font-weight:200 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Nunito";src:url(fonts/nunito-normal-latin-ext.woff2) format("woff2");font-weight:200 1000;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-normal-latin.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-normal-latin-ext.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-italic-latin.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-italic-latin-ext.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:"GFS Didot";src:url(fonts/didot-greekext.woff2) format("woff2");font-display:swap;unicode-range:U+1F00-1FFF}
+@font-face{font-family:"GFS Didot";src:url(fonts/didot-greek.woff2) format("woff2");font-display:swap;unicode-range:U+0370-03FF}
+@font-face{font-family:"GFS Didot";src:url(fonts/didot-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+02BB-02BC,U+2000-206F}
+:root{
+  --bg:#fbf6ef; --bg2:#fffaf4; --card:rgba(255,255,255,.72); --card2:rgba(255,255,255,.9); --linea:rgba(44,74,110,.12);
+  --acento:#2f7fb8; --acento2:#ef7f6a; --acento3:#7d68cf; --texto:#23364d; --suave:#5d6f86; --ok:#3f9d6e; --mal:#d9534f;
+  --btn-txt:#fff; --btn-sombra:rgba(47,127,184,.35); --r:28px; --rb:999px;
+  --f:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --tit:"Cormorant","Cormorant Garamond",Georgia,serif; --orig:"GFS Didot","Cormorant",Georgia,serif;
+  --barra-bg:rgba(251,246,239,.78); --tab-bg:rgba(255,255,255,.86);
+}
+html,body{background:var(--bg)}
+body{background:
+  radial-gradient(900px 520px at 100% -10%,#ffd9c7 0,transparent 60%),
+  radial-gradient(800px 600px at -20% 20%,#d6ecf7 0,transparent 60%),
+  radial-gradient(700px 600px at 120% 75%,#e6ddfb 0,transparent 60%),
+  radial-gradient(600px 500px at -10% 100%,#dcefe3 0,transparent 60%),var(--bg);background-attachment:fixed}
+#fondo{background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.6) 0 2px,transparent 3px) 0 0/90px 90px;opacity:.6}
+.titulo{font-family:var(--tit);font-weight:700;letter-spacing:.06em;color:var(--texto);background:linear-gradient(90deg,#2f7fb8,#7d68cf 50%,#ef7f6a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.titulo.peq{letter-spacing:.01em;font-size:clamp(1.6rem,6.4vw,2.2rem)}
+h1,h2,h3{font-family:var(--tit);font-weight:700} h2{font-size:1.5rem} h3{font-size:1.25rem}
+.hero-orig{font-family:var(--orig);color:#7d68cf;font-size:1.8rem}
+.l-la{font-family:"Cormorant",Georgia,serif;font-style:italic}
+/* Barra en cristal */
+.barra{border-bottom:0;box-shadow:0 6px 24px rgba(44,74,110,.06)}
+.yo .av{background:conic-gradient(from 200deg,#8fcbe6,#c9b8f4,#ffc6b4,#8fcbe6);color:#23364d;font-family:var(--orig);font-size:1.5rem;box-shadow:0 0 0 3px #fff}
+.yo b.marca{font-family:var(--tit);font-size:1.15rem;letter-spacing:.16em;color:#2f7fb8}
+.icono{border-radius:50%;background:rgba(255,255,255,.7);border:0;box-shadow:0 2px 10px rgba(44,74,110,.1)}
+/* Barra de pestañas flotante tipo píldora */
+.tabbar{left:12px;right:12px;bottom:max(10px,env(safe-area-inset-bottom));border-radius:999px;border:0;box-shadow:0 10px 30px rgba(44,74,110,.18);backdrop-filter:blur(14px);padding:6px}
+.tabbar button{border-radius:999px;color:var(--suave)}
+.tabbar button.activo{background:linear-gradient(135deg,#d6ecf7,#e6ddfb);color:#23364d}
+/* Tarjetas de cristal */
+.card{background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 30px rgba(44,74,110,.08)}
+.btn{box-shadow:0 8px 20px var(--btn-sombra);font-weight:800;letter-spacing:.01em}
+.btn:active{box-shadow:0 3px 8px var(--btn-sombra)}
+.btn.prim{background:linear-gradient(135deg,#ef7f6a,#e8668f);box-shadow:0 8px 20px rgba(239,127,106,.35)}
+.btn.sec3{background:linear-gradient(135deg,#7d68cf,#5b8ad6);box-shadow:0 8px 20px rgba(125,104,207,.3)}
+.btn.sec{background:rgba(255,255,255,.7);border:1.5px solid var(--linea)}
+.btn.oscuro{background:#23364d;color:#fff;box-shadow:0 6px 16px rgba(35,54,77,.3)}
+.chip{background:rgba(47,127,184,.12);color:#2f7fb8}
+.chip.osc{background:rgba(255,255,255,.7);color:#23364d}
+.aviso{background:rgba(214,236,247,.6);border:0;border-radius:20px;color:#23364d}
+/* Hero: sol que respira sobre el mar */
+.sol-mar{max-width:300px;margin:0 auto -6px}
+.sol-mar svg{width:100%;height:auto;display:block;border-radius:0 0 140px 140px;overflow:hidden}
+.sol-mar .sol{transform-origin:100px 72px;animation:respira 8s ease-in-out infinite}
+.sol-mar .ola1{animation:ola 7s ease-in-out infinite alternate}.sol-mar .ola2{animation:ola 9s ease-in-out infinite alternate-reverse}.sol-mar .ola3{animation:ola 11s ease-in-out infinite alternate}
+@keyframes respira{50%{transform:scale(1.12);opacity:.85}}
+@keyframes ola{to{transform:translateX(-24px)}}
+.continuar{background:linear-gradient(135deg,var(--c),#7d68cf);color:#fff;box-shadow:0 14px 30px rgba(44,74,110,.2)}
+.continuar .muted,.continuar .sec-n{color:rgba(255,255,255,.9)}
+.frase-dia{background:linear-gradient(160deg,#ffffff,#fdf0e6);border:0}
+.frase-dia .original{color:#23364d;font-size:1.55rem}
+.frase-dia q{font-family:var(--tit);font-size:1.25rem}
+.tile{border-radius:32px 32px 32px 10px}
+.tile .emo{font-size:2.3rem}
+.t-respira{background:linear-gradient(160deg,#d6ecf7,#bfe0f0)} .t-control{background:linear-gradient(160deg,#e6ddfb,#d4c8f6)}
+.t-tiktok{background:linear-gradient(160deg,#ffe1d6,#ffcdbf)} .t-rank{background:linear-gradient(160deg,#dcefe3,#c4e5d1)}
+/* Ruta: islas en el mar */
+.isla{position:relative;margin:30px auto 10px;max-width:340px;text-align:center;padding:18px 16px 26px;border-radius:50% 50% 46% 54% / 60% 60% 40% 40%;background:radial-gradient(circle at 50% 30%,#fff 0,color-mix(in srgb,var(--c) 45%,#fff) 70%);box-shadow:0 12px 30px color-mix(in srgb,var(--c) 30%,transparent)}
+.isla b{display:block;font-family:var(--tit);font-size:1.35rem;color:#23364d}
+.isla small{color:#5d6f86;font-style:italic}
+.isla .onda{position:absolute;left:10%;right:10%;bottom:-8px;height:12px;background:radial-gradient(circle at 6px -2px,transparent 6px,color-mix(in srgb,var(--c) 60%,#fff) 7px) 0 0/14px 12px repeat-x;opacity:.7}
+.camino::before{border-left:3px dashed rgba(47,127,184,.25)}
+.nodo .bola{border-radius:42% 58% 55% 45% / 50% 45% 55% 50%;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 75%);box-shadow:0 10px 22px color-mix(in srgb,var(--c) 40%,transparent);animation:flotar 6s ease-in-out infinite}
+.nodo:nth-child(2n) .bola{animation-delay:-2s}.nodo:nth-child(3n) .bola{animation-delay:-4s}
+.nodo .nn{background:rgba(255,255,255,.8);color:#23364d;border-radius:999px;padding:3px 10px}
+.nodo.hecha .bola{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--c),0 10px 22px color-mix(in srgb,var(--c) 40%,transparent)}
+.nodo.siguiente .bola{animation:latido 2.4s ease-in-out infinite}
+/* Estación */
+.portada{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 70%,#fff),#7d68cf);color:#fff;border:0;border-radius:36px 36px 36px 12px;box-shadow:0 16px 36px color-mix(in srgb,var(--c) 35%,transparent)}
+.portada .deco{position:absolute;inset:auto -10% -40px -10%;height:90px;background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.35),transparent 70%);border-radius:50%}
+.portada .lema{color:#fff;font-family:var(--tit);font-size:1.2rem}
+.pasos button{background:rgba(255,255,255,.7);border-radius:20px}
+.pasos button.activo{background:linear-gradient(135deg,#2f7fb8,#7d68cf);color:#fff}
+.burbuja.f{background:#fff;border:0;box-shadow:0 4px 14px rgba(44,74,110,.08)}
+.burbuja.yo{background:linear-gradient(135deg,#2f7fb8,#7d68cf)}
+.escribiendo{background:#fff}
+.opciones button{background:rgba(255,255,255,.8);border-color:#7d68cf;color:#5b4bb0;border-radius:999px}
+.historia{border:0;border-radius:36px 36px 36px 12px;box-shadow:0 14px 30px rgba(44,74,110,.18)}
+.historia .num{background:rgba(255,255,255,.25)}
+/* Textos originales: «piedras» lisas de playa */
+.pergamino{background:linear-gradient(160deg,#ffffff,#f3efe8);border:0;border-radius:40px 40px 40px 14px;box-shadow:0 10px 24px rgba(44,74,110,.1)}
+.pergamino.l-la{background:linear-gradient(160deg,#ffffff,#eef4fb)}
+.pergamino .ref{color:#c4573f;letter-spacing:.04em}
+.pergamino .original{color:#23364d}
+.pergamino.l-la .original{font-size:1.5rem}
+.pergamino blockquote{font-family:var(--tit);font-size:1.2rem}
+.pergamino .btn.sec2{border-color:rgba(44,74,110,.2)}
+/* Quiz */
+.opcion{background:rgba(255,255,255,.85);border:1.5px solid var(--linea);border-radius:22px;box-shadow:0 4px 12px rgba(44,74,110,.06)}
+.reloj i{background:linear-gradient(90deg,#6fae8b,#4f9ed4,#a58fe0)}
+.explica{background:rgba(214,236,247,.6)}
+/* Juegos de clasificación */
+.carta-burbuja{background:#fff;border-radius:36px 36px 36px 12px;padding:22px 18px;box-shadow:0 12px 30px rgba(44,74,110,.12);margin:10px 0 16px;text-align:center}
+.carta-burbuja p{font-family:var(--tit);font-size:1.45rem;line-height:1.3;margin:.5em 0 0;color:#23364d}
+.cajas{display:grid;gap:10px}
+.cajas button{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);color:#23364d;border-radius:26px;padding:12px 6px;font:800 .9rem var(--f);cursor:pointer;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.cajas button span{font-size:1.8rem}
+.cajas button.ok-sel{background:color-mix(in srgb,var(--ok) 25%,#fff);border-color:var(--ok)}
+.cajas button.mal-sel{background:color-mix(in srgb,var(--mal) 18%,#fff);border-color:var(--mal);animation:tiembla .35s}
+.respira{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0}
+.ola{width:200px;height:200px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#fff,#bfe0f0 45%,#8fcbe6 70%,#c9b8f4);box-shadow:0 0 0 14px rgba(143,203,230,.25),0 0 0 28px rgba(201,184,244,.15);transition-property:transform;transition-timing-function:ease-in-out;transform:scale(.72)}
+.ola span{font-family:var(--tit);font-size:1.6rem;font-weight:700;color:#23364d}
+.ola.in{transform:scale(1.05)} .ola.hold{transform:scale(1.05)} .ola.out{transform:scale(.72)}
+.maxima{font-family:var(--tit);font-size:1.45rem;text-align:center;margin:8px 0 0;min-height:2.4em;color:#23364d}
+.escalera .peldano{display:flex;gap:10px;align-items:center;margin:6px 0;padding:10px 12px;border-radius:999px;background:linear-gradient(90deg,rgba(226,127,179,calc(.35 - var(--i)*.06)),rgba(255,255,255,.6));margin-left:calc(var(--i)*12px)}
+/* Glosario: piedras de playa */
+.ficha{background:radial-gradient(circle at 30% 25%,#ffffff,#ece6dc 70%);border:0;border-radius:48% 52% 45% 55% / 55% 45% 55% 45%;box-shadow:0 10px 20px rgba(44,74,110,.12);min-height:120px}
+.ficha.f1{border-radius:55% 45% 52% 48% / 45% 55% 45% 55%} .ficha.f2{border-radius:50% 50% 40% 60% / 60% 40% 60% 40%} .ficha.f3{border-radius:44% 56% 58% 42% / 52% 48% 52% 48%} .ficha.f4{border-radius:58% 42% 48% 52% / 40% 60% 40% 60%}
+.ficha .original{color:#23364d;font-size:1.4rem}
+.ficha.ya{background:radial-gradient(circle at 30% 25%,#ffffff,color-mix(in srgb,var(--c) 40%,#fff) 75%)}
+.ficha .pt{top:16px;left:22px}
+.hoja{background:#fffaf4}
+.glos-barra{background:linear-gradient(var(--bg) 70%,transparent)}
+.anillo{background:radial-gradient(closest-side,#fbf6ef 78%,transparent 80% 100%),conic-gradient(#7d68cf calc(var(--p)*1%),rgba(44,74,110,.1) 0)}
+.anillo b{color:#7d68cf}
+/* Logros */
+.insignia{background:rgba(255,255,255,.7);border:0;border-radius:28px;box-shadow:0 6px 16px rgba(44,74,110,.08)}
+.insignia.si{background:linear-gradient(160deg,#fff,#e6ddfb);box-shadow:0 0 0 2px #c9b8f4,0 6px 16px rgba(125,104,207,.2)}
+.kpi{background:rgba(255,255,255,.7);border-radius:24px}
+.podio .p1{background:linear-gradient(#ffe7a6,#f3c35b)} .podio .p2{background:linear-gradient(#eef3f8,#cdd8e4)} .podio .p3{background:linear-gradient(#ffd9c7,#efa98e)}
+.rk{background:rgba(255,255,255,.7);border-radius:999px}
+.certificado{background:linear-gradient(160deg,#fffaf4,#eef4fb);border:0;border-radius:40px;box-shadow:0 0 0 2px #c9b8f4,0 20px 40px rgba(44,74,110,.15)}
+.certificado .deco{height:8px;border-radius:8px;background:linear-gradient(90deg,#8fcbe6,#c9b8f4,#ffc6b4)}
+.certificado h1{color:#2f7fb8}
+.mapa svg{background:#f6ead6;border:0;box-shadow:0 10px 30px rgba(44,74,110,.12)}
+.mapa .rot{fill:#23364d;paint-order:stroke;stroke:#fffaf4;stroke-width:.6px}
+#toast{background:#23364d;color:#fff}
+input,textarea,select{background:rgba(255,255,255,.8);border:1.5px solid var(--linea);border-radius:18px}
+@media print{body{background:#fff}}
