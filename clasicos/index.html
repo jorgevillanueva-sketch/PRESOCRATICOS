@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PAIDEÍA · Sócrates, Platón y Aristóteles</title>
+<meta name="claude:search" content="App educativa gamificada para aprender a Sócrates, Platón y Aristóteles: 14 estaciones con chats, historias, frases en griego antiguo con transliteración, traducción y cita Stephanus o Bekker, videos verificados y retos; juegos como Duelo con Sócrates, Escapa de la caverna, La línea dividida, El auriga, Las cuatro causas, Fábrica de silogismos y El justo medio. Estilo cerámica griega de figuras rojas con oro. Panel docente con trazabilidad del progreso.">
+<meta name="description" content="Aprende a Sócrates, Platón y Aristóteles jugando: chats, griego antiguo, videos y retos.">
+<meta name="theme-color" content="#120b09">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/didot-greekext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="polvo" aria-hidden="true"></div>
+<header class="barra">
+  <button class="yo" id="yo" onclick="ir('#/perfil')" aria-label="Mi perfil"></button>
+  <button class="icono" id="btnSfx" onclick="alternar('sfx')" aria-label="Efectos de sonido">🔊</button>
+  <button class="icono" id="btnMusica" onclick="alternar('musica')" aria-label="Música de lira">🎶</button>
+</header>
+<main id="app" tabindex="-1"></main>
+<nav class="tabbar" id="tabbar">
+  <button data-r="#/" onclick="ir('#/')"><span>🏛️</span>Inicio</button>
+  <button data-r="#/ruta" onclick="ir('#/ruta')"><span>🧭</span>Camino</button>
+  <button data-r="#/juegos" onclick="ir('#/juegos')"><span>🎲</span>Juegos</button>
+  <button data-r="#/ranking" onclick="ir('#/ranking')"><span>🏆</span>Ranking</button>
+  <button data-r="#/logros" onclick="ir('#/logros')"><span>🏅</span>Logros</button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="confeti" aria-hidden="true"></canvas>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="chats.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
