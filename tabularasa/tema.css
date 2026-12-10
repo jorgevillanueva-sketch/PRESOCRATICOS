@@ -1,0 +1,152 @@
+@font-face{font-family:"IM Fell English";src:url(fonts/fell-italic-400-latin.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"IM Fell English";src:url(fonts/fell-normal-400-latin.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Libre Franklin";src:url(fonts/franklin-italic-400-latin-ext.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Libre Franklin";src:url(fonts/franklin-italic-400-latin.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Libre Franklin";src:url(fonts/franklin-normal-400-latin-ext.woff2) format("woff2");font-style:normal;font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Libre Franklin";src:url(fonts/franklin-normal-400-latin.woff2) format("woff2");font-style:normal;font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* TABULA RASA — identidad visual: «el gabinete de la Royal Society».
+   VOZ: curiosa, comprobable, con humor británico.
+   IDEA: papel de trapo crema y tinta sepia; tarjetas como ETIQUETAS DE ESPECÍMENES
+         (filete doble, ojal perforado e hilo); una lente de microscopio con las
+         celdas del corcho de Hooke; una carta del Almirantazgo como mapa.
+   COLOR: crema, sepia; óxido (experiencia), índigo (poder), verde herbario (mente),
+          ciruela (Hume) y latón del microscopio.
+   TIPO: IM Fell English (los tipos Fell, imprenta inglesa del XVII) para títulos y
+         originales; Libre Franklin para leer, sobria y muy legible. */
+:root{
+  --bg:#f3ead8; --bg2:#ebdfc6; --card:#fffaf0; --card2:#f7efdd; --linea:#d8c9a8;
+  --acento:#b5532a; --acento2:#2e4a7d; --acento3:#3f6b3a; --texto:#2b2118; --suave:#6a5a46; --ok:#3f6b3a; --mal:#b5532a;
+  --btn-txt:#fffaf0; --btn-sombra:rgba(43,33,24,.2); --r:4px; --rb:4px;
+  --sepia:#2b2118; --oxido:#b5532a; --indigo:#2e4a7d; --herbario:#3f6b3a; --ciruela:#7a3b6b; --laton:#a8823f;
+  --f:"Libre Franklin",system-ui,sans-serif; --tit:"IM Fell English",Georgia,serif; --orig:"IM Fell English",Georgia,serif;
+  --barra-bg:rgba(243,234,216,.95); --tab-bg:rgba(255,250,240,.97);
+  color-scheme:light;
+}
+html,body{background:var(--bg);font-size:17px}
+body{color:var(--texto);background:radial-gradient(900px 500px at 50% -10%,#fbf5e8,transparent 70%),var(--bg)}
+/* Papel de trapo: fibras y manchas de foxing */
+#fondo{overflow:hidden;background:
+  radial-gradient(circle at 18% 30%,rgba(168,130,63,.10) 0 18px,transparent 40px),
+  radial-gradient(circle at 82% 70%,rgba(168,130,63,.08) 0 24px,transparent 52px),
+  repeating-linear-gradient(103deg,rgba(43,33,24,.018) 0 2px,transparent 2px 7px)}
+.titulo{font-family:var(--tit);font-weight:400;letter-spacing:.02em;color:var(--sepia)}
+.titulo.peq{font-size:clamp(1.5rem,6.4vw,2.1rem)}
+h1,h2,h3{font-family:var(--tit);font-weight:400;color:var(--sepia)} h2{font-size:1.45rem} h3{font-size:1.15rem}
+.hero-orig{font-family:var(--orig);font-style:italic;color:var(--oxido);font-size:1.3rem}
+.muted{color:var(--suave)}
+a{color:var(--indigo)}
+.l-la,.l-en{font-family:var(--orig)}
+/* Barra superior y pestañas: filetes de imprenta */
+.barra{border-bottom:1px solid var(--sepia);box-shadow:0 3px 0 -1px var(--bg),0 4px 0 -1px var(--sepia)}
+.yo .av{background:var(--laton);color:var(--card);border:1.5px solid var(--sepia);border-radius:50%;font-family:var(--tit)}
+.yo b.marca{font-family:var(--tit);font-size:1.2rem;letter-spacing:.08em;color:var(--sepia)}
+.icono{background:var(--card);border:1px solid var(--sepia);border-radius:50%}
+.tabbar{border-top:1px solid var(--sepia)}
+.tabbar button{color:var(--suave);font-family:var(--tit);font-size:.86rem}
+.tabbar button.activo{color:var(--oxido);background:none;box-shadow:inset 0 3px 0 var(--oxido)}
+/* Tarjetas = etiquetas de especímenes (filete doble) */
+.card{background:var(--card);border:1px solid var(--sepia);border-radius:var(--r);box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 3.8px rgba(43,33,24,.55),0 2px 6px rgba(43,33,24,.12)}
+.btn{background:var(--oxido);color:var(--card);border:1px solid var(--sepia);border-radius:3px;font-family:var(--tit);font-size:1.08rem;letter-spacing:.02em;box-shadow:0 3px 0 var(--sepia);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--sepia)}
+.btn.prim{background:var(--indigo)}
+.btn.sec3{background:var(--herbario);color:var(--card)}
+.btn.sec,.btn.sec2{background:var(--card);color:var(--sepia);border:1px solid var(--sepia);box-shadow:0 2px 0 var(--linea)}
+.btn.oscuro{background:var(--sepia);color:var(--card)}
+.chip{background:var(--card);color:var(--sepia);border:1px solid var(--sepia);border-radius:2px;font-family:var(--tit);font-size:.86rem}
+.chip.osc{background:var(--sepia);color:var(--card)}
+.aviso{background:var(--card2);border:1px dashed var(--indigo);border-left:6px solid var(--indigo);border-radius:2px;color:var(--texto)}
+.explica{background:var(--card2);border-left:4px solid var(--laton);color:var(--texto);font-style:italic}
+input,textarea,select{background:var(--card);color:var(--texto);border:1px solid var(--sepia);border-radius:2px;font-family:var(--f)}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--laton);outline-offset:1px}
+/* Inicio: la lente de Hooke */
+.hero-lente{display:grid;place-items:center;margin:2px auto 4px}
+.lente{max-width:68vw;height:auto;filter:drop-shadow(0 6px 10px rgba(43,33,24,.25))}
+.lente .luz{animation:brilla 3.6s ease-in-out infinite}
+@keyframes brilla{50%{opacity:.75}}
+.continuar{background:var(--card);color:var(--texto);border:1px solid var(--sepia);border-left:10px solid var(--c);border-radius:3px}
+.continuar .muted,.continuar .sec-n{color:var(--suave)}
+.frase-dia{background:var(--card);border:1px solid var(--sepia);box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 3.8px var(--oxido)}
+.frase-dia .original{color:var(--sepia);font-size:1.4rem;font-style:italic}
+.frase-dia q{font-family:var(--orig);font-style:italic;font-size:1.15rem}
+.tile{text-align:center;border:1px solid var(--sepia)}
+.tile .emo{font-size:2.2rem}
+.tile h3{color:var(--card)} .tile .muted{color:rgba(255,250,240,.92)}
+.t-idolos{background:var(--ciruela)} .t-pollo{background:var(--oxido)} .t-lev{background:var(--indigo)} .t-rank{background:var(--herbario)}
+.grid2 .tile:not([class*=" t-"]){background:var(--card)}
+.grid2 .tile:not([class*=" t-"]) h3{color:var(--sepia)} .grid2 .tile:not([class*=" t-"]) .muted{color:var(--suave)}
+/* Ruta: vitrinas con etiqueta colgada de un hilo */
+.vitrina{position:relative;margin:40px auto 12px;max-width:340px;text-align:center;padding:14px 16px 12px;background:var(--card);border:1px solid var(--sepia);border-radius:3px;box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 3.8px var(--c),0 3px 8px rgba(43,33,24,.12);transform:rotate(-1deg)}
+.vitrina .hilo{position:absolute;left:50%;top:-22px;width:1px;height:22px;background:var(--sepia)}
+.vitrina .hilo::after{content:"";position:absolute;left:-5px;top:20px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:1px solid var(--sepia)}
+.vitrina small{display:block;font-family:var(--f);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--c);margin-top:6px}
+.vitrina b{display:block;font-family:var(--tit);font-weight:400;font-size:1.35rem;color:var(--sepia)}
+.vitrina i{color:var(--suave);font-family:var(--orig);font-size:1.02rem}
+.camino::before{border-left:1px dashed var(--sepia);opacity:.5}
+.nodo .bola{border-radius:50%;border:1.5px solid var(--sepia);background:radial-gradient(circle at 35% 30%,#fffaf0,#e9dcbf);box-shadow:inset 0 0 0 4px rgba(168,130,63,.35)}
+.nodo.hecha .bola{background:var(--c);box-shadow:inset 0 0 0 4px rgba(255,250,240,.35),0 3px 0 var(--sepia)}
+.nodo.siguiente .bola{background:var(--card);border:2.5px solid var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 22%,transparent);animation:latido 2.4s ease-in-out infinite}
+.nodo .nn{background:var(--card);color:var(--sepia);border:1px solid var(--sepia);border-radius:2px;padding:2px 8px;font-family:var(--tit);font-size:.86rem;box-shadow:inset 0 0 0 2px var(--card),inset 0 0 0 2.6px rgba(43,33,24,.4)}
+/* Estación: ficha de espécimen */
+.portada{background:var(--card);color:var(--texto);border:1px solid var(--sepia);border-radius:3px;box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 6px var(--c),0 4px 10px rgba(43,33,24,.14)}
+.portada .deco{position:absolute;inset:0;pointer-events:none;opacity:.5;background:radial-gradient(circle at 92% 10%,color-mix(in srgb,var(--c) 30%,transparent) 0 22px,transparent 23px)}
+.portada h1{font-size:1.7rem;color:var(--sepia)}
+.portada .sec-n{color:var(--c);font-family:var(--f);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase}
+.portada .lema{color:var(--oxido);font-family:var(--orig);font-style:italic;font-size:1.15rem}
+.pasos button{background:var(--card);border:1px solid var(--sepia);color:var(--sepia);border-radius:2px;font-family:var(--tit);font-size:.74rem;padding-left:2px;padding-right:2px}
+.pasos button.activo{background:var(--sepia);color:var(--card)}
+.burbuja.f{background:var(--card);border:1px solid var(--sepia);color:var(--texto);border-radius:2px 14px 14px 14px}
+.burbuja.yo{background:var(--indigo);color:var(--card);border-radius:14px 2px 14px 14px}
+.escribiendo{background:var(--card);border:1px solid var(--linea)}
+.opciones button{background:var(--card);border:1px solid var(--indigo);color:var(--indigo);border-radius:2px;font-family:var(--f);box-shadow:0 2px 0 var(--indigo)}
+.historia{border:1px solid var(--sepia);border-radius:3px}
+.historia .num{background:rgba(0,0,0,.35)}
+/* Textos originales: etiqueta de museo con ojal */
+.pergamino{position:relative;background:var(--card);color:var(--texto);border:1px solid var(--sepia);border-radius:3px;box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 4.8px rgba(43,33,24,.5),0 3px 8px rgba(43,33,24,.12)}
+.pergamino::before{content:"";position:absolute;top:12px;right:14px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--sepia);box-shadow:inset 0 0 0 2px var(--laton)}
+.pergamino .original{color:var(--sepia);font-family:var(--orig);font-size:1.42rem;line-height:1.35;font-style:italic}
+.pergamino .ref{color:var(--oxido);font-family:var(--tit);font-size:.98rem}
+.pergamino blockquote{font-family:var(--orig);font-size:1.15rem;border-left:3px solid var(--laton);padding-left:10px}
+.pergamino .muted,.pergamino small,.pergamino .translit{color:var(--suave)}
+/* Quiz */
+.opcion{background:var(--card);border:1px solid var(--sepia);color:var(--texto);border-radius:2px;font-family:var(--f);box-shadow:0 2px 0 var(--linea)}
+.opcion.ok{background:color-mix(in srgb,var(--ok) 16%,var(--card));border-color:var(--ok)}
+.reloj i{background:linear-gradient(90deg,var(--oxido),var(--laton),var(--herbario))}
+/* Juegos */
+.carta-burbuja{background:var(--card);color:var(--texto);border:1px solid var(--sepia);border-radius:3px;box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 4.8px var(--laton),0 4px 10px rgba(43,33,24,.14)}
+.carta-burbuja p{color:var(--sepia);font-family:var(--f);font-size:1.12rem}
+.carta-burbuja .chip{background:var(--sepia);color:var(--card);border:0}
+.cajas button{border:1px solid var(--sepia);background:var(--c);color:var(--card);border-radius:3px;box-shadow:0 3px 0 var(--sepia);font-family:var(--tit);font-size:1rem}
+.cajas button.ok-sel{box-shadow:0 0 0 3px var(--ok),0 3px 0 var(--sepia)}
+.cajas button.mal-sel{filter:grayscale(.6) brightness(.85)}
+.cajas button:disabled:not(.ok-sel):not(.mal-sel){opacity:.45}
+.lista-orden button{background:var(--card);border:1px solid var(--sepia);color:var(--texto);border-radius:2px;box-shadow:0 2px 0 var(--linea)}
+.lista-orden button.elegido{border-color:var(--oxido);box-shadow:0 2px 0 var(--oxido)}
+.lista-orden .num{font-family:var(--tit)}
+.escalera .peldano{background:linear-gradient(90deg,rgba(181,83,42,calc(.2 - var(--i)*.03)),var(--card));border:1px solid var(--sepia);border-radius:2px}
+/* Glosario: etiquetas colgantes */
+.ficha{background:var(--card);border:1px solid var(--sepia);border-radius:2px 12px 2px 2px;min-height:118px;box-shadow:0 2px 0 var(--linea)}
+.ficha .original{color:var(--sepia);font-family:var(--orig);font-size:1.3rem;font-style:italic}
+.ficha.ya{border-color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}
+.ficha.ya .original{color:var(--c)}
+.hoja{background:var(--card);color:var(--texto);border:1px solid var(--sepia)}
+.hoja .muted,.hoja small{color:var(--suave)} .hoja h2,.hoja .original{color:var(--sepia)}
+.hoja .chip{background:var(--sepia);color:var(--card)}
+.glos-barra{background:linear-gradient(var(--bg) 70%,transparent)}
+.anillo{background:radial-gradient(closest-side,var(--bg) 78%,transparent 80% 100%),conic-gradient(var(--oxido) calc(var(--p)*1%),var(--linea) 0)}
+.anillo b{color:var(--sepia);font-family:var(--tit)}
+/* Logros, ranking, certificado */
+.insignia{background:var(--card);border:1px dashed var(--linea);border-radius:2px;filter:grayscale(.9);opacity:.6}
+.insignia.si{filter:none;opacity:1;border:1px solid var(--sepia);box-shadow:inset 0 0 0 2px var(--card),inset 0 0 0 2.8px var(--laton)}
+.kpi{background:var(--card);border:1px solid var(--sepia);border-radius:2px}
+.podio .p1{background:var(--laton);color:var(--card)} .podio .p2{background:#b9ab90;color:var(--sepia)} .podio .p3{background:#9a6a44;color:var(--card)}
+.rk{background:var(--card);border:1px solid var(--linea);border-radius:2px}
+.certificado{background:var(--card);color:var(--texto);border:1px solid var(--sepia);box-shadow:inset 0 0 0 8px var(--card),inset 0 0 0 9px var(--sepia),inset 0 0 0 12px var(--card),inset 0 0 0 12.6px var(--laton);border-radius:2px;padding:38px 24px}
+.certificado .deco{height:6px;background:linear-gradient(90deg,#b5532a 0 25%,#2e4a7d 25% 50%,#3f6b3a 50% 75%,#7a3b6b 75%)}
+.certificado h1{color:var(--sepia);font-family:var(--tit)}
+.certificado .muted{color:var(--suave)}
+.mapa svg{background:#e7dcc4;border:1px solid var(--sepia);border-radius:2px;box-shadow:inset 0 0 0 3px var(--bg),0 3px 8px rgba(43,33,24,.15)}
+.mapa .rot{fill:var(--sepia);paint-order:stroke;stroke:#f6efe0;stroke-width:.7px;font-family:var(--f)}
+#toast{background:var(--sepia);color:var(--card);border:1px solid var(--laton);border-radius:2px}
+.video{border:1px solid var(--sepia);border-radius:2px}
+@media (prefers-reduced-motion:reduce){.lente .luz{animation:none}}
+@media print{body{background:#fff;color:#000}#fondo{display:none}}
