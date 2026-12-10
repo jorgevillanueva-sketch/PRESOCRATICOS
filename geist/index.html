@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GEIST · Idealismo y romanticismo</title>
+<meta name="claude:search" content="App educativa gamificada sobre el idealismo alemán y el romanticismo: Schiller y la educación estética, Novalis y el círculo de Jena, Hölderlin, Fichte (el Yo y los Discursos a la nación), Schelling, Alexander von Humboldt en Colombia, madame de Staël, y Hegel: la dialéctica, Napoleón en Jena, el amo y el esclavo, la historia como progreso de la libertad, la eticidad y la lechuza de Minerva. 14 estaciones con chats, textos en alemán con su cita y juegos como Amo y esclavo, La montaña de Humboldt y Cazamitos. Estética de crepúsculo romántico con mar de niebla y una espiral del espíritu.">
+<meta name="description" content="Aprende a Kant jugando: Ilustración, razón pura, imperativo categórico, dignidad, belleza y paz perpetua, con chats, alemán, juegos y retos.">
+<meta name="theme-color" content="#1a2133">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/karla-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bodoni-normal-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="tema.css">
+</head>
+<body>
+<div id="fondo" aria-hidden="true"></div>
+<header class="barra">
+  <button class="yo" id="yo" onclick="ir('#/perfil')" aria-label="Mi perfil"></button>
+  <button class="icono" id="btnSfx" onclick="alternar('sfx')" aria-label="Efectos de sonido">🔊</button>
+  <button class="icono" id="btnMusica" onclick="alternar('musica')" aria-label="Música: minueto de Königsberg">🎹</button>
+</header>
+<main id="app" tabindex="-1"></main>
+<nav class="tabbar" id="tabbar">
+  <button data-r="#/" onclick="ir('#/')"><span>🌄</span>Inicio</button>
+  <button data-r="#/ruta" onclick="ir('#/ruta')"><span>🌀</span>Estaciones</button>
+  <button data-r="#/juegos" onclick="ir('#/juegos')"><span>🎲</span>Juegos</button>
+  <button data-r="#/ranking" onclick="ir('#/ranking')"><span>🏆</span>Ranking</button>
+  <button data-r="#/logros" onclick="ir('#/logros')"><span>🏅</span>Logros</button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="confeti" aria-hidden="true"></canvas>
+<script src="config.js"></script>
+<script src="../serie.js"></script>
+<script src="tema.js"></script>
+<script src="data.js"></script>
+<script src="chats.js"></script>
+<script src="juegos.js"></script>
+<script src="motor.js"></script>
+</body>
+</html>
