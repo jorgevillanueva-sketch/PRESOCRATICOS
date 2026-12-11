@@ -452,8 +452,9 @@ const PARADAS = [
 ];
 
 const CRONO = [
+  { t: "Muere Avicena en Hamadán", a: 1037 },
   { t: "Anselmo escribe el Proslogion", a: 1077 }, { t: "Alfonso VI conquista Toledo", a: 1085 }, { t: "Fundación tradicional de la Universidad de Bolonia", a: 1088 },
-  { t: "Concilio de Soissons: primera condena de Abelardo", a: 1121 }, { t: "Muere Avicena en Hamadán (fecha de referencia)", a: 1037 },
+  { t: "Concilio de Soissons: primera condena de Abelardo", a: 1121 },
   { t: "Averroes escribe el Tratado decisivo", a: 1179 }, { t: "Maimónides termina la Guía de perplejos", a: 1190 }, { t: "Muere Averroes en Marrakech", a: 1198 },
   { t: "Bula Parens scientiarum: autonomía de la Universidad de París", a: 1231 }, { t: "Tomás de Aquino, maestro en París", a: 1256 },
   { t: "Muere Tomás de Aquino", a: 1274 }, { t: "Ockham huye de Aviñón", a: 1328 }, { t: "Muere Ockham en Múnich", a: 1347 }

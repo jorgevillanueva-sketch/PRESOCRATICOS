@@ -171,7 +171,7 @@ const CHATS = {
     { f: "Y las mónadas no tienen ventanas: nada entra ni sale de ellas." },
     { yo: [
       { t: "¿Entonces cómo se coordinan?", r: "Dios las sincronizó desde el principio, como relojes que marcan la misma hora sin tocarse ⏰⏰ Es la armonía preestablecida." },
-      { t: "¿Y la mente y el cuerpo?", r: "Así resuelvo el problema de Descartes: no se tocan, pero van perfectamente coordinados. ¡Elegante, ¿no?" }
+      { t: "¿Y la mente y el cuerpo?", r: "Así resuelvo el problema de Descartes: no se tocan, pero van perfectamente coordinados. ¡Elegante! ¿No?" }
     ] },
     { f: "Y una regla de oro: nada sucede sin una razón suficiente. Siempre puedes preguntar «¿por qué así y no de otro modo?» 🧐" }
   ],
