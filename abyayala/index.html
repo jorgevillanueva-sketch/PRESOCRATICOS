@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ABYA YALA · Pensamiento latinoamericano</title>
+<meta name="claude:search" content="App educativa gamificada sobre filosofía latinoamericana: Guamán Poma, Sor Juana, Simón Rodríguez, José Martí, Mariátegui, Salazar Bondy, Paulo Freire, Gustavo Gutiérrez, Enrique Dussel, Aníbal Quijano, María Lugones, el buen vivir, Estanislao Zuleta y Orlando Fals Borda.">
+<meta name="description" content="Aprende filosofía latinoamericana jugando: Guamán Poma, Sor Juana, Rodríguez, Martí, Mariátegui, Freire, Gutiérrez, Dussel, Quijano, Lugones, el buen vivir, Zuleta y Fals Borda, con entrevistas, juegos y retos.">
+<meta name="theme-color" content="#2a1a12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/asap-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/chivo-normal-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="tema.css">
+</head>
+<body>
+<div id="fondo" aria-hidden="true"></div>
+<header class="barra">
+  <button class="yo" id="yo" onclick="ir('#/perfil')" aria-label="Mi perfil"></button>
+  <button class="icono" id="btnSfx" onclick="alternar('sfx')" aria-label="Efectos de sonido">🔊</button>
+  <button class="icono" id="btnMusica" onclick="alternar('musica')" aria-label="Música: bambuco del telar">🎹</button>
+</header>
+<main id="app" tabindex="-1"></main>
+<nav class="tabbar" id="tabbar">
+  <button data-r="#/" onclick="ir('#/')"><span>🧶</span>Inicio</button>
+  <button data-r="#/ruta" onclick="ir('#/ruta')"><span>🌎</span>Estaciones</button>
+  <button data-r="#/juegos" onclick="ir('#/juegos')"><span>🎲</span>Juegos</button>
+  <button data-r="#/ranking" onclick="ir('#/ranking')"><span>🏆</span>Ranking</button>
+  <button data-r="#/logros" onclick="ir('#/logros')"><span>🏅</span>Logros</button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="confeti" aria-hidden="true"></canvas>
+<script src="config.js"></script>
+<script src="../serie.js"></script>
+<script src="tema.js"></script>
+<script src="data.js"></script>
+<script src="chats.js"></script>
+<script src="juegos.js"></script>
+<script src="motor.js"></script>
+</body>
+</html>
