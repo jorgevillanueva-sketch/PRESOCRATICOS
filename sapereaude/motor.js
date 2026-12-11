@@ -24,6 +24,8 @@ const color = (p) => SECCIONES[p.seccion]?.color || "var(--acento)";
 const ESTACIONES = PARADAS.map(p => p.id);
 const APP = TEMA.app;
 const CFG = window.APP_CONFIG || {};
+/* El docente decide si los estudiantes ven las otras apps de la serie (config.js: MOSTRAR_SERIE). */
+const VER_SERIE = CFG.MOSTRAR_SERIE === true;
 const anio = (a) => a < 0 ? `${-a} a. C.` : `${a} d. C.`;
 const LENGUA = (l) => (TEMA.lenguas || {})[l] || { tts: "es-ES", n: "español" };
 const ORIGINAL = (l) => l && l !== "es";
@@ -269,7 +271,7 @@ function vistaRegistro(editar = false, pre = null) {
   <label>Código o documento (si tu profe lo pide)</label><input id="rCodigo" maxlength="20" value="${esc(p.codigo || "")}">
   <p class="aviso">🔒 Tu nombre y tu avance llegan solo a tu profe, para acompañar tu aprendizaje. En el ranking, tus compañeros ven solo tu apodo y tu XP. No uses tu nombre real como apodo.</p>
   <button class="btn prim full" style="margin-top:8px">${editar ? "Guardar cambios" : esc(TEMA.botonEntrar || "¡Entrar!")}</button></form></div>
-  ${editar ? "" : `<p class="muted" style="text-align:center"><a href="#/master">Soy docente: panel del profe</a> · <a href="#/serie">Otras apps de la serie</a></p>`}`;
+  ${editar ? "" : `<p class="muted" style="text-align:center"><a href="#/master">Soy docente: panel del profe</a>${VER_SERIE ? ` · <a href="#/serie">Otras apps de la serie</a>` : ""}</p>`}`;
 }
 function usarPrevio() { const a = perfilPrevio(); if (!a) return; avatarSel = AVATARES.includes(a.avatar) ? a.avatar : avatarSel; pinta(vistaRegistro(false, a)); armarAvatares(); toast("Revisa tus datos y entra ✨"); }
 function armarAvatares() {
@@ -309,7 +311,7 @@ function vistaInicio() {
   ${TEMA.tiles ? TEMA.tiles() : ""}
   <div class="grid2">${TEMA.mapa ? `<div class="card click tile" onclick="ir('#/mapa')"><div class="emo">🗺️</div><h3>${esc(TEMA.mapa.corto)}</h3></div>` : ""}<div class="card click tile" onclick="ir('#/glosario')"><div class="emo">${esc(TEMA.glosario.icono)}</div><h3>${esc(TEMA.glosario.corto)}</h3></div>
   <div class="card click tile" onclick="ir('#/diario')"><div class="emo">🖋️</div><h3>Diario</h3><div class="muted">${E.reflexiones.length} reflexiones</div></div><div class="card click tile" onclick="ir('#/juegos')"><div class="emo">🎲</div><h3>Juegos</h3><div class="muted">${JUEGOS.length} retos</div></div></div>
-  <p class="muted" style="text-align:center;margin-top:18px"><a href="#/fuentes">📚 Fuentes académicas</a> · <a href="#/serie">🧭 Otras apps de la serie</a></p>`);
+  <p class="muted" style="text-align:center;margin-top:18px"><a href="#/fuentes">📚 Fuentes académicas</a>${VER_SERIE ? ` · <a href="#/serie">🧭 Otras apps de la serie</a>` : ""}</p>`);
 }
 
 /* -------------------------------- ruta -------------------------------- */
@@ -753,6 +755,7 @@ function vistaFuentes() {
 
 /* -------------------------- la serie completa -------------------------- */
 function vistaSerie() {
+  if (!VER_SERIE) return ir("#/");
   const S = window.SERIE || [];
   pinta(`<h1 class="titulo peq">🧭 La serie</h1><p class="muted">Una app por cada gran época de la filosofía, en orden cronológico. Tu personaje viaja contigo de una a otra.</p>
   ${S.map((a, i) => `<a class="card click serie-item ${a.id === APP ? "aqui" : ""}" href="${a.id === APP ? "#/" : esc(a.ruta)}" style="--c:${a.color}"><span class="num">${i + 1}</span><div style="flex:1"><b>${esc(a.nombre)}</b><div class="muted">${esc(a.tema)}</div></div>${a.id === APP ? `<span class="chip">Estás aquí</span>` : "<span>➜</span>"}</a>`).join("") || `<p class="muted">Sin conexión: la lista de la serie no se pudo cargar.</p>`}`);
@@ -767,7 +770,7 @@ function vistaPerfil() {
   <button class="btn peq" onclick="enviar().then(()=>{toast('☁️ Sincronizado');render()})">Enviar ahora</button></div>
   <div class="card"><h3>🔊 Sonido</h3><div class="fila"><button class="btn peq ${E.ajustes.sfx ? "" : "sec"}" onclick="alternar('sfx');render()">Efectos: ${E.ajustes.sfx ? "sí" : "no"}</button><button class="btn peq ${E.ajustes.musica ? "" : "sec"}" onclick="alternar('musica');render()">${esc(TEMA.musica?.nombre || "Música")}: ${E.ajustes.musica ? "sí" : "no"}</button></div></div>
   <div class="card"><h3>📲 Instalar en tu teléfono</h3><p class="muted">Android (Chrome): menú ⋮ → <b>Instalar aplicación</b>. iPhone (Safari): botón Compartir → <b>Agregar a inicio</b>. Funciona sin internet.</p>${instalable ? `<button class="btn peq" onclick="instalar()">Instalar ${esc(TEMA.nombre)}</button>` : ""}</div>
-  <div class="card"><p class="muted">${esc(TEMA.nombre)} v${esc(CFG.VERSION || "")} · <a href="#/fuentes">Fuentes</a> · <a href="#/diario">Diario</a> · <a href="#/glosario">Glosario</a> · <a href="#/serie">La serie</a> · <a href="#/master">Panel del profe</a></p></div>`);
+  <div class="card"><p class="muted">${esc(TEMA.nombre)} v${esc(CFG.VERSION || "")} · <a href="#/fuentes">Fuentes</a> · <a href="#/diario">Diario</a> · <a href="#/glosario">Glosario</a>${VER_SERIE ? ` · <a href="#/serie">La serie</a>` : ""} · <a href="#/master">Panel del profe</a></p></div>`);
 }
 function editarPerfil() { pinta(vistaRegistro(true)); armarAvatares(); }
 function descargar(blob, nombre) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
