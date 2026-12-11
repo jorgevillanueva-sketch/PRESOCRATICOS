@@ -1,0 +1,168 @@
+@font-face{font-family:"Libre Baskerville";src:url(fonts/baskerville-italic-400-latin-ext.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Libre Baskerville";src:url(fonts/baskerville-italic-400-latin.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Libre Baskerville";src:url(fonts/baskerville-normal-400-latin-ext.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Libre Baskerville";src:url(fonts/baskerville-normal-400-latin.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-italic-500-latin-ext.woff2) format("woff2");font-style:italic;font-weight:500;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-italic-500-latin.woff2) format("woff2");font-style:italic;font-weight:500;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-normal-700-latin-ext.woff2) format("woff2");font-style:normal;font-weight:700;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-normal-700-latin.woff2) format("woff2");font-style:normal;font-weight:700;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Source Sans 3";src:url(fonts/sourcesans-italic-400-latin-ext.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Source Sans 3";src:url(fonts/sourcesans-italic-400-latin.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Source Sans 3";src:url(fonts/sourcesans-normal-400-latin-ext.woff2) format("woff2");font-style:normal;font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Source Sans 3";src:url(fonts/sourcesans-normal-400-latin.woff2) format("woff2");font-style:normal;font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* LUCES — identidad visual: «un salón parisino de noche».
+   VOZ: brillante, conversadora, crítica, con ingenio de salón.
+   IDEA: azul medianoche con luz de vela; tarjetas como espejos rococó con marco
+         dorado fino y esquinas en volutas; cabeceras como medallones ovalados con
+         números romanos; una araña de cristal cuyas velas se encienden con cada
+         estación; el mapa es Europa de noche, con la costa dibujada en oro.
+   COLOR: medianoche y oro de vela; pasteles rococó: oro (razón), rosa (poder),
+          menta (naturaleza) y lavanda (derechos).
+   TIPO: Playfair Display (contraste alto, como los tipos de Didot y Baskerville)
+         para títulos; Libre Baskerville para los originales; Source Sans 3 para leer. */
+:root{
+  --bg:#141a33; --bg2:#0f1429; --card:#1d2547; --card2:#232c55; --linea:#3b4573;
+  --acento:#ffcf6b; --acento2:#f4a6b8; --acento3:#9fd8c4; --texto:#f6f1e4; --suave:#c4c8dc; --ok:#9fd8c4; --mal:#f4a6b8;
+  --btn-txt:#141a33; --btn-sombra:rgba(0,0,0,.4); --r:14px; --rb:999px;
+  --oro:#ffcf6b; --oro2:#c99a3c; --rosa:#f4a6b8; --menta:#9fd8c4; --lavanda:#b9a7e8; --cera:#fff6e0;
+  --f:"Source Sans 3",system-ui,sans-serif; --tit:"Playfair Display",Georgia,serif; --orig:"Libre Baskerville",Georgia,serif;
+  --barra-bg:rgba(15,20,41,.94); --tab-bg:rgba(15,20,41,.97);
+  color-scheme:dark;
+}
+html,body{background:var(--bg);font-size:17.5px}
+body{color:var(--texto);background:
+  radial-gradient(700px 480px at 50% -8%,rgba(255,207,107,.16),transparent 70%),
+  radial-gradient(600px 400px at 0% 100%,rgba(185,167,232,.08),transparent 70%),var(--bg)}
+/* Papel pintado de salón: rombos dorados muy tenues y chispas de vela */
+#fondo{overflow:hidden;background:
+  repeating-linear-gradient(45deg,rgba(255,207,107,.035) 0 1px,transparent 1px 26px),
+  repeating-linear-gradient(-45deg,rgba(255,207,107,.035) 0 1px,transparent 1px 26px)}
+#fondo::after{content:"";position:absolute;inset:0;opacity:.6;background:
+  radial-gradient(circle,rgba(255,246,216,.55) 0 1px,transparent 1.5px) 0 0/97px 89px,
+  radial-gradient(circle,rgba(255,207,107,.4) 0 .8px,transparent 1.4px) 40px 30px/71px 113px}
+.titulo{font-family:var(--tit);font-weight:700;letter-spacing:.12em;color:var(--oro);text-shadow:0 0 18px rgba(255,207,107,.45)}
+.titulo.peq{font-size:clamp(1.4rem,6vw,2rem);letter-spacing:.04em}
+h1,h2,h3{font-family:var(--tit);font-weight:700;color:var(--cera)} h2{font-size:1.42rem} h3{font-size:1.12rem}
+.hero-orig{font-family:var(--tit);font-style:italic;font-weight:500;color:var(--rosa);font-size:1.45rem}
+.muted{color:var(--suave)}
+a{color:var(--oro)}
+.l-fr,.l-it,.l-en{font-family:var(--orig)}
+/* Barra superior y pestañas: friso dorado */
+.barra{border-bottom:1px solid var(--oro2);box-shadow:0 3px 0 -1px var(--bg2),0 4px 0 -1px rgba(255,207,107,.45)}
+.yo .av{background:radial-gradient(circle at 35% 30%,#fff3c4,var(--oro) 60%,var(--oro2));color:var(--bg);border:0;border-radius:50%;font-family:var(--tit);font-weight:700}
+.yo b.marca{font-family:var(--tit);font-size:1.2rem;letter-spacing:.2em;color:var(--oro)}
+.icono{background:var(--card);border:1px solid var(--oro2);border-radius:50%}
+.tabbar{border-top:1px solid var(--oro2)}
+.tabbar button{color:var(--suave);font-family:var(--f);font-size:.82rem}
+.tabbar button.activo{color:var(--oro);background:radial-gradient(60% 80% at 50% 0%,rgba(255,207,107,.22),transparent 70%)}
+/* Tarjetas = espejos rococó: marco dorado fino y volutas en las esquinas */
+.card{background:
+  radial-gradient(circle at 0 0,transparent 9px,rgba(255,207,107,.55) 9.5px 10.5px,transparent 11px),
+  radial-gradient(circle at 100% 0,transparent 9px,rgba(255,207,107,.55) 9.5px 10.5px,transparent 11px),
+  radial-gradient(circle at 0 100%,transparent 9px,rgba(255,207,107,.55) 9.5px 10.5px,transparent 11px),
+  radial-gradient(circle at 100% 100%,transparent 9px,rgba(255,207,107,.55) 9.5px 10.5px,transparent 11px),
+  linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid rgba(255,207,107,.5);border-radius:var(--r);box-shadow:inset 0 0 0 4px rgba(20,26,51,.0),inset 0 0 0 5px rgba(255,207,107,.14),0 10px 24px rgba(0,0,0,.35)}
+.btn{background:linear-gradient(180deg,#ffe29a,var(--oro) 55%,#e9b14d);color:var(--bg);border:0;border-radius:999px;font-family:var(--tit);font-weight:700;font-size:1.04rem;letter-spacing:.02em;box-shadow:0 4px 0 #8a6420,0 0 16px rgba(255,207,107,.25);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #8a6420}
+.btn.prim{background:linear-gradient(180deg,#fbd0dc,var(--rosa));color:var(--bg);box-shadow:0 4px 0 #a35f72,0 0 16px rgba(244,166,184,.25)}
+.btn.sec3{background:linear-gradient(180deg,#c9efe2,var(--menta));color:var(--bg);box-shadow:0 4px 0 #4f8a76}
+.btn.sec,.btn.sec2{background:transparent;color:var(--oro);border:1px solid var(--oro);box-shadow:none}
+.btn.oscuro{background:var(--bg2);color:var(--oro);border:1px solid var(--oro2);box-shadow:none}
+.chip{background:transparent;color:var(--oro);border:1px solid var(--oro2);border-radius:999px;font-family:var(--f);font-size:.82rem}
+.chip.osc{background:var(--oro);color:var(--bg)}
+.aviso{background:rgba(185,167,232,.1);border:1px solid var(--lavanda);border-left:5px solid var(--lavanda);border-radius:12px;color:var(--texto)}
+.explica{background:rgba(255,207,107,.08);border-left:4px solid var(--oro);color:var(--texto)}
+input,textarea,select{background:var(--bg2);color:var(--texto);border:1px solid var(--linea);border-radius:10px;font-family:var(--f)}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--oro);outline-offset:1px}
+::placeholder{color:#8f95b4}
+/* Inicio: la araña de cristal */
+.hero-arana{display:grid;place-items:center;margin:0 auto 2px}
+.arana{max-width:80vw;height:auto;overflow:visible}
+.arana .llama{transform-box:fill-box;transform-origin:50% 100%;animation:titila 1.7s ease-in-out infinite alternate}
+@keyframes titila{0%{transform:scale(1,1) skewX(0)}35%{transform:scale(.92,1.08) skewX(2deg)}70%{transform:scale(1.04,.95) skewX(-2deg)}100%{transform:scale(.97,1.04) skewX(1deg)}}
+.continuar{background:var(--card);color:var(--texto);border:1px solid rgba(255,207,107,.45);border-left:8px solid var(--c);border-radius:14px}
+.continuar .muted,.continuar .sec-n{color:var(--suave)}
+.frase-dia{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--oro2);border-radius:60px 60px 14px 14px;text-align:center}
+.frase-dia .original{color:var(--oro);font-size:1.3rem;font-style:italic}
+.frase-dia q{font-family:var(--orig);font-style:italic;font-size:1.08rem}
+.tile{text-align:center;border:1px solid rgba(255,255,255,.2);border-radius:18px}
+.tile .emo{font-size:2.2rem}
+.tile h3{color:var(--bg)} .tile .muted{color:rgba(20,26,51,.8)}
+.t-poder{background:linear-gradient(160deg,#ffe29a,var(--oro))} .t-citas{background:linear-gradient(160deg,#fbd0dc,var(--rosa))} .t-juicio{background:linear-gradient(160deg,#d8ccf6,var(--lavanda))} .t-rank{background:linear-gradient(160deg,#c9efe2,var(--menta))}
+.grid2 .tile:not([class*=" t-"]){background:var(--card)}
+.grid2 .tile:not([class*=" t-"]) h3{color:var(--cera)} .grid2 .tile:not([class*=" t-"]) .muted{color:var(--suave)}
+/* Ruta: medallones de salón con número romano */
+.salon-cab{display:flex;align-items:center;gap:14px;margin:34px auto 12px;max-width:360px;padding:10px 20px 10px 10px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 22%,var(--card)),var(--card));border:1px solid var(--c);border-radius:999px;box-shadow:0 0 22px color-mix(in srgb,var(--c) 25%,transparent)}
+.salon-cab .numero{flex:none;display:grid;place-items:center;width:54px;height:66px;border-radius:50%;background:var(--bg2);border:2px solid var(--c);color:var(--c);font-family:var(--tit);font-weight:700;font-size:1.3rem;box-shadow:inset 0 0 0 4px var(--bg2),inset 0 0 0 5px color-mix(in srgb,var(--c) 55%,transparent)}
+.salon-cab b{display:block;font-family:var(--tit);font-weight:700;font-size:1.2rem;color:var(--cera);line-height:1.2}
+.salon-cab i{color:var(--c);font-family:var(--tit);font-style:italic;font-weight:500;font-size:1rem}
+.camino::before{border-left:1px dotted var(--oro2);opacity:.7}
+.nodo .bola{border-radius:50%;border:1.5px solid var(--oro2);background:radial-gradient(circle at 40% 30%,#3a4372,var(--bg2));box-shadow:inset 0 0 0 4px rgba(255,207,107,.08)}
+.nodo.hecha .bola{background:radial-gradient(circle at 40% 30%,#fff6e0,var(--c) 70%);border-color:var(--c);box-shadow:0 0 18px color-mix(in srgb,var(--c) 70%,transparent),0 0 4px var(--c)}
+.nodo.siguiente .bola{background:var(--bg2);border:2.5px solid var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 22%,transparent);animation:latido 2.4s ease-in-out infinite}
+.nodo .nn{background:var(--bg2);color:var(--cera);border:1px solid var(--linea);border-radius:999px;padding:2px 10px;font-family:var(--f);font-size:.86rem}
+/* Estación: retrato en marco ovalado */
+.portada{background:linear-gradient(180deg,var(--card2),var(--card));color:var(--texto);border:1px solid var(--c);border-radius:90px 90px 16px 16px;box-shadow:inset 0 0 0 5px var(--card2),inset 0 0 0 6px color-mix(in srgb,var(--c) 60%,transparent),0 10px 24px rgba(0,0,0,.35)}
+.portada .deco{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 50% 0%,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%)}
+.portada h1{font-size:1.7rem;color:var(--cera)}
+.portada .sec-n{color:var(--c);font-family:var(--f);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase}
+.portada .lema{color:var(--c);font-family:var(--tit);font-style:italic;font-weight:500;font-size:1.15rem}
+.pasos button{background:var(--bg2);border:1px solid var(--linea);color:var(--suave);border-radius:999px;font-family:var(--f);font-size:.74rem;padding-left:2px;padding-right:2px}
+.pasos button.activo{background:var(--oro);border-color:var(--oro);color:var(--bg)}
+.burbuja.f{background:var(--card2);border:1px solid rgba(255,207,107,.35);color:var(--texto);border-radius:4px 18px 18px 18px}
+.burbuja.yo{background:linear-gradient(180deg,#fbd0dc,var(--rosa));color:var(--bg);border-radius:18px 4px 18px 18px}
+.escribiendo{background:var(--card2);border:1px solid var(--linea)}
+.opciones button{background:transparent;border:1px solid var(--rosa);color:var(--rosa);border-radius:999px;font-family:var(--f)}
+.historia{border:1px solid rgba(255,207,107,.4);border-radius:18px}
+.historia .num{background:rgba(0,0,0,.35)}
+/* Textos originales: carta lacrada a la luz de la vela */
+.pergamino{position:relative;background:radial-gradient(120% 80% at 50% 0%,rgba(255,207,107,.12),transparent 60%),var(--card);color:var(--texto);border:1px solid var(--oro2);border-radius:16px;box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px rgba(255,207,107,.25),0 10px 22px rgba(0,0,0,.3)}
+.pergamino::before{content:"";position:absolute;top:12px;right:14px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb3c2,#b3475f 70%);box-shadow:0 0 0 2px rgba(179,71,95,.35)}
+.pergamino .original{color:var(--oro);font-family:var(--orig);font-size:1.3rem;line-height:1.45;font-style:italic}
+.pergamino .ref{color:var(--rosa);font-family:var(--tit);font-style:italic;font-size:.98rem}
+.pergamino blockquote{font-family:var(--orig);font-size:1.1rem;border-left:3px solid var(--oro);padding-left:10px}
+.pergamino .muted,.pergamino small,.pergamino .translit{color:var(--suave)}
+/* Quiz */
+.opcion{background:var(--card2);border:1px solid var(--linea);color:var(--texto);border-radius:14px;font-family:var(--f)}
+.opcion.ok{background:color-mix(in srgb,var(--ok) 22%,var(--card));border-color:var(--ok)}
+.reloj i{background:linear-gradient(90deg,var(--rosa),var(--oro),var(--menta))}
+/* Juegos */
+.carta-burbuja{background:radial-gradient(120% 80% at 50% 0%,rgba(255,207,107,.14),transparent 60%),var(--card2);color:var(--texto);border:1px solid var(--oro2);border-radius:18px;box-shadow:0 10px 22px rgba(0,0,0,.35)}
+.carta-burbuja p{color:var(--cera);font-family:var(--f);font-size:1.12rem}
+.carta-burbuja .chip{background:var(--oro);color:var(--bg);border:0}
+.cajas button{border:0;background:var(--c);color:var(--bg);border-radius:16px;box-shadow:0 4px 0 rgba(0,0,0,.35),0 0 14px color-mix(in srgb,var(--c) 30%,transparent);font-family:var(--tit);font-weight:700;font-size:1rem}
+.cajas button.ok-sel{box-shadow:0 0 0 3px var(--cera),0 4px 0 rgba(0,0,0,.35)}
+.cajas button.mal-sel{filter:grayscale(.6) brightness(.7)}
+.cajas button:disabled:not(.ok-sel):not(.mal-sel){opacity:.45}
+.lista-orden button{background:var(--card2);border:1px solid var(--linea);color:var(--texto);border-radius:14px}
+.lista-orden button.elegido{border-color:var(--oro);box-shadow:0 0 0 2px var(--oro)}
+.lista-orden .num{font-family:var(--tit);color:var(--oro)}
+.escalera .peldano{background:linear-gradient(90deg,rgba(255,207,107,calc(.25 - var(--i)*.03)),var(--card));border:1px solid var(--linea);border-radius:12px}
+/* Glosario: tarjetas de visita del salón */
+.ficha{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--linea);border-radius:16px;min-height:118px}
+.ficha .original{color:var(--oro);font-family:var(--orig);font-size:1.15rem;font-style:italic}
+.ficha.ya{border-color:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 30%,transparent),inset 0 0 0 1px var(--c)}
+.ficha.ya .original{color:var(--c)}
+.hoja{background:var(--card);color:var(--texto);border:1px solid var(--oro2)}
+.hoja .muted,.hoja small{color:var(--suave)} .hoja h2,.hoja .original{color:var(--oro)}
+.hoja .chip{background:var(--oro);color:var(--bg)}
+.glos-barra{background:linear-gradient(var(--bg) 70%,transparent)}
+.anillo{background:radial-gradient(closest-side,var(--bg) 78%,transparent 80% 100%),conic-gradient(var(--oro) calc(var(--p)*1%),var(--linea) 0)}
+.anillo b{color:var(--oro);font-family:var(--tit)}
+/* Logros, ranking, certificado */
+.insignia{background:var(--card);border:1px dashed var(--linea);border-radius:16px;filter:grayscale(.9);opacity:.55}
+.insignia.si{filter:none;opacity:1;border:1px solid var(--oro2);box-shadow:0 0 14px rgba(255,207,107,.2)}
+.kpi{background:var(--card);border:1px solid var(--linea);border-radius:14px}
+.podio .p1{background:var(--oro);color:var(--bg)} .podio .p2{background:#d9dcea;color:var(--bg)} .podio .p3{background:#d99b6c;color:var(--bg)}
+.rk{background:var(--card);border:1px solid var(--linea);border-radius:14px}
+.certificado{background:radial-gradient(90% 60% at 50% 0%,rgba(255,207,107,.16),transparent 70%),var(--card);color:var(--texto);border:1px solid var(--oro);box-shadow:inset 0 0 0 8px var(--card),inset 0 0 0 9px var(--oro2),inset 0 0 0 12px var(--card),inset 0 0 0 12.6px rgba(255,207,107,.5);border-radius:18px;padding:38px 24px}
+.certificado .deco{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--oro) 0 25%,var(--rosa) 25% 50%,var(--menta) 50% 75%,var(--lavanda) 75%)}
+.certificado h1{color:var(--oro);font-family:var(--tit)}
+.certificado .muted{color:var(--suave)}
+.mapa svg{background:#1c2448;border:1px solid var(--oro2);border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.mapa .rot{fill:var(--cera);paint-order:stroke;stroke:#0b1029;stroke-width:.7px;font-family:var(--f)}
+#toast{background:var(--oro);color:var(--bg);border:0;border-radius:999px}
+.video{border:1px solid var(--oro2);border-radius:14px}
+@media (prefers-reduced-motion:reduce){.arana .llama{animation:none}}
+@media print{body{background:#fff;color:#000}#fondo{display:none}.certificado{background:#fff;color:#000}.certificado h1{color:#7a5a12}}

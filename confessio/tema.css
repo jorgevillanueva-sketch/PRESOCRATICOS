@@ -1,0 +1,165 @@
+/* CONFESSIO — identidad visual: «catedral de noche, iluminada desde dentro».
+   VOZ: solemne pero cálida, como una vela en una nave oscura.
+   IDEA: vitrales unidos por plomo negro y un rosetón que se enciende con el progreso.
+   COLOR: noche violeta casi negra; vidrios rubí, ámbar, cobalto, esmeralda y amatista; oro viejo.
+   TIPO: Uncial Antiqua (letra de códice) para títulos, Alegreya Sans para leer, Cardo para latín y griego.
+   FORMA: arcos de medio punto en tarjetas y botones, bordes gruesos de «plomo». */
+@font-face{font-family:"Alegreya Sans";src:url(fonts/alegreya-normal-400-latin-ext.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Alegreya Sans";src:url(fonts/alegreya-normal-400-latin.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Alegreya Sans";src:url(fonts/alegreya-normal-700-latin-ext.woff2) format("woff2");font-style:normal;font-weight:700;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Alegreya Sans";src:url(fonts/alegreya-normal-700-latin.woff2) format("woff2");font-style:normal;font-weight:700;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Alegreya Sans";src:url(fonts/alegreya-normal-800-latin-ext.woff2) format("woff2");font-style:normal;font-weight:800;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Alegreya Sans";src:url(fonts/alegreya-normal-800-latin.woff2) format("woff2");font-style:normal;font-weight:800;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Cardo";src:url(fonts/cardo-italic-400-latin-ext.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Cardo";src:url(fonts/cardo-italic-400-latin.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Cardo";src:url(fonts/cardo-normal-400-greek-ext.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+1F00-1FFF}
+@font-face{font-family:"Cardo";src:url(fonts/cardo-normal-400-greek.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF}
+@font-face{font-family:"Cardo";src:url(fonts/cardo-normal-400-latin-ext.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Cardo";src:url(fonts/cardo-normal-400-latin.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Cardo";src:url(fonts/cardo-normal-700-greek-ext.woff2) format("woff2");font-style:normal;font-weight:700;font-display:swap;unicode-range:U+1F00-1FFF}
+@font-face{font-family:"Cardo";src:url(fonts/cardo-normal-700-greek.woff2) format("woff2");font-style:normal;font-weight:700;font-display:swap;unicode-range:U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF}
+@font-face{font-family:"Cardo";src:url(fonts/cardo-normal-700-latin-ext.woff2) format("woff2");font-style:normal;font-weight:700;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Cardo";src:url(fonts/cardo-normal-700-latin.woff2) format("woff2");font-style:normal;font-weight:700;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Uncial Antiqua";src:url(fonts/uncial-normal-400-latin-ext.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Uncial Antiqua";src:url(fonts/uncial-normal-400-latin.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{
+  --bg:#110d1a; --bg2:#171126; --card:#1c1630; --card2:#241c3d; --linea:#3a2f58;
+  --acento:#e0a526; --acento2:#d64545; --acento3:#3a6fd8; --texto:#f3ecdc; --suave:#b9aed0; --ok:#36b37e; --mal:#ef5a5a;
+  --btn-txt:#1a1206; --btn-sombra:rgba(224,165,38,.3); --r:14px; --rb:12px;
+  --plomo:#07050c; --oro:#c99a3a;
+  --f:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --tit:"Uncial Antiqua","Cardo",Georgia,serif; --orig:"Cardo",Georgia,serif;
+  --barra-bg:rgba(17,13,26,.88); --tab-bg:rgba(23,17,38,.94);
+  color-scheme:dark;
+}
+html,body{background:var(--bg)}
+body{background:
+  radial-gradient(600px 420px at 50% -8%,rgba(224,165,38,.18),transparent 70%),
+  radial-gradient(500px 600px at -10% 40%,rgba(58,111,216,.14),transparent 70%),
+  radial-gradient(500px 600px at 110% 70%,rgba(214,69,69,.12),transparent 70%),var(--bg);background-attachment:fixed;color:var(--texto)}
+#fondo{background:
+  linear-gradient(90deg,transparent 49.6%,rgba(201,154,58,.05) 50%,transparent 50.4%) 0 0/120px 100%;opacity:1}
+.titulo{font-family:var(--tit);font-weight:400;letter-spacing:.04em;color:var(--oro);text-shadow:0 0 18px rgba(224,165,38,.35)}
+.titulo.peq{font-size:clamp(1.5rem,6.2vw,2.1rem)}
+h1,h2,h3{font-family:var(--tit);font-weight:400;letter-spacing:.02em} h2{font-size:1.45rem;color:#f6d78b} h3{font-size:1.15rem}
+.hero-orig{font-family:var(--orig);font-style:italic;color:#f6d78b;font-size:1.35rem}
+.muted{color:var(--suave)}
+a{color:#f6d78b}
+.l-la{font-family:var(--orig)}
+/* Barra superior y pestañas: plomo y oro */
+.barra{border-bottom:2px solid var(--plomo);box-shadow:0 2px 0 rgba(201,154,58,.25)}
+.yo .av{background:radial-gradient(circle at 35% 30%,#fff3c4,#e0a526 55%,#7a4b0c);color:#1a1206;border:3px solid var(--plomo);box-shadow:0 0 0 2px var(--oro);font-family:var(--tit)}
+.yo b.marca{font-family:var(--tit);font-size:1.1rem;letter-spacing:.12em;color:var(--oro)}
+.icono{background:var(--card);border:2px solid var(--plomo);box-shadow:0 0 0 1px var(--linea);border-radius:50% 50% 12px 12px}
+.tabbar{border-top:3px solid var(--plomo);box-shadow:0 -1px 0 var(--oro)}
+.tabbar button{color:var(--suave);border-radius:999px 999px 10px 10px}
+.tabbar button.activo{background:linear-gradient(180deg,rgba(224,165,38,.28),rgba(224,165,38,.06));color:#f6d78b}
+/* Tarjetas = paneles de vitral: arco arriba, plomo alrededor */
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:3px solid var(--plomo);box-shadow:0 0 0 1px var(--linea),0 14px 30px rgba(0,0,0,.45);border-radius:22px 22px var(--r) var(--r)}
+.btn{background:linear-gradient(180deg,#f2c35a,#e0a526 55%,#b07a14);color:#1a1206;border:2px solid var(--plomo);font-weight:800;border-radius:999px 999px 12px 12px;box-shadow:0 0 0 1px rgba(255,235,180,.25) inset,0 8px 18px var(--btn-sombra)}
+.btn.prim{background:linear-gradient(180deg,#ec6d6d,#d64545 55%,#9e2626);color:#fff}
+.btn.sec3{background:linear-gradient(180deg,#6a95ec,#3a6fd8 55%,#234a9e);color:#fff}
+.btn.sec,.btn.sec2{background:var(--card2);color:var(--texto);border:2px solid var(--linea);box-shadow:none}
+.btn.oscuro{background:var(--plomo);color:#f6d78b;border-color:var(--oro)}
+.chip{background:rgba(224,165,38,.16);color:#f6d78b;border:1px solid rgba(224,165,38,.35)}
+.chip.osc{background:var(--plomo);color:var(--texto)}
+.aviso{background:rgba(58,111,216,.14);border:2px solid rgba(58,111,216,.45);border-radius:18px 18px 10px 10px;color:var(--texto)}
+.explica{background:rgba(224,165,38,.1);border-left:4px solid var(--oro);color:var(--texto)}
+input,textarea,select{background:#0d0a16;color:var(--texto);border:2px solid var(--linea);border-radius:12px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--oro);outline-offset:1px}
+/* Rosetón del inicio */
+.hero-roseton{display:grid;place-items:center;margin:4px auto 6px}
+.roseton{max-width:72vw;height:auto;filter:drop-shadow(0 0 26px rgba(224,165,38,.28))}
+.roseton .luz{animation:vela 5s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes vela{50%{filter:brightness(1.25) saturate(1.15)}}
+.continuar{background:linear-gradient(160deg,var(--c),#1c1630 85%);color:#fff;border:3px solid var(--plomo);box-shadow:0 0 0 1px var(--oro),0 16px 30px rgba(0,0,0,.5);border-radius:120px 120px 16px 16px;padding-top:26px}
+.continuar .muted,.continuar .sec-n{color:rgba(255,255,255,.88)}
+.frase-dia{background:linear-gradient(180deg,#2a2040,#1c1630);border:3px solid var(--plomo);box-shadow:0 0 0 1px var(--oro)}
+.frase-dia .original{color:#f6d78b;font-size:1.45rem}
+.frase-dia q{font-family:var(--orig);font-style:italic;font-size:1.15rem}
+.tile{border-radius:90px 90px 14px 14px;padding-top:22px;text-align:center;border:3px solid var(--plomo)}
+.tile .emo{font-size:2.2rem}
+.tile h3{color:#fff}
+.tile .muted{color:rgba(255,255,255,.82)}
+.t-rueda{background:linear-gradient(180deg,#9b6ae0,#4b2a86)} .t-pirata{background:linear-gradient(180deg,#d64545,#6e1a1a)}
+.t-tiempo{background:linear-gradient(180deg,#3a6fd8,#1b3270)} .t-rank{background:linear-gradient(180deg,#2e9e6a,#124a33)}
+.grid2 .tile:not([class*=" t-"]){background:linear-gradient(180deg,#2a2040,#1c1630)}
+/* Ruta: lancetas de vitral */
+.vitral-cab{position:relative;margin:34px auto 10px;max-width:330px;text-align:center;padding:30px 16px 16px;border-radius:160px 160px 12px 12px;border:4px solid var(--plomo);box-shadow:0 0 0 1.5px var(--oro),0 0 30px color-mix(in srgb,var(--c) 45%,transparent);
+  background:
+    linear-gradient(90deg,transparent 32%,var(--plomo) 32% 33%,transparent 33% 66%,var(--plomo) 66% 67%,transparent 67%),
+    linear-gradient(0deg,transparent 48%,var(--plomo) 48% 50%,transparent 50%),
+    linear-gradient(160deg,color-mix(in srgb,var(--c) 85%,#fff),var(--c) 50%,color-mix(in srgb,var(--c) 55%,#000))}
+.vitral-cab b{position:relative;display:block;font-family:var(--tit);font-weight:400;font-size:1.3rem;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.vitral-cab small{position:relative;color:#fff;opacity:.92;font-style:italic;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.vitral-cab .arco{position:absolute;left:50%;top:7px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle,#fff3c4,#e0a526);border:3px solid var(--plomo)}
+.camino::before{border-left:3px solid var(--plomo);box-shadow:1px 0 0 rgba(201,154,58,.35)}
+.nodo .bola{border-radius:50% 50% 14px 14px;border:4px solid var(--plomo);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,#2a2040),#1c1630);box-shadow:0 0 0 1px var(--linea);filter:saturate(.5)}
+.nodo.hecha .bola{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 60%);box-shadow:0 0 0 1.5px var(--oro),0 0 24px color-mix(in srgb,var(--c) 70%,transparent);filter:none}
+.nodo.siguiente .bola{filter:none;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 55%,#fff),color-mix(in srgb,var(--c) 70%,#000));animation:latido 2.4s ease-in-out infinite;box-shadow:0 0 0 1.5px var(--oro),0 0 30px var(--c)}
+.nodo .nn{background:var(--plomo);color:var(--texto);border-radius:10px;padding:3px 10px;border:1px solid var(--linea)}
+/* Estación */
+.portada{background:linear-gradient(170deg,color-mix(in srgb,var(--c) 85%,#fff) 0,var(--c) 35%,#1a1426 100%);color:#fff;border:4px solid var(--plomo);box-shadow:0 0 0 1.5px var(--oro),0 18px 40px rgba(0,0,0,.5);border-radius:160px 160px 18px 18px;padding-top:34px}
+.portada .deco{position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.5%,rgba(7,5,12,.55) 49.5% 50.5%,transparent 50.5%),radial-gradient(circle at 50% 12%,rgba(255,243,196,.4),transparent 40%);border-radius:inherit;pointer-events:none}
+.portada .lema{color:#fff;font-family:var(--orig);font-style:italic;font-size:1.15rem}
+.pasos button{background:var(--card2);border:2px solid var(--plomo);color:var(--texto);border-radius:999px 999px 10px 10px}
+.pasos button.activo{background:linear-gradient(180deg,#f2c35a,#b07a14);color:#1a1206}
+.burbuja.f{background:var(--card2);border:2px solid var(--plomo);color:var(--texto)}
+.burbuja.yo{background:linear-gradient(180deg,#3a6fd8,#234a9e);color:#fff;border:2px solid var(--plomo)}
+.escribiendo{background:var(--card2)}
+.opciones button{background:var(--card);border:2px solid var(--oro);color:#f6d78b;border-radius:999px 999px 12px 12px}
+.historia{border:4px solid var(--plomo);box-shadow:0 0 0 1.5px var(--oro),0 14px 30px rgba(0,0,0,.5);border-radius:120px 120px 16px 16px;padding-top:30px}
+.historia .num{background:rgba(0,0,0,.35)}
+/* Códice: textos originales como páginas iluminadas */
+.pergamino{background:linear-gradient(180deg,#f4e7c8,#e9d6a8);color:#2a1a08;border:3px solid var(--plomo);box-shadow:0 0 0 1.5px var(--oro),0 12px 26px rgba(0,0,0,.45);border-radius:14px}
+.pergamino .original{color:#3b1d06;font-family:var(--orig);font-size:1.4rem;line-height:1.4}
+.pergamino .original::first-letter{font-family:var(--tit);font-size:2.6em;float:left;line-height:.9;margin:4px 8px 0 0;color:#a3261f;text-shadow:1px 1px 0 #e0a526}
+.pergamino .ref{color:#8a1c16;letter-spacing:.03em;font-weight:800}
+.pergamino blockquote{font-family:var(--orig);font-style:italic;font-size:1.15rem;color:#2a1a08}
+.pergamino .muted,.pergamino small,.pergamino .translit{color:#5a4224}
+.pergamino .btn.sec2{background:rgba(255,255,255,.5);color:#2a1a08;border-color:rgba(42,26,8,.3)}
+.pergamino .btn.oscuro{background:#2a1a08;color:#f6d78b}
+/* Quiz */
+.opcion{background:var(--card2);border:2px solid var(--plomo);box-shadow:0 0 0 1px var(--linea);color:var(--texto);border-radius:16px}
+.opcion.ok{background:color-mix(in srgb,var(--ok) 30%,var(--card));border-color:var(--ok)}
+.reloj i{background:linear-gradient(90deg,#d64545,#e0a526,#2e9e6a,#3a6fd8,#9b6ae0)}
+/* Juegos */
+.carta-burbuja{background:linear-gradient(180deg,#f4e7c8,#e9d6a8);color:#2a1a08;border:3px solid var(--plomo);box-shadow:0 0 0 1.5px var(--oro);border-radius:90px 90px 14px 14px;padding-top:28px}
+.carta-burbuja p{color:#2a1a08;font-family:var(--orig);font-size:1.3rem}
+.carta-burbuja .chip{background:#2a1a08;color:#f6d78b;border:0}
+.cajas button{border:3px solid var(--plomo);box-shadow:0 0 0 2px var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff) 0,var(--c) 45%,color-mix(in srgb,var(--c) 50%,#000));color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);border-radius:80px 80px 12px 12px;padding-top:18px}
+.cajas button.ok-sel{box-shadow:0 0 0 3px var(--ok),0 0 22px var(--ok)}
+.cajas button.mal-sel{filter:grayscale(.6) brightness(.7)}
+.cajas button:disabled:not(.ok-sel):not(.mal-sel){opacity:.55}
+.lista-orden button{background:var(--card2);border:2px solid var(--plomo);color:var(--texto)}
+.lista-orden button.elegido{border-color:var(--oro);box-shadow:0 0 14px rgba(224,165,38,.35)}
+.escalera .peldano{background:linear-gradient(90deg,rgba(224,165,38,calc(.32 - var(--i)*.04)),var(--card2));border:2px solid var(--plomo)}
+.rueda-caja{position:relative;display:grid;place-items:center;margin:10px 0 14px}
+.rueda-svg{width:min(240px,70vw);height:auto;transition:transform 2.1s cubic-bezier(.17,.67,.2,1);filter:drop-shadow(0 0 22px rgba(155,106,224,.45))}
+.puntero{position:absolute;top:-6px;z-index:2;color:var(--oro);font-size:1.7rem;text-shadow:0 2px 0 var(--plomo)}
+/* Glosario: piezas de vidrio */
+.ficha{background:linear-gradient(170deg,#2a2040,#1c1630);border:3px solid var(--plomo);box-shadow:0 0 0 1px var(--linea);border-radius:70px 70px 12px 12px;min-height:124px;padding-top:22px}
+.ficha .original{color:#f6d78b;font-family:var(--orig);font-size:1.3rem}
+.ficha.ya{background:linear-gradient(170deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 50%,#000));box-shadow:0 0 0 1.5px var(--oro),0 0 18px color-mix(in srgb,var(--c) 50%,transparent)}
+.ficha.ya .original,.ficha.ya .muted,.ficha.ya small{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.hoja{background:linear-gradient(180deg,#f4e7c8,#e9d6a8);color:#2a1a08;border:3px solid var(--plomo)}
+.hoja .muted,.hoja small{color:#5a4224} .hoja h2,.hoja .original{color:#3b1d06}
+.hoja .chip{background:#2a1a08;color:#f6d78b}
+.glos-barra{background:linear-gradient(var(--bg) 70%,transparent)}
+.anillo{background:radial-gradient(closest-side,var(--bg) 78%,transparent 80% 100%),conic-gradient(var(--oro) calc(var(--p)*1%),var(--linea) 0)}
+.anillo b{color:#f6d78b}
+/* Logros, ranking, certificado */
+.insignia{background:var(--card);border:2px solid var(--plomo);border-radius:60px 60px 12px 12px;filter:grayscale(.7);opacity:.75}
+.insignia.si{filter:none;opacity:1;background:linear-gradient(180deg,#3a2c5e,#1c1630);box-shadow:0 0 0 1.5px var(--oro),0 0 18px rgba(224,165,38,.3)}
+.kpi{background:var(--card2);border:2px solid var(--plomo)}
+.podio .p1{background:linear-gradient(#f6d78b,#c99a3a);color:#1a1206} .podio .p2{background:linear-gradient(#d8d4e6,#8f8aa8);color:#1a1206} .podio .p3{background:linear-gradient(#e7a77a,#9e5a2c);color:#1a1206}
+.rk{background:var(--card2);border:2px solid var(--plomo)}
+.certificado{background:linear-gradient(180deg,#f4e7c8,#e9d6a8);color:#2a1a08;border:6px double #8a1c16;box-shadow:0 0 0 3px var(--plomo),0 20px 40px rgba(0,0,0,.5);border-radius:120px 120px 16px 16px;padding-top:40px}
+.certificado .deco{height:10px;border-radius:2px;background:linear-gradient(90deg,#d64545 0 20%,#e0a526 20% 40%,#3a6fd8 40% 60%,#2e9e6a 60% 80%,#9b6ae0 80%)}
+.certificado h1{color:#8a1c16;font-family:var(--tit)}
+.certificado .muted{color:#5a4224}
+.mapa svg{background:#231d30;border:3px solid var(--plomo);box-shadow:0 0 0 1.5px var(--oro)}
+.mapa .rot{fill:#f6d78b;paint-order:stroke;stroke:#110d1a;stroke-width:.7px}
+#toast{background:#f6d78b;color:#1a1206;border:2px solid var(--plomo)}
+.video{border:3px solid var(--plomo);box-shadow:0 0 0 1.5px var(--oro)}
+@media (prefers-reduced-motion:reduce){.roseton .luz{animation:none}.rueda-svg{transition:none}}
+@media print{body{background:#fff;color:#000}}

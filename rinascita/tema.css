@@ -1,0 +1,155 @@
+@font-face{font-family:"Cinzel";src:url(fonts/cinzel-normal-400-latin-ext.woff2) format("woff2");font-style:normal;font-weight:400 800;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Cinzel";src:url(fonts/cinzel-normal-400-latin.woff2) format("woff2");font-style:normal;font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"EB Garamond";src:url(fonts/garamond-italic-400-greek-ext.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+1F00-1FFF}
+@font-face{font-family:"EB Garamond";src:url(fonts/garamond-italic-400-greek.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF}
+@font-face{font-family:"EB Garamond";src:url(fonts/garamond-italic-400-latin-ext.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"EB Garamond";src:url(fonts/garamond-italic-400-latin.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"EB Garamond";src:url(fonts/garamond-normal-400-greek-ext.woff2) format("woff2");font-style:normal;font-weight:400 800;font-display:swap;unicode-range:U+1F00-1FFF}
+@font-face{font-family:"EB Garamond";src:url(fonts/garamond-normal-400-greek.woff2) format("woff2");font-style:normal;font-weight:400 800;font-display:swap;unicode-range:U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF}
+@font-face{font-family:"EB Garamond";src:url(fonts/garamond-normal-400-latin-ext.woff2) format("woff2");font-style:normal;font-weight:400 800;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"EB Garamond";src:url(fonts/garamond-normal-400-latin.woff2) format("woff2");font-style:normal;font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* RINASCITA — identidad visual: «el taller del Renacimiento».
+   VOZ: curiosa, luminosa, de taller y de imprenta.
+   IDEA: papel blanco y mármol; un suelo ajedrezado en perspectiva con punto de fuga;
+         la figura de Vitruvio (círculo y cuadrado) que se completa con el progreso;
+         tarjetas como pliegos impresos con sombra de bloque, sin redondeos.
+   COLOR: blanco de mármol, tinta negra; bermellón, azul ultramar, ocre, verde y púrpura Médici.
+   TIPO: Cinzel (capitales romanas, como las inscripciones que copiaban los humanistas)
+         para títulos; EB Garamond (letra del siglo XVI) para leer y para los originales. */
+:root{
+  --bg:#fbfaf7; --bg2:#f2efe8; --card:#ffffff; --card2:#f6f3ec; --linea:#d9d3c7;
+  --acento:#c8452e; --acento2:#2443a6; --acento3:#b8861b; --texto:#1b1b1b; --suave:#5f574c; --ok:#2f7d5b; --mal:#c8452e;
+  --btn-txt:#ffffff; --btn-sombra:rgba(27,27,27,.18); --r:2px; --rb:2px;
+  --tinta:#1b1b1b; --bermellon:#c8452e; --ultramar:#2443a6; --ocre:#b8861b;
+  --f:"EB Garamond",Garamond,Georgia,serif; --tit:"Cinzel","EB Garamond",Georgia,serif; --orig:"EB Garamond",Garamond,Georgia,serif;
+  --barra-bg:rgba(251,250,247,.94); --tab-bg:rgba(255,255,255,.97);
+  color-scheme:light;
+}
+html,body{background:var(--bg);font-size:18.5px}
+body{color:var(--texto);background:radial-gradient(800px 420px at 50% -6%,#fff,transparent 70%),var(--bg)}
+/* Suelo en perspectiva (pavimento renacentista) con punto de fuga */
+#fondo{overflow:hidden}
+#fondo::before{content:"";position:absolute;left:-60%;right:-60%;bottom:-8%;height:58%;
+  background:conic-gradient(#e7e1d6 25%,transparent 0 50%,#e7e1d6 0 75%,transparent 0) 0 0/64px 64px;
+  transform:perspective(420px) rotateX(64deg);transform-origin:50% 100%;opacity:.55;
+  -webkit-mask:linear-gradient(transparent,#000 70%);mask:linear-gradient(transparent,#000 70%)}
+.titulo{font-family:var(--tit);font-weight:700;letter-spacing:.12em;color:var(--tinta)}
+.titulo.peq{font-size:clamp(1.3rem,5.6vw,1.9rem);letter-spacing:.08em}
+h1,h2,h3{font-family:var(--tit);font-weight:700;letter-spacing:.04em;color:var(--tinta)} h2{font-size:1.35rem} h3{font-size:1.08rem}
+.hero-orig{font-family:var(--orig);font-style:italic;color:var(--bermellon);font-size:1.4rem}
+.muted{color:var(--suave)}
+a{color:var(--ultramar)}
+.l-la,.l-it,.l-fr{font-family:var(--orig)}
+/* Barra superior y pestañas: filete doble de imprenta */
+.barra{border-bottom:1px solid var(--tinta);box-shadow:0 3px 0 -1px var(--bg),0 4px 0 -1px var(--tinta)}
+.yo .av{background:var(--bermellon);color:#fff;border:1.5px solid var(--tinta);border-radius:2px;font-family:var(--tit)}
+.yo b.marca{font-family:var(--tit);font-size:1rem;letter-spacing:.2em;color:var(--tinta)}
+.icono{background:#fff;border:1.5px solid var(--tinta);border-radius:2px;box-shadow:3px 3px 0 var(--tinta)}
+.tabbar{border-top:1px solid var(--tinta);box-shadow:0 -4px 0 -2px var(--bermellon)}
+.tabbar button{color:var(--suave);border-radius:0;font-family:var(--tit);font-size:.72rem;letter-spacing:.04em}
+.tabbar button.activo{color:var(--tinta);background:none;box-shadow:inset 0 3px 0 var(--bermellon)}
+/* Tarjetas = pliegos impresos con sombra de bloque */
+.card{background:#fff;border:1.5px solid var(--tinta);border-radius:var(--r);box-shadow:5px 5px 0 var(--tinta)}
+.btn{background:var(--bermellon);color:#fff;border:1.5px solid var(--tinta);border-radius:2px;font-family:var(--tit);font-weight:700;letter-spacing:.06em;box-shadow:4px 4px 0 var(--tinta);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--tinta)}
+.btn.prim{background:var(--ultramar)}
+.btn.sec3{background:var(--ocre);color:#fff}
+.btn.sec,.btn.sec2{background:#fff;color:var(--tinta);border:1.5px solid var(--tinta);box-shadow:3px 3px 0 var(--tinta)}
+.btn.oscuro{background:var(--tinta);color:#fff}
+.chip{background:#fff;color:var(--tinta);border:1px solid var(--tinta);border-radius:0;font-family:var(--tit);font-size:.72rem;letter-spacing:.06em}
+.chip.osc{background:var(--tinta);color:#fff}
+.aviso{background:#fff;border:1.5px solid var(--ultramar);border-left:8px solid var(--ultramar);border-radius:0;color:var(--texto)}
+.explica{background:var(--card2);border-left:4px solid var(--bermellon);color:var(--texto);font-style:italic}
+input,textarea,select{background:#fff;color:var(--texto);border:1.5px solid var(--tinta);border-radius:0;font-family:var(--f)}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--ultramar);outline-offset:1px}
+/* Inicio: la figura de Vitruvio */
+.hero-vitruvio{display:grid;place-items:center;margin:2px auto 4px}
+.vitruvio{max-width:68vw;height:auto}
+.vitruvio .luz{animation:brilla 3.6s ease-in-out infinite}
+@keyframes brilla{50%{opacity:.75}}
+.continuar{background:#fff;color:var(--texto);border:1.5px solid var(--tinta);border-top:10px solid var(--c);box-shadow:6px 6px 0 var(--c);border-radius:0}
+.continuar .muted,.continuar .sec-n{color:var(--suave)}
+.frase-dia{background:#fff;border:1.5px solid var(--tinta);box-shadow:5px 5px 0 var(--ultramar)}
+.frase-dia .original{color:var(--tinta);font-size:1.45rem;font-style:italic}
+.frase-dia q{font-family:var(--orig);font-style:italic;font-size:1.12rem}
+.tile{text-align:center;border:1.5px solid var(--tinta);border-radius:0;box-shadow:5px 5px 0 var(--tinta)}
+.tile .emo{font-size:2.2rem}
+.tile h3{color:#fff} .tile .muted{color:rgba(255,255,255,.9)}
+.t-zorro{background:var(--bermellon)} .t-valla{background:var(--ok)} .t-tele{background:var(--ultramar)} .t-rank{background:var(--ocre)}
+.grid2 .tile:not([class*=" t-"]){background:#fff}
+.grid2 .tile:not([class*=" t-"]) h3{color:var(--tinta)} .grid2 .tile:not([class*=" t-"]) .muted{color:var(--suave)}
+/* Ruta: cartelas como inscripciones romanas; nodos como teselas de mármol */
+.cartela{margin:34px auto 12px;max-width:360px;text-align:center;padding:12px 14px;background:#fff;border-top:4px solid var(--c);border-bottom:4px solid var(--c);box-shadow:0 1px 0 var(--tinta),0 -1px 0 var(--tinta)}
+.cartela b{display:block;font-family:var(--tit);font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.cartela small{color:var(--suave);font-style:italic;font-size:1rem}
+.camino::before{border-left:1.5px dashed var(--tinta);opacity:.5}
+.nodo .bola{border-radius:2px;border:1.5px solid var(--tinta);background:conic-gradient(#fff 25%,#efeae0 0 50%,#fff 0 75%,#efeae0 0) 0 0/16px 16px;box-shadow:4px 4px 0 rgba(27,27,27,.25)}
+.nodo.hecha .bola{background:var(--c);box-shadow:5px 5px 0 var(--tinta)}
+.nodo.siguiente .bola{background:#fff;border:2.5px solid var(--c);box-shadow:5px 5px 0 var(--c);animation:latido 2.4s ease-in-out infinite}
+.nodo .nn{background:#fff;color:var(--tinta);border:1px solid var(--tinta);border-radius:0;padding:2px 8px;font-family:var(--tit);font-size:.72rem;letter-spacing:.03em}
+/* Estación */
+.portada{background:#fff;color:var(--texto);border:1.5px solid var(--tinta);border-radius:0;box-shadow:7px 7px 0 var(--c)}
+.portada .deco{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(to bottom right,transparent 49.6%,color-mix(in srgb,var(--c) 30%,transparent) 50%,transparent 50.4%),
+  linear-gradient(to bottom left,transparent 49.6%,color-mix(in srgb,var(--c) 30%,transparent) 50%,transparent 50.4%);opacity:.55}
+.portada h1{font-size:1.55rem;color:var(--tinta)}
+.portada .sec-n{color:var(--c);font-family:var(--tit);letter-spacing:.12em}
+.portada .lema{color:var(--bermellon);font-family:var(--orig);font-style:italic;font-size:1.15rem}
+.pasos button{background:#fff;border:1.5px solid var(--tinta);color:var(--tinta);border-radius:0;font-family:var(--tit);font-size:.62rem;letter-spacing:0;padding-left:2px;padding-right:2px}
+.pasos button.activo{background:var(--tinta);color:#fff}
+.burbuja.f{background:#fff;border:1.5px solid var(--tinta);color:var(--texto);border-radius:0 12px 12px 12px;box-shadow:3px 3px 0 var(--linea)}
+.burbuja.yo{background:var(--ultramar);color:#fff;border:1.5px solid var(--tinta);border-radius:12px 0 12px 12px}
+.escribiendo{background:#fff;border:1px solid var(--linea)}
+.opciones button{background:#fff;border:1.5px solid var(--ultramar);color:var(--ultramar);border-radius:0;font-family:var(--f);box-shadow:3px 3px 0 var(--ultramar)}
+.historia{border:1.5px solid var(--tinta);box-shadow:7px 7px 0 var(--tinta);border-radius:0}
+.historia .num{background:rgba(0,0,0,.35)}
+/* Fuentes: pliegos impresos con capitular */
+.pergamino{background:#fff;color:var(--texto);border:1.5px solid var(--tinta);border-radius:0;box-shadow:5px 5px 0 var(--bermellon)}
+.pergamino .original{color:var(--tinta);font-family:var(--orig);font-size:1.4rem;line-height:1.38;font-style:italic}
+.pergamino .original:is(.l-la,.l-it,.l-fr)::first-letter{font-family:var(--tit);font-style:normal;font-weight:700;font-size:2.4em;float:left;line-height:.85;margin:4px 8px 0 0;color:var(--bermellon)}
+.pergamino .ref{color:var(--ultramar);font-family:var(--tit);font-size:.78rem;letter-spacing:.05em;font-weight:700}
+.pergamino blockquote{font-family:var(--orig);font-size:1.12rem;border-left:3px solid var(--ocre);padding-left:10px}
+.pergamino .muted,.pergamino small,.pergamino .translit{color:var(--suave)}
+/* Quiz */
+.opcion{background:#fff;border:1.5px solid var(--tinta);color:var(--texto);border-radius:0;font-family:var(--f);box-shadow:3px 3px 0 var(--linea)}
+.opcion.ok{background:color-mix(in srgb,var(--ok) 16%,#fff);border-color:var(--ok)}
+.reloj i{background:linear-gradient(90deg,var(--bermellon),var(--ocre),var(--ultramar))}
+/* Juegos */
+.carta-burbuja{background:#fff;color:var(--texto);border:1.5px solid var(--tinta);border-radius:0;box-shadow:6px 6px 0 var(--ultramar)}
+.carta-burbuja p{color:var(--tinta);font-family:var(--orig);font-size:1.28rem}
+.carta-burbuja .chip{background:var(--tinta);color:#fff;border:0}
+.cajas button{border:1.5px solid var(--tinta);background:var(--c);color:#fff;border-radius:0;box-shadow:4px 4px 0 var(--tinta);font-family:var(--tit);font-size:.85rem;letter-spacing:.03em}
+.cajas button.ok-sel{box-shadow:0 0 0 3px var(--ok),4px 4px 0 var(--tinta)}
+.cajas button.mal-sel{filter:grayscale(.6) brightness(.85)}
+.cajas button:disabled:not(.ok-sel):not(.mal-sel){opacity:.45}
+.lista-orden button{background:#fff;border:1.5px solid var(--tinta);color:var(--texto);border-radius:0;box-shadow:3px 3px 0 var(--linea)}
+.lista-orden button.elegido{box-shadow:3px 3px 0 var(--bermellon);border-color:var(--bermellon)}
+.lista-orden .num{font-family:var(--tit);border-radius:0}
+.escalera .peldano{background:linear-gradient(90deg,rgba(36,67,166,calc(.22 - var(--i)*.03)),#fff);border:1.5px solid var(--tinta);border-radius:0}
+/* Glosario: fichas tipográficas */
+.ficha{background:#fff;border:1.5px solid var(--tinta);border-radius:0;box-shadow:3px 3px 0 var(--linea);min-height:118px}
+.ficha .original{color:var(--tinta);font-family:var(--orig);font-size:1.28rem;font-style:italic}
+.ficha.ya{border-color:var(--c);box-shadow:4px 4px 0 var(--c)}
+.ficha.ya .original{color:var(--c)}
+.hoja{background:#fff;color:var(--texto);border:1.5px solid var(--tinta);border-radius:0}
+.hoja .muted,.hoja small{color:var(--suave)} .hoja h2,.hoja .original{color:var(--tinta)}
+.hoja .chip{background:var(--tinta);color:#fff}
+.glos-barra{background:linear-gradient(var(--bg) 70%,transparent)}
+.anillo{background:radial-gradient(closest-side,var(--bg) 78%,transparent 80% 100%),conic-gradient(var(--bermellon) calc(var(--p)*1%),var(--linea) 0)}
+.anillo b{color:var(--tinta);font-family:var(--tit)}
+/* Logros, ranking, certificado */
+.insignia{background:#fff;border:1.5px dashed var(--linea);border-radius:0;filter:grayscale(.9);opacity:.65}
+.insignia.si{filter:none;opacity:1;border:1.5px solid var(--tinta);box-shadow:4px 4px 0 var(--ocre)}
+.kpi{background:#fff;border:1.5px solid var(--tinta);border-radius:0}
+.podio .p1{background:var(--ocre);color:#fff} .podio .p2{background:#b8b2a6;color:#1b1b1b} .podio .p3{background:#a8623a;color:#fff}
+.rk{background:#fff;border:1.5px solid var(--tinta);border-radius:0}
+.certificado{background:#fff;color:var(--texto);border:1.5px solid var(--tinta);box-shadow:inset 0 0 0 8px #fff,inset 0 0 0 9.5px var(--tinta),8px 8px 0 var(--bermellon);border-radius:0;padding:38px 24px}
+.certificado .deco{height:8px;background:linear-gradient(90deg,#c8452e 0 20%,#7a2e8c 20% 40%,#2443a6 40% 60%,#b8861b 60% 80%,#2f7d5b 80%)}
+.certificado h1{color:var(--tinta);font-family:var(--tit);letter-spacing:.1em}
+.certificado .muted{color:var(--suave)}
+.mapa svg{background:#fbfaf7;border:1.5px solid var(--tinta);border-radius:0;box-shadow:5px 5px 0 var(--tinta)}
+.mapa .rot{fill:var(--tinta);paint-order:stroke;stroke:#fbfaf7;stroke-width:.7px;font-family:var(--orig)}
+#toast{background:var(--tinta);color:#fff;border:1.5px solid var(--bermellon);border-radius:0}
+.video{border:1.5px solid var(--tinta);box-shadow:5px 5px 0 var(--tinta);border-radius:0}
+@media (prefers-reduced-motion:reduce){.vitruvio .luz{animation:none}}
+@media print{body{background:#fff;color:#000}#fondo{display:none}}

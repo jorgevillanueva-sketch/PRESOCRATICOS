@@ -1,0 +1,184 @@
+@font-face{font-family:"Barlow Condensed";src:url(fonts/condensed-normal-600-latin-ext.woff2) format("woff2");font-style:normal;font-weight:600;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/condensed-normal-600-latin.woff2) format("woff2");font-style:normal;font-weight:600;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/condensed-normal-800-latin-ext.woff2) format("woff2");font-style:normal;font-weight:800;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/condensed-normal-800-latin.woff2) format("woff2");font-style:normal;font-weight:800;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-italic-400-latin-ext.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-italic-400-latin.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-normal-400-latin-ext.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-normal-400-latin.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-normal-600-latin-ext.woff2) format("woff2");font-style:normal;font-weight:600;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-normal-600-latin.woff2) format("woff2");font-style:normal;font-weight:600;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Source Serif 4";src:url(fonts/serif-italic-400-latin-ext.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Source Serif 4";src:url(fonts/serif-italic-400-latin.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Source Serif 4";src:url(fonts/serif-normal-400-latin-ext.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Source Serif 4";src:url(fonts/serif-normal-400-latin.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* UTILIDAD — identidad visual: «la red de metro de las ideas».
+   VOZ: clara, práctica, de anuncio de estación; con humor de pasajero.
+   IDEA: señalética de transporte público. Fondo blanco de andén con una
+         franja de azulejos; barra superior azul marino como letrero de
+         estación; cabeceras de ruta como letreros de línea (círculo L1/L2/L3
+         y flecha); estaciones como paradas del plano con anillo de color;
+         textos originales como paneles informativos; botones como pulsadores
+         de puerta; el inicio es el plano de la red con un boleto perforado.
+   COLOR: blanco, azul marino de señalética y los tres colores de línea:
+          amarillo (positivismo), rojo (utilitarismo), azul (pragmatismo).
+   TIPO: Barlow Condensed para rótulos, Barlow para leer, Source Serif 4
+         para los textos originales. */
+:root{
+  --bg:#eef1f5; --bg2:#e2e7ee; --card:#ffffff; --card2:#f6f8fb; --linea:#d5dce5;
+  --acento:#0d1b2a; --acento2:#0b6bcb; --acento3:#dc241f; --texto:#0d1b2a; --suave:#56636f; --ok:#1e8a4c; --mal:#dc241f;
+  --btn-txt:#fff; --btn-sombra:rgba(13,27,42,.3); --r:14px; --rb:999px;
+  --navy:#0d1b2a; --amar:#f2a900; --rojo:#dc241f; --azul:#0b6bcb; --gris:#8b95a3;
+  --f:"Barlow",system-ui,sans-serif; --tit:"Barlow Condensed","Arial Narrow",sans-serif; --orig:"Source Serif 4",Georgia,serif;
+  --barra-bg:rgba(13,27,42,.97); --tab-bg:rgba(13,27,42,.98);
+  color-scheme:light}
+html,body{background:var(--bg);font-size:17.5px}
+body{color:var(--texto);background:linear-gradient(180deg,#f7f8fa,var(--bg) 60%)}
+/* Azulejos de andén en el borde inferior */
+#fondo{background:
+  linear-gradient(0deg,rgba(13,27,42,.05) 0 1px,transparent 1px) 0 100%/100% 26px,
+  linear-gradient(90deg,rgba(13,27,42,.05) 0 1px,transparent 1px) 0 100%/52px 26px;
+  -webkit-mask:linear-gradient(0deg,#000 0 120px,transparent 260px);mask:linear-gradient(0deg,#000 0 120px,transparent 260px)}
+.titulo{font-family:var(--tit);font-weight:800;letter-spacing:.01em;color:var(--navy);text-transform:uppercase}
+.titulo.peq{font-size:clamp(1.6rem,7vw,2.2rem)}
+h1,h2,h3{font-family:var(--tit);font-weight:800;letter-spacing:.01em;color:var(--navy)} h2{font-size:1.55rem} h3{font-size:1.2rem}
+.hero-orig{font-family:var(--orig);font-style:italic;color:var(--rojo);font-size:1.45rem}
+.muted{color:var(--suave)}
+a{color:var(--azul)}
+.l-en,.l-fr,.l-pt{font-family:var(--orig)}
+/* Barra superior: letrero de estación con las tres franjas de línea */
+.barra{color:#fff;border-bottom:0;box-shadow:0 4px 0 var(--amar),0 8px 0 var(--rojo),0 12px 0 var(--azul)}
+.barra .muted,.yo .nv{color:#9fb3c8} .yo b{color:#fff}
+.yo .av{background:#fff;color:var(--navy);border:3px solid var(--amar);border-radius:50%;font-family:var(--tit);font-weight:800}
+.yo b.marca{font-family:var(--tit);font-weight:800;font-size:1.3rem;letter-spacing:.1em;color:#fff}
+.icono{background:#1c2d40;border:1px solid #2e4560;border-radius:50%;color:#fff}
+.tabbar{border-top:0;box-shadow:0 -4px 0 var(--azul)}
+.tabbar button{color:#9fb3c8;font-family:var(--tit);font-weight:600;font-size:.9rem;letter-spacing:.02em}
+.tabbar button.activo{color:var(--navy);background:#fff;border-radius:10px}
+/* Tarjetas: paneles de información */
+.card{background:var(--card);border:1px solid var(--linea);border-radius:var(--r);box-shadow:0 1px 0 rgba(13,27,42,.06),0 10px 24px rgba(13,27,42,.08)}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:999px;font-family:var(--tit);font-weight:800;font-size:1.12rem;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 4px 0 #000a;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #000a}
+.btn.prim{background:var(--azul);color:#fff;box-shadow:0 4px 0 #064a8f}
+.btn.prim:active{box-shadow:0 1px 0 #064a8f}
+.btn.sec3{background:var(--rojo);color:#fff;box-shadow:0 4px 0 #9b1510}
+.btn.sec,.btn.sec2{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:0 3px 0 rgba(13,27,42,.25)}
+.btn.oscuro{background:var(--amar);color:var(--navy);border:0;box-shadow:0 4px 0 #b37d00}
+.chip{background:#e6edf5;color:var(--navy);border:0;border-radius:999px;font-family:var(--tit);font-weight:600;font-size:.85rem}
+.chip.osc{background:var(--navy);color:#fff}
+.aviso{background:#fff8e1;border:0;border-left:8px solid var(--amar);border-radius:10px;color:var(--texto);box-shadow:0 4px 14px rgba(13,27,42,.06)}
+.explica{background:rgba(11,107,203,.08);border-left:4px solid var(--azul);color:var(--texto)}
+input,textarea,select{background:#fff;color:var(--texto);border:2px solid var(--linea);border-radius:10px;font-family:var(--f)}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--amar);outline-offset:1px;border-color:var(--navy)}
+::placeholder{color:#97a2ad}
+/* Inicio: plano de la red */
+.hero-plano{display:grid;place-items:center;margin:0 auto 4px}
+.plano{max-width:92vw;height:auto;filter:drop-shadow(0 12px 22px rgba(13,27,42,.18))}
+.plano .pulso{transform-box:fill-box;transform-origin:center;animation:pulsoU 1.8s ease-out infinite}
+.plano .tren{animation:trenU 1.6s ease-in-out infinite alternate}
+@keyframes pulsoU{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes trenU{to{transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.plano .pulso,.plano .tren{animation:none}}
+.continuar{background:var(--navy);color:#fff;border:0;border-left:12px solid var(--c);border-radius:12px;box-shadow:0 8px 20px rgba(13,27,42,.25)}
+.continuar .muted,.continuar .sec-n{color:#9fb3c8}
+.continuar h3,.continuar b{color:#fff}
+/* Aviso del día: panel de «próxima salida» */
+.frase-dia{position:relative;background:var(--navy);color:#fff;border:0;border-radius:12px;text-align:center;box-shadow:inset 0 0 0 3px #1c2d40,0 10px 22px rgba(13,27,42,.2)}
+.frase-dia .muted,.frase-dia small{color:#9fb3c8}
+.frase-dia .original{color:var(--amar);font-size:1.3rem;font-family:var(--orig)}
+.frase-dia q{font-family:var(--f);font-size:1.05rem;color:#fff}
+.frase-dia b,.frase-dia h3{color:var(--amar);font-family:var(--tit);letter-spacing:.06em}
+.tile{text-align:center;border:0;border-radius:14px;box-shadow:0 5px 0 rgba(13,27,42,.25)}
+.tile .emo{font-size:2.2rem}
+.tile h3{color:#fff} .tile .muted{color:rgba(255,255,255,.88)}
+.t-tranvia{background:var(--rojo)} .t-dano{background:var(--azul)} .t-estados{background:var(--amar)} .t-rank{background:var(--navy)}
+.t-estados h3,.t-estados .muted{color:var(--navy)}
+.grid2 .tile:not([class*=" t-"]){background:var(--card)}
+.grid2 .tile:not([class*=" t-"]) h3{color:var(--navy)} .grid2 .tile:not([class*=" t-"]) .muted{color:var(--suave)}
+/* Ruta: letreros de línea */
+.letrero{display:flex;align-items:center;gap:12px;margin:34px auto 14px;max-width:370px;padding:12px 14px;background:var(--navy);border-radius:12px;box-shadow:0 6px 0 var(--c),0 12px 22px rgba(13,27,42,.2)}
+.letrero .circ{flex:0 0 auto;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--c);color:#fff;font-family:var(--tit);font-weight:800;font-size:1.3rem;box-shadow:0 0 0 3px #fff}
+.letrero b{display:block;font-family:var(--tit);font-weight:800;font-size:1.3rem;color:#fff;line-height:1.1}
+.letrero i{color:#9fb3c8;font-family:var(--f);font-style:normal;font-size:.9rem}
+.letrero .flecha{margin-left:auto;color:var(--c);font-family:var(--tit);font-weight:800;font-size:1.8rem}
+.camino::before{border-left:8px solid #cfd6df;border-radius:4px;opacity:1}
+.nodo .bola{border-radius:50%;border:6px solid var(--c);background:#fff;box-shadow:0 0 0 3px #fff,0 4px 10px rgba(13,27,42,.25)}
+.nodo.hecha .bola{background:var(--c);border-color:var(--navy)}
+.nodo.siguiente .bola{background:#fff;border-color:var(--c);animation:latido 2s ease-in-out infinite}
+.nodo .nn{background:#fff;color:var(--navy);border:0;border-left:5px solid var(--c);border-radius:6px;padding:3px 9px;font-family:var(--tit);font-weight:600;font-size:.98rem;box-shadow:0 2px 6px rgba(13,27,42,.15)}
+/* Estación: letrero de andén */
+.portada{background:var(--navy);color:#fff;border:0;border-bottom:10px solid var(--c);border-radius:14px;box-shadow:0 12px 26px rgba(13,27,42,.25)}
+.portada .deco{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(100% - 64px),rgba(255,255,255,.04) 0)}
+.portada .deco::after{content:"ANDÉN";position:absolute;top:14px;right:14px;padding:2px 10px;border-radius:999px;background:var(--c);color:#fff;font-family:var(--tit);font-weight:800;font-size:.8rem;letter-spacing:.14em}
+.portada h1{font-size:1.95rem;color:#fff;line-height:1.08}
+.portada .sec-n{color:var(--c);font-family:var(--tit);font-weight:600;font-size:.9rem;letter-spacing:.06em;filter:brightness(1.25)}
+.portada .lema{color:#fff;opacity:.85;font-family:var(--orig);font-style:italic;font-size:1.08rem}
+.portada .muted{color:#9fb3c8}
+.pasos button{background:#fff;border:2px solid var(--linea);color:var(--suave);border-radius:999px;font-family:var(--tit);font-weight:600;font-size:.82rem;padding-left:2px;padding-right:2px}
+.pasos button.activo{background:var(--navy);border-color:var(--navy);color:#fff}
+.burbuja.f{background:#fff;border:1px solid var(--linea);color:var(--texto);border-radius:4px 18px 18px 18px;font-family:var(--f);box-shadow:0 2px 6px rgba(13,27,42,.08)}
+.burbuja.yo{background:var(--azul);color:#fff;border-radius:18px 4px 18px 18px}
+.escribiendo{background:#fff;border:1px solid var(--linea)}
+.opciones button{background:#fff;border:2px solid var(--azul);color:var(--azul);border-radius:999px;font-family:var(--f);font-weight:600}
+.historia{border:0;border-radius:14px}
+.historia .num{background:rgba(0,0,0,.35);font-family:var(--tit)}
+/* Textos originales: panel informativo de estación */
+.pergamino{position:relative;background:#fff;color:var(--texto);border:0;border-top:30px solid var(--navy);border-radius:12px;box-shadow:inset 0 -4px 0 var(--amar),0 10px 22px rgba(13,27,42,.12)}
+.pergamino::before{content:"ℹ  TEXTO ORIGINAL";position:absolute;top:-23px;left:14px;color:#fff;font-family:var(--tit);font-weight:800;font-size:.85rem;letter-spacing:.18em}
+.pergamino .original{color:var(--navy);font-family:var(--orig);font-size:1.25rem;line-height:1.5}
+.pergamino .ref{color:var(--azul);font-family:var(--tit);font-weight:600;font-size:.98rem}
+.pergamino blockquote{font-family:var(--f);font-size:1.08rem;border-left:5px solid var(--amar);padding-left:10px}
+.pergamino .muted,.pergamino small,.pergamino .translit{color:var(--suave)}
+/* Quiz */
+.opcion{background:#fff;border:2px solid var(--linea);color:var(--texto);border-radius:12px;font-family:var(--f);box-shadow:0 3px 0 rgba(13,27,42,.12)}
+.opcion.ok{background:color-mix(in srgb,var(--ok) 14%,#fff);border-color:var(--ok)}
+.reloj i{background:repeating-linear-gradient(45deg,var(--navy) 0 10px,var(--amar) 10px 20px)}
+/* Juegos */
+.carta-burbuja{background:#fff;color:var(--texto);border:0;border-left:10px solid var(--amar);border-radius:12px;box-shadow:0 10px 22px rgba(13,27,42,.12)}
+.carta-burbuja p{color:var(--navy);font-family:var(--orig);font-size:1.12rem}
+.carta-burbuja .chip{background:var(--navy);color:#fff}
+.cajas button{border:0;background:var(--c);color:#fff;border-radius:14px;box-shadow:0 5px 0 rgba(13,27,42,.35);font-family:var(--tit);font-weight:800;letter-spacing:.03em;font-size:1.08rem}
+.cajas button.ok-sel{box-shadow:0 0 0 4px var(--amar),0 5px 0 rgba(13,27,42,.35)}
+.cajas button.mal-sel{filter:grayscale(.7) brightness(.85)}
+.cajas button:disabled:not(.ok-sel):not(.mal-sel){opacity:.45}
+.lista-orden button{background:#fff;border:2px solid var(--linea);color:var(--texto);border-radius:12px;font-family:var(--f)}
+.lista-orden button.elegido{border-color:var(--azul);box-shadow:0 0 0 2px var(--azul)}
+.lista-orden .num{font-family:var(--tit);font-weight:800;background:var(--navy);color:#fff;border-radius:50%}
+.escalera .peldano{background:linear-gradient(90deg,rgba(11,107,203,calc(.2 - var(--i)*.02)),#fff);border:1px solid var(--linea);border-radius:10px}
+/* El dilema del tranvía */
+.tranvia h3{font-size:1.45rem;margin:.3rem 0}
+.tr-cab{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 6px}
+.tr-n{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--navy);color:var(--amar);font-family:var(--tit);font-weight:800;letter-spacing:.1em;font-size:.85rem;text-transform:uppercase}
+.tr-e{font-size:2.2rem}
+.tr-vias{display:grid;gap:10px;margin-top:12px}
+.tr-voz{margin:10px 0;padding:10px 12px;border-radius:12px}
+.tr-voz p{margin:.3rem 0 0}
+.tr-voz.u{background:rgba(220,36,31,.08);border-left:6px solid var(--rojo)}
+.tr-voz.d{background:rgba(13,27,42,.05);border-left:6px solid var(--navy)}
+.tr-barra{height:16px;border-radius:999px;background:var(--navy);overflow:hidden;margin-top:10px}
+.tr-barra span{display:block;height:100%;background:linear-gradient(90deg,#fff,var(--rojo));border-radius:999px}
+/* Glosario: tarjetas de transporte */
+.ficha{background:#fff;border:0;border-top:8px solid var(--linea);border-radius:12px;min-height:118px;box-shadow:0 4px 12px rgba(13,27,42,.08)}
+.ficha .original{color:var(--navy);font-family:var(--orig);font-size:1.12rem}
+.ficha.ya{border-top-color:var(--c);box-shadow:0 4px 0 var(--c),0 4px 12px rgba(13,27,42,.08)}
+.ficha.ya .original{color:var(--navy)}
+.hoja{background:#fff;color:var(--texto);border:0;border-top:10px solid var(--azul);border-radius:14px}
+.hoja .muted,.hoja small{color:var(--suave)} .hoja h2,.hoja .original{color:var(--navy)}
+.hoja .chip{background:var(--navy);color:#fff}
+.glos-barra{background:linear-gradient(var(--bg) 70%,transparent)}
+.anillo{background:radial-gradient(closest-side,var(--bg) 76%,transparent 78% 100%),conic-gradient(var(--azul) calc(var(--p)*1%),var(--linea) 0)}
+.anillo b{color:var(--navy);font-family:var(--tit);font-weight:800}
+/* Logros, ranking, certificado */
+.insignia{background:#fff;border:2px dashed var(--linea);border-radius:14px;filter:grayscale(1);opacity:.55}
+.insignia.si{filter:none;opacity:1;border:2px solid var(--navy);box-shadow:0 4px 0 var(--amar)}
+.kpi{background:#fff;border:1px solid var(--linea);border-radius:12px}
+.podio .p1{background:var(--amar);color:var(--navy)} .podio .p2{background:#cfd6df;color:var(--navy)} .podio .p3{background:#e3a76f;color:var(--navy)}
+.rk{background:#fff;border:1px solid var(--linea);border-radius:12px}
+.certificado{background:#fff;color:var(--texto);border:0;box-shadow:inset 0 14px 0 var(--navy),inset 0 20px 0 var(--amar),inset 0 26px 0 var(--rojo),inset 0 32px 0 var(--azul),0 12px 28px rgba(13,27,42,.18);border-radius:16px;padding:52px 24px 34px}
+.certificado .deco{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--amar) 0 33%,var(--rojo) 0 66%,var(--azul) 0)}
+.certificado h1{color:var(--navy);font-family:var(--tit);font-weight:800;text-transform:uppercase}
+.certificado .muted{color:var(--suave)}
+.mapa svg{background:#f7f8fa;border:1px solid var(--linea);border-radius:14px;box-shadow:0 10px 22px rgba(13,27,42,.12)}
+.mapa .rot{fill:var(--navy);paint-order:stroke;stroke:#f7f8fa;stroke-width:.9px;font-family:var(--tit);font-weight:600}
+.mapa .lugar circle:first-child{stroke:#fff;stroke-width:.7}
+#toast{background:var(--navy);color:#fff;border:0;border-radius:999px;box-shadow:0 4px 0 var(--amar)}

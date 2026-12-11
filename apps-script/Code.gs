@@ -1,17 +1,28 @@
 /**
- * ARJÉ + PAIDEÍA · Registro automático de progreso (Google Apps Script independiente)
- * VERSIÓN 3. Guarda cada acción de los estudiantes en la hoja "ARJÉ – Registro de estudiantes"
+ * Registro automático de progreso de la serie de apps de filosofía (Google Apps Script independiente)
+ * VERSIÓN 4 (universal). Guarda cada acción de los estudiantes en la hoja "ARJÉ – Registro de estudiantes"
  * del Drive del docente y entrega los datos al Panel del profe (solo con la clave).
  * - ARJÉ (presocráticos) usa las pestañas "Eventos" y "Resumen" (igual que antes).
- * - PAIDEÍA (Sócrates, Platón y Aristóteles) usa "PAIDEÍA – Eventos" y "PAIDEÍA – Resumen".
- * Misma clave del profe para las dos apps.
+ * - Cada app nueva usa sus propias pestañas, que se crean SOLAS la primera vez que llega un dato:
+ *   "PAIDEÍA – Eventos", "ATARAXÍA – Eventos", "SUMMA – Eventos", etc.
+ * Misma clave del profe para todas las apps. No hay que volver a pegar este código cuando salga una app nueva.
+ * VERSIÓN 5: además calcula una NOTA de 1,0 a 5,0 por estudiante y app, en las pestañas "<APP> – Notas",
+ * según las fechas y porcentajes que el docente escribe en la pestaña "Notas – Configuración".
  */
 
-const VERSION_CARTERO = 3;
+const VERSION_CARTERO = 5;
+/** Nombre bonito de cada app (las que no estén aquí también funcionan: se usa su código en mayúsculas). */
+const APPS = { arje: 'ARJÉ', paideia: 'PAIDEÍA', ataraxia: 'ATARAXÍA', confessio: 'CONFESSIO', summa: 'SUMMA',
+  rinascita: 'RINASCITA', cogito: 'COGITO', tabularasa: 'TABULA RASA', luces: 'LUCES', sapereaude: 'SAPERE AUDE',
+  geist: 'GEIST', sospecha: 'SOSPECHA', utilidad: 'UTILIDAD', existencia: 'EXISTENCIA', lenguaje: 'LENGUAJE',
+  critica: 'CRÍTICA', abyayala: 'ABYA YALA' };
 /** Pestañas y prefijo del ranking de cada app. */
 function conf_(app) {
+  app = String(app || 'arje').toLowerCase();
+  if (app === 'arje' || !/^[a-z]{3,16}$/.test(app)) return { eventos: 'Eventos', resumen: 'Resumen', rk: 'rk_' };
   if (app === 'paideia') return { eventos: 'PAIDEÍA – Eventos', resumen: 'PAIDEÍA – Resumen', rk: 'rkp_' };
-  return { eventos: 'Eventos', resumen: 'Resumen', rk: 'rk_' };
+  const n = APPS[app] || app.toUpperCase();
+  return { eventos: n + ' – Eventos', resumen: n + ' – Resumen', rk: 'rk.' + app + '_' };
 }
 
 const ID_HOJA = 'PEGUE-AQUI-EL-ID-DE-SU-HOJA';
@@ -74,13 +85,14 @@ function doPost(e) {
 function doGet(e) {
   const p = (e && e.parameter) || {};
   const C = conf_(p.app);
-  if (p.accion === 'version') return json_({ ok: true, version: VERSION_CARTERO, apps: ['arje', 'paideia'] });
+  if (p.accion === 'version') return json_({ ok: true, version: VERSION_CARTERO, apps: Object.keys(APPS) });
   if (p.accion === 'ranking') return json_({ ok: true, ranking: ranking_(p.grupo || '', C.rk) });
   if (p.clave !== CLAVE_MASTER) return json_({ ok: false, error: 'Clave incorrecta' });
   if (p.accion === 'ping') return json_({ ok: true });
   if (p.accion === 'estudiante') return json_({ ok: true, eventos: eventosDe_(p.id || '', C.eventos) });
   const r = calcular_(C.eventos);
   escribirResumen_(r.estudiantes, C.resumen);
+  try { escribirNotas_(String(p.app || 'arje').toLowerCase()); } catch (err) { }
   return json_({ ok: true, estudiantes: r.estudiantes, filosofos: r.filosofos, preguntas: r.preguntas, total: r.total, actualizado: new Date().toISOString() });
 }
 
@@ -180,12 +192,123 @@ function ranking_(grupo, pref) {
 /** Por si hiciera falta: reconstruye el ranking leyendo toda la hoja (ejecutar a mano). */
 function reconstruirRanking() {
   const props = PropertiesService.getScriptProperties();
-  ['arje', 'paideia'].forEach(a => {
+  Object.keys(APPS).forEach(a => {
     const C = conf_(a);
     Object.keys(props.getProperties()).forEach(k => { if (k.indexOf(C.rk) === 0) props.deleteProperty(k); });
     const ev = filas_(C.eventos).map(r => { const o = {}; COLUMNAS.forEach((c, i) => o[c] = r[i]); return o; });
     for (let i = 0; i < ev.length; i += 5000) actualizarRanking_(ev.slice(i, i + 5000), C.rk);
   });
+  return 'ok';
+}
+
+/* ============================== NOTAS (1,0 a 5,0) ==============================
+ * El docente edita la pestaña "Notas – Configuración" (se crea sola): para cada app, la fecha de inicio,
+ * la fecha límite y el peso de cada parte. La nota se calcula así:
+ *   estaciones superadas / estaciones de la app ........ peso «estaciones»
+ *   % de respuestas correctas en retos y juegos ......... peso «aciertos»
+ *     (proporcional a cuánto respondió: se esperan al menos 5 respuestas por estación)
+ *   reflexiones escritas / reflexiones esperadas ........ peso «reflexiones»
+ *   mejor resultado en el examen final .................. peso «examen»
+ *   nota = 1 + 4 × (promedio ponderado)   → 1,0 si no hizo nada; 5,0 si lo hizo todo y bien.
+ * Solo cuenta lo que el estudiante hizo entre la fecha de inicio y la fecha límite (si están escritas).
+ * Las notas se actualizan solas cada vez que el docente abre el Panel del profe de esa app,
+ * y también al ejecutar actualizarNotas() (o cada hora, si se ejecutó una vez activarNotasCadaHora()).
+ */
+const CONF_NOTAS = 'Notas – Configuración';
+const ENC_CONF = ['app', 'nombre', 'estaciones de la app', 'id del examen', 'fecha de inicio', 'fecha límite',
+  'peso estaciones %', 'peso aciertos %', 'peso reflexiones %', 'peso examen %', 'reflexiones esperadas'];
+const ESTACIONES = { arje: 14, paideia: 14, ataraxia: 14, confessio: 14, summa: 14, rinascita: 14, cogito: 14, tabularasa: 14,
+  luces: 14, sapereaude: 15, geist: 14, sospecha: 15, utilidad: 14, existencia: 14, lenguaje: 14, critica: 14, abyayala: 14 };
+const DESEMPENOS = [['Superior', 4.6], ['Alto', 4.0], ['Básico', 3.0], ['Bajo', 1.0]];
+
+function confNotas_() {
+  const l = libro_();
+  let h = l.getSheetByName(CONF_NOTAS);
+  if (!h) {
+    h = l.insertSheet(CONF_NOTAS);
+    h.getRange(1, 1, 1, ENC_CONF.length).setValues([ENC_CONF]).setFontWeight('bold').setBackground('#2b1055').setFontColor('#ffd166');
+    const filas = Object.keys(ESTACIONES).map(a => [a, APPS[a] || a.toUpperCase(), ESTACIONES[a],
+      (a === 'arje' || a === 'paideia') ? 'oraculo' : 'examen', '', '', 50, 30, 10, 10, 3]);
+    h.getRange(2, 1, filas.length, ENC_CONF.length).setValues(filas);
+    h.getRange(2, 5, filas.length, 2).setNumberFormat('dd/mm/yyyy');
+    h.setFrozenRows(1);
+    const c = ENC_CONF.length + 2;
+    h.getRange(1, c, 1, 2).setValues([['desempeño', 'desde la nota']]).setFontWeight('bold').setBackground('#2b1055').setFontColor('#ffd166');
+    h.getRange(2, c, DESEMPENOS.length, 2).setValues(DESEMPENOS);
+    h.getRange(DESEMPENOS.length + 3, c, 3, 1).setValues([['Ajuste los desempeños al SIEE de su colegio.'],
+      ['Escriba las fechas como 15/02/2027.'], ['Si deja las fechas vacías, cuenta todo.']]).setFontStyle('italic');
+  }
+  return h;
+}
+
+function leerConf_(app) {
+  const h = confNotas_();
+  const v = h.getRange(2, 1, Math.max(1, h.getLastRow() - 1), ENC_CONF.length).getValues();
+  const f = v.find(r => String(r[0]).trim().toLowerCase() === app);
+  const c = ENC_CONF.length + 2;
+  const d = h.getRange(2, c, DESEMPENOS.length, 2).getValues().filter(r => r[0] !== '' && r[1] !== '')
+    .map(r => [String(r[0]), Number(String(r[1]).replace(',', '.'))]).sort((a, b) => b[1] - a[1]);
+  const num = (x, def) => { const n = Number(String(x).replace(',', '.')); return isNaN(n) || x === '' ? def : n; };
+  const fecha = (x, fin) => { if (!x) return null; const t = x instanceof Date ? new Date(x) : new Date(String(x)); if (isNaN(t)) return null; if (fin) t.setHours(23, 59, 59, 999); return t; };
+  if (!f) return { estaciones: ESTACIONES[app] || 14, examen: 'examen', ini: null, fin: null, pe: 50, pa: 30, pr: 10, px: 10, refl: 3, desempenos: d.length ? d : DESEMPENOS };
+  return { estaciones: num(f[2], 14), examen: String(f[3] || 'examen'), ini: fecha(f[4], false), fin: fecha(f[5], true),
+    pe: num(f[6], 50), pa: num(f[7], 30), pr: num(f[8], 10), px: num(f[9], 10), refl: Math.max(1, num(f[10], 3)), desempenos: d.length ? d : DESEMPENOS };
+}
+
+function notasDe_(app) {
+  const K = leerConf_(app), C = conf_(app);
+  const I = {}; COLUMNAS.forEach((c, i) => I[c] = i);
+  const gracia = K.fin ? new Date(K.fin.getTime() + 48 * 3600 * 1000) : null; /* 2 días para que lleguen datos guardados sin internet */
+  const vistos = {}, est = {};
+  filas_(C.eventos).forEach(r => {
+    const idEv = r[I.id]; if (vistos[idEv]) return; vistos[idEv] = 1;
+    const f = r[I.fecha] instanceof Date ? r[I.fecha] : new Date(String(r[I.fecha]));
+    const rec = r[I.recibido] instanceof Date ? r[I.recibido] : new Date(String(r[I.recibido]));
+    const id = String(r[I.estudianteId]);
+    const s = est[id] || (est[id] = { nombre: '', grado: '', grupo: '', codigo: '', est: {}, resp: 0, ok: 0, refl: 0, exa: 0 });
+    s.nombre = r[I.nombre]; s.grado = String(r[I.grado]); s.grupo = String(r[I.grupo]); s.codigo = String(r[I.codigo]);
+    if (K.ini && f < K.ini) return;
+    if (K.fin && (f > K.fin || (!isNaN(rec) && rec > gracia))) return;
+    const tipo = r[I.tipo], item = String(r[I.item]), ok = String(r[I.correcto]) === '1';
+    if (tipo === 'reto' && ok) s.est[item] = 1;
+    if (tipo === 'respuesta') { s.resp++; if (ok) s.ok++; }
+    if (tipo === 'reflexion') s.refl++;
+    if (tipo === 'juego' && item === K.examen) s.exa = Math.max(s.exa, Number(r[I.puntaje]) || 0);
+    if (tipo === 'insignia' && item === K.examen) s.exa = Math.max(s.exa, 80);
+  });
+  const total = K.pe + K.pa + K.pr + K.px || 1;
+  return Object.keys(est).map(id => {
+    const s = est[id], ne = Object.keys(s.est).length;
+    const pe = Math.min(1, ne / K.estaciones), pa = s.resp ? (s.ok / s.resp) * Math.min(1, s.resp / (5 * K.estaciones)) : 0, pr = Math.min(1, s.refl / K.refl), px = Math.min(1, s.exa / 100);
+    const nota = Math.round((1 + 4 * (K.pe * pe + K.pa * pa + K.pr * pr + K.px * px) / total) * 10) / 10;
+    const d = (K.desempenos.find(x => nota >= x[1]) || K.desempenos[K.desempenos.length - 1])[0];
+    return [s.grupo, s.nombre, s.codigo, s.grado, ne + ' de ' + K.estaciones, s.resp ? Math.round(s.ok / s.resp * 100) : 0, s.refl, Math.round(s.exa), nota, d];
+  }).sort((a, b) => (a[0] + a[1]).localeCompare(b[0] + b[1]));
+}
+
+const ENC_NOTAS = ['grupo', 'nombre', 'código', 'grado', 'estaciones', '% aciertos', 'reflexiones', 'examen %', 'NOTA', 'desempeño'];
+function escribirNotas_(app) {
+  const filas = notasDe_(app);
+  const n = APPS[app] || (app === 'arje' ? 'ARJÉ' : app.toUpperCase());
+  const h = hoja_(n + ' – Notas', ENC_NOTAS);
+  if (h.getLastRow() > 1) h.getRange(2, 1, h.getLastRow() - 1, Math.max(ENC_NOTAS.length, h.getLastColumn())).clearContent();
+  if (filas.length) { h.getRange(2, 1, filas.length, ENC_NOTAS.length).setValues(filas); h.getRange(2, 9, filas.length, 1).setNumberFormat('0.0').setFontWeight('bold'); }
+  h.getRange(1, ENC_NOTAS.length + 2).setValue('Actualizado: ' + Utilities.formatDate(new Date(), 'America/Bogota', 'dd/MM/yyyy HH:mm'));
+  return filas.length;
+}
+
+/** Ejecútela a mano para calcular las notas de todas las apps que ya tienen estudiantes. */
+function actualizarNotas() {
+  confNotas_();
+  const l = libro_(); const r = [];
+  Object.keys(ESTACIONES).forEach(a => { if (l.getSheetByName(conf_(a).eventos)) r.push(a + ': ' + escribirNotas_(a)); });
+  return r.join(' · ');
+}
+
+/** Ejecútela UNA vez si quiere que las notas se actualicen solas cada hora. */
+function activarNotasCadaHora() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'actualizarNotas').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('actualizarNotas').timeBased().everyHours(1).create();
   return 'ok';
 }
 
