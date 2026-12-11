@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LENGUAJE · Filosofía analítica</title>
+<meta name="claude:search" content="App educativa gamificada sobre filosofía analítica y del lenguaje: Frege y el sentido y la referencia, Russell y el actual rey de Francia, el Tractatus de Wittgenstein, el Círculo de Viena y la verificación, los juegos de lenguaje, Austin y los actos de habla, Grice y las implicaturas, Anscombe y la intención, Popper y la falsación, Kuhn y los paradigmas, Quine y la red de creencias, Turing y las máquinas que piensan, Searle y la habitación china, y Rawls y el velo de ignorancia. 14 estaciones en cuatro módulos, con chats, textos en alemán, inglés y español con su cita, y juegos como La habitación china, ¿Se puede refutar?, ¿Describe o hace?, El circuito lógico y El velo de ignorancia. Estética de terminal retro de fósforo verde con una máquina de Turing.">
+<meta name="description" content="Aprende filosofía analítica jugando: Frege, Russell, Wittgenstein, Austin, Grice, Anscombe, Popper, Kuhn, Quine, Turing, Searle y Rawls, con chats, juegos y retos.">
+<meta name="theme-color" content="#06100b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/pub-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="tema.css">
+</head>
+<body>
+<div id="fondo" aria-hidden="true"></div>
+<header class="barra">
+  <button class="yo" id="yo" onclick="ir('#/perfil')" aria-label="Mi perfil"></button>
+  <button class="icono" id="btnSfx" onclick="alternar('sfx')" aria-label="Efectos de sonido">🔊</button>
+  <button class="icono" id="btnMusica" onclick="alternar('musica')" aria-label="Música: bucle de 8 bits">🎹</button>
+</header>
+<main id="app" tabindex="-1"></main>
+<nav class="tabbar" id="tabbar">
+  <button data-r="#/" onclick="ir('#/')"><span>💻</span>Inicio</button>
+  <button data-r="#/ruta" onclick="ir('#/ruta')"><span>📂</span>Estaciones</button>
+  <button data-r="#/juegos" onclick="ir('#/juegos')"><span>🎲</span>Juegos</button>
+  <button data-r="#/ranking" onclick="ir('#/ranking')"><span>🏆</span>Ranking</button>
+  <button data-r="#/logros" onclick="ir('#/logros')"><span>🏅</span>Logros</button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="confeti" aria-hidden="true"></canvas>
+<script src="config.js"></script>
+<script src="../serie.js"></script>
+<script src="tema.js"></script>
+<script src="data.js"></script>
+<script src="chats.js"></script>
+<script src="juegos.js"></script>
+<script src="motor.js"></script>
+</body>
+</html>
