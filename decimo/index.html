@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160933">
+<title>Filosofía 10.º · Tus apps del año</title>
+<style>
+@font-face{font-family:"Fredoka";src:url(../fonts/fredoka-latin.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{--bg:#160933;--card:#2b1763;--card2:#351d78;--linea:rgba(255,255,255,.12);--rosa:#ff4fa3;--cian:#29e7ff;--amarillo:#ffd23f;--morado:#9b5cff;--texto:#fff7ff;--suave:#c9b8f0;--f:"Fredoka","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--texto);font-family:var(--f);font-size:17px;line-height:1.45}
+body{min-height:100vh;background:radial-gradient(900px 500px at 85% -5%,rgba(255,79,163,.35),transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(41,231,255,.18),transparent 60%),linear-gradient(180deg,var(--bg),#0f0626 80%)}
+main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+h1,h2,h3{font-weight:700;margin:.3em 0;line-height:1.15}
+h1{font-size:clamp(1.8rem,7vw,2.5rem)} h2{font-size:1.35rem} h3{font-size:1.1rem}
+.sub{color:var(--suave);margin:0 0 6px}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--linea);border-radius:22px;padding:16px;margin:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.aviso{border-color:rgba(255,210,63,.5)}
+.aviso ol{margin:6px 0 0;padding-left:22px} .aviso li{margin:6px 0}
+.ej{display:inline-block;background:rgba(255,255,255,.1);border-radius:10px;padding:1px 8px;font-weight:600}
+.pestanas{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.pestanas button{flex:1;min-height:46px;border:0;border-radius:14px;background:rgba(255,255,255,.08);color:var(--texto);font:600 .95rem var(--f);cursor:pointer}
+.pestanas button[aria-selected="true"]{background:var(--amarillo);color:#2a0f5c}
+.paso ol{margin:4px 0;padding-left:22px} .paso li{margin:5px 0}
+.periodo{margin-top:26px}
+.periodo .chip{display:inline-block;background:var(--rosa);color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;font-size:.85rem}
+.app{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--texto);border-left:6px solid var(--c)}
+.app img{width:64px;height:64px;border-radius:16px;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.app .txt{flex:1}
+.app b{font-size:1.15rem;display:block;letter-spacing:.02em}
+.app span{color:var(--suave);font-size:.92rem;display:block}
+.app .ir{flex:none;background:var(--amarillo);color:#2a0f5c;border-radius:14px;padding:10px 14px;font-weight:700;box-shadow:0 4px 0 #c49a00}
+.app:active .ir{transform:translateY(3px);box-shadow:0 1px 0 #c49a00}
+.qr{text-align:center}
+.qr img{width:200px;height:200px;background:#fff;border-radius:16px;padding:10px}
+.dir{word-break:break-all;color:var(--cian);font-weight:600}
+footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:24px}
+@media (max-width:420px){.app .ir{padding:8px 10px;font-size:.9rem}.app img{width:52px;height:52px}}
+</style>
+</head>
+<body>
+<main>
+<p class="sub">Filosofía · Grado 10.º</p>
+<h1>🏛️ Tus apps de filosofía</h1>
+<p>Aquí están todas las apps del año, ordenadas por periodo. Toca <b>Abrir</b> y luego instálala en tu celular. Cada app es una aventura con estaciones, juegos, retos y un examen final.</p>
+
+<div class="card aviso">
+<h3>⭐ Antes de empezar, 3 reglas de oro</h3>
+<ol>
+<li><b>Tu nombre, siempre igual.</b> Al registrarte escribe tu nombre completo como aparece en la lista del colegio, <b>apellidos primero</b>: <span class="ej">Pérez Gómez Ana María</span>. Escríbelo idéntico en todas las apps; así tu profe recibe bien tus notas.</li>
+<li><b>Tu grupo</b> así, sin espacios: <span class="ej">10A</span>.</li>
+<li><b>Ábrela una vez con internet.</b> Después funciona sin datos. Cuando vuelvas a tener internet, tu progreso se envía solo.</li>
+</ol>
+</div>
+
+<div class="card">
+<h3>📲 Cómo instalar una app</h3>
+<div class="pestanas" role="tablist">
+<button role="tab" aria-selected="true" data-p="android">Android</button>
+<button role="tab" aria-selected="false" data-p="iphone">iPhone</button>
+<button role="tab" aria-selected="false" data-p="pc">Computador</button>
+</div>
+<div class="paso" id="p-android"><ol>
+<li>Toca <b>Abrir</b> en la app que quieras. Se abre en <b>Chrome</b>.</li>
+<li>Toca los tres puntos <b>⋮</b> (arriba a la derecha).</li>
+<li>Elige <b>Instalar aplicación</b> o <b>Agregar a la pantalla principal</b>.</li>
+<li>Busca el ícono nuevo en tu celular y ábrela desde ahí.</li>
+</ol></div>
+<div class="paso" id="p-iphone" hidden><ol>
+<li>Abre esta página en <b>Safari</b> y toca <b>Abrir</b> en la app.</li>
+<li>Toca <b>Compartir</b> (el cuadrito con la flecha hacia arriba).</li>
+<li>Elige <b>Agregar a inicio</b> y luego <b>Agregar</b>.</li>
+<li><b>Importante:</b> regístrate ya desde el ícono nuevo, no desde Safari.</li>
+</ol></div>
+<div class="paso" id="p-pc" hidden><ol>
+<li>Abre la app en <b>Chrome</b> o <b>Edge</b>.</li>
+<li>Haz clic en el ícono de instalar, a la derecha de la barra de direcciones.</li>
+<li>Confirma con <b>Instalar</b>.</li>
+</ol></div>
+<p class="sub">Consejo: instala primero las apps del periodo en el que vas. Las demás, cuando tu profe te avise.</p>
+</div>
+
+<section class="periodo">
+<span class="chip">Periodo 1</span>
+<h2>El asombro y el origen del pensamiento</h2>
+<a class="card app" style="--c:#7b5cff" href="https://jorgevillanueva-sketch.github.io/PRESOCRATICOS/">
+  <img src="../icons/icon-192.png" alt="" width="64" height="64">
+  <div class="txt"><b>ARJÉ</b><span>Los presocráticos: el origen de todo</span></div>
+  <div class="ir">Abrir</div>
+</a>
+<a class="card app" style="--c:#ef7a45" href="https://jorgevillanueva-sketch.github.io/PRESOCRATICOS/clasicos/">
+  <img src="../clasicos/icons/icon-192.png" alt="" width="64" height="64">
+  <div class="txt"><b>PAIDEÍA</b><span>Sócrates, Platón y Aristóteles</span></div>
+  <div class="ir">Abrir</div>
+</a>
+<a class="card app" style="--c:#c9a66b" href="https://jorgevillanueva-sketch.github.io/PRESOCRATICOS/ataraxia/">
+  <img src="../ataraxia/icons/icon-192.png" alt="" width="64" height="64">
+  <div class="txt"><b>ATARAXÍA</b><span>Helenismo y Roma: cínicos, epicúreos, estoicos, escépticos y Plotino</span></div>
+  <div class="ir">Abrir</div>
+</a>
+</section>
+<section class="periodo">
+<span class="chip">Periodo 2</span>
+<h2>Fe, razón y dignidad humana</h2>
+<a class="card app" style="--c:#8a6bd1" href="https://jorgevillanueva-sketch.github.io/PRESOCRATICOS/confessio/">
+  <img src="../confessio/icons/icon-192.png" alt="" width="64" height="64">
+  <div class="txt"><b>CONFESSIO</b><span>Patrística: Agustín de Hipona y Boecio</span></div>
+  <div class="ir">Abrir</div>
+</a>
+<a class="card app" style="--c:#d9b45a" href="https://jorgevillanueva-sketch.github.io/PRESOCRATICOS/summa/">
+  <img src="../summa/icons/icon-192.png" alt="" width="64" height="64">
+  <div class="txt"><b>SUMMA</b><span>Escolástica: Anselmo, Abelardo, Tomás de Aquino y Ockham</span></div>
+  <div class="ir">Abrir</div>
+</a>
+<a class="card app" style="--c:#e0795f" href="https://jorgevillanueva-sketch.github.io/PRESOCRATICOS/rinascita/">
+  <img src="../rinascita/icons/icon-192.png" alt="" width="64" height="64">
+  <div class="txt"><b>RINASCITA</b><span>Renacimiento y Escuela de Salamanca</span></div>
+  <div class="ir">Abrir</div>
+</a>
+</section>
+<section class="periodo">
+<span class="chip">Periodo 3</span>
+<h2>Conocimiento, ciudadanía y derechos</h2>
+<a class="card app" style="--c:#4fb08a" href="https://jorgevillanueva-sketch.github.io/PRESOCRATICOS/cogito/">
+  <img src="../cogito/icons/icon-192.png" alt="" width="64" height="64">
+  <div class="txt"><b>COGITO</b><span>Racionalismo: Descartes, Spinoza y Leibniz</span></div>
+  <div class="ir">Abrir</div>
+</a>
+<a class="card app" style="--c:#c99a52" href="https://jorgevillanueva-sketch.github.io/PRESOCRATICOS/tabularasa/">
+  <img src="../tabularasa/icons/icon-192.png" alt="" width="64" height="64">
+  <div class="txt"><b>TABULA RASA</b><span>Empirismo: Bacon, Hobbes, Locke, Berkeley y Hume</span></div>
+  <div class="ir">Abrir</div>
+</a>
+<a class="card app" style="--c:#ffd23f" href="https://jorgevillanueva-sketch.github.io/PRESOCRATICOS/luces/">
+  <img src="../luces/icons/icon-192.png" alt="" width="64" height="64">
+  <div class="txt"><b>LUCES</b><span>Ilustración y contrato social</span></div>
+  <div class="ir">Abrir</div>
+</a>
+</section>
+
+<div class="card qr">
+<h3>📷 Comparte esta página</h3>
+<img src="qr.svg" alt="Código QR de esta página" width="200" height="200">
+<p class="dir">jorgevillanueva-sketch.github.io/PRESOCRATICOS/decimo/</p>
+</div>
+
+<footer>¡A filosofar! 🦉</footer>
+</main>
+<script>
+document.querySelectorAll('.pestanas button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.pestanas button').forEach(x => x.setAttribute('aria-selected', x === b));
+  document.querySelectorAll('.paso').forEach(p => p.hidden = p.id !== 'p-' + b.dataset.p);
+});
+if (/iPhone|iPad|iPod/.test(navigator.userAgent)) document.querySelector('[data-p="iphone"]').click();
+else if (!/Android/.test(navigator.userAgent)) document.querySelector('[data-p="pc"]').click();
+</script>
+</body>
+</html>
