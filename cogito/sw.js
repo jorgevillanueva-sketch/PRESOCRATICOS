@@ -1,5 +1,5 @@
 /* Service worker de cogito: permite usar la app sin conexión. Lo genera herramientas/construir.py. */
-const VERSION = "cogito-v1.0.0";
+const VERSION = "cogito-v1.0.1";
 const ARCHIVOS = ["./", "index.html", "base.css", "tema.css", "config.js", "tema.js", "data.js", "chats.js", "juegos.js", "motor.js", "manifest.webmanifest", "../serie.js", "fonts/atkinson-italic-400-latin-ext.woff2", "fonts/atkinson-italic-400-latin.woff2", "fonts/atkinson-normal-400-latin-ext.woff2", "fonts/atkinson-normal-400-latin.woff2", "fonts/atkinson-normal-700-latin-ext.woff2", "fonts/atkinson-normal-700-latin.woff2", "fonts/cormorant-italic-500-latin-ext.woff2", "fonts/cormorant-italic-500-latin.woff2", "fonts/cormorant-normal-500-latin-ext.woff2", "fonts/cormorant-normal-500-latin.woff2", "fonts/kalam-normal-400-latin-ext.woff2", "fonts/kalam-normal-400-latin.woff2", "fonts/kalam-normal-700-latin-ext.woff2", "fonts/kalam-normal-700-latin.woff2", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("cogito-") && k !== VERSION).map(k => caches.delete(k))))); self.clients.claim(); });

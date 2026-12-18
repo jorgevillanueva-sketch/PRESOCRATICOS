@@ -369,6 +369,8 @@ function terminarEstacion(f, ac, tot, pts) {
 function guardarReflexion(fid, campo = "#refl", pregunta) {
   const t = $(campo).value.trim();
   if (t.length < 20) return toast("Escribe un poquito más (mínimo 20 letras) ✍️");
+  const norma = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9ñ]+/g, " ").trim();
+  if (E.reflexiones.some(r => norma(r.texto) === norma(t))) return toast("Esa reflexión ya está en tu diario. Escribe una idea nueva: las repetidas no cuentan ✍️");
   const f = F(fid);
   E.reflexiones.push({ id: uuid(), fid, pregunta: pregunta || f?.reflexion || "", texto: t, fecha: new Date().toISOString() }); guardar();
   registrar("reflexion", fid, `${pregunta || f?.reflexion || ""} ⟶ ${t}`);

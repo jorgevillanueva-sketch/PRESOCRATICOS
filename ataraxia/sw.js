@@ -1,5 +1,5 @@
 /* Service worker de ataraxia: permite usar la app sin conexión. Lo genera herramientas/construir.py. */
-const VERSION = "ataraxia-v1.0.0";
+const VERSION = "ataraxia-v1.0.1";
 const ARCHIVOS = ["./", "index.html", "base.css", "tema.css", "config.js", "tema.js", "data.js", "chats.js", "juegos.js", "motor.js", "manifest.webmanifest", "../serie.js", "fonts/cormorant-italic-latin-ext.woff2", "fonts/cormorant-italic-latin.woff2", "fonts/cormorant-normal-latin-ext.woff2", "fonts/cormorant-normal-latin.woff2", "fonts/didot-greek.woff2", "fonts/didot-greekext.woff2", "fonts/didot-latin.woff2", "fonts/nunito-normal-latin-ext.woff2", "fonts/nunito-normal-latin.woff2", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("ataraxia-") && k !== VERSION).map(k => caches.delete(k))))); self.clients.claim(); });

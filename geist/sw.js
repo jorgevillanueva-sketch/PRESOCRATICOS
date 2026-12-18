@@ -1,5 +1,5 @@
 /* Service worker de geist: permite usar la app sin conexión. Lo genera herramientas/construir.py. */
-const VERSION = "geist-v1.0.0";
+const VERSION = "geist-v1.0.1";
 const ARCHIVOS = ["./", "index.html", "base.css", "tema.css", "config.js", "tema.js", "data.js", "chats.js", "juegos.js", "motor.js", "manifest.webmanifest", "../serie.js", "fonts/bodoni-italic-400-latin-ext.woff2", "fonts/bodoni-italic-400-latin.woff2", "fonts/bodoni-normal-500-latin-ext.woff2", "fonts/bodoni-normal-500-latin.woff2", "fonts/karla-italic-400-latin-ext.woff2", "fonts/karla-italic-400-latin.woff2", "fonts/karla-normal-400-latin-ext.woff2", "fonts/karla-normal-400-latin.woff2", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("geist-") && k !== VERSION).map(k => caches.delete(k))))); self.clients.claim(); });
