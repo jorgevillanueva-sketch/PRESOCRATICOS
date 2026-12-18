@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160933">
+<meta name="description" content="Aula de Filosofía: apps, lecturas y audios de clase por grado y periodo.">
+<title>Aula de Filosofía</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<style>
+@font-face{font-family:"Fredoka";src:url(../fonts/fredoka-latin.woff2) format("woff2");font-weight:300 700;font-display:swap}
+/* ====== Estilo anime: atardecer, pétalos de cerezo y viñetas de manga ====== */
+:root{--bg:#1b0b3a;--card:#2a1260;--card2:#3a1a7d;--tinta:#0d0420;--linea:#0d0420;--rosa:#ff5fb7;--cian:#35f0ff;--amarillo:#ffe14d;--morado:#a46bff;--verde:#5dffb0;--durazno:#ffb38a;--texto:#fff8ff;--suave:#e3d4ff;--f:"Fredoka","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--texto);font-family:var(--f);font-size:17px;line-height:1.45}
+html{background:var(--bg)}
+body{min-height:100vh;overflow-x:hidden;background:
+  radial-gradient(2px 2px at 12% 8%,#fff 60%,transparent 61%),radial-gradient(1.5px 1.5px at 78% 14%,#fff 60%,transparent 61%),radial-gradient(2px 2px at 55% 4%,#fff 60%,transparent 61%),radial-gradient(1.5px 1.5px at 32% 18%,#fff 60%,transparent 61%),radial-gradient(1.5px 1.5px at 90% 30%,#fff 60%,transparent 61%),
+  linear-gradient(180deg,#120630 0%,#3b1170 22%,#a0327f 42%,#ff7a9c 56%,#ffb38a 64%,#3a1a7d 64.1%,#1b0b3a 100%) fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.12;background-image:radial-gradient(#fff 1px,transparent 1.2px);background-size:9px 9px;mask-image:linear-gradient(180deg,transparent 55%,#000)}
+main{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:14px 16px 56px}
+h1,h2,h3{font-weight:700;margin:.3em 0;line-height:1.15}
+h1{font-size:clamp(2rem,9vw,3rem);letter-spacing:.02em;color:#fff;text-shadow:3px 3px 0 var(--tinta),-2px -2px 0 var(--tinta),2px -2px 0 var(--tinta),-2px 2px 0 var(--tinta),6px 7px 0 var(--rosa);transform:rotate(-2deg)}
+h2{font-size:1.3rem;text-shadow:2px 2px 0 var(--tinta)} h3{font-size:1.08rem;text-shadow:2px 2px 0 var(--tinta)}
+.sub{color:var(--suave);margin:0}
+
+/* Cabecera con líneas de velocidad, mascota y globo de diálogo */
+.hero{position:relative;padding:18px 4px 8px;margin-bottom:6px;isolation:isolate}
+.hero .lineas{position:absolute;inset:-30px -60px -10px;z-index:-1;opacity:.18;background:repeating-conic-gradient(from 0deg at 82% 40%,#fff 0 2deg,transparent 2deg 9deg);mask-image:radial-gradient(circle at 82% 40%,transparent 18%,#000 30%,transparent 75%)}
+.hero .kanji{position:absolute;right:4px;top:4px;z-index:-1;font-size:5.5rem;font-weight:700;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.22);writing-mode:vertical-rl;letter-spacing:.1em}
+.hero .fila1{display:flex;align-items:flex-end;gap:10px}
+.mascota{width:92px;height:92px;flex:none;animation:flota 3.2s ease-in-out infinite;filter:drop-shadow(4px 5px 0 var(--tinta))}
+.burbuja{position:relative;background:#fff;color:var(--tinta);border:3px solid var(--tinta);border-radius:20px;padding:9px 13px;font-weight:600;font-size:.95rem;box-shadow:4px 4px 0 var(--rosa);margin-bottom:22px}
+.burbuja::after{content:"";position:absolute;left:-14px;bottom:12px;border:8px solid transparent;border-right:12px solid var(--tinta)}
+.burbuja::before{content:"";position:absolute;left:-8px;bottom:14px;z-index:1;border:6px solid transparent;border-right:9px solid #fff}
+.burbuja small{display:block;color:#7a3c8a;font-weight:700;margin-top:2px}
+@keyframes flota{50%{transform:translateY(-7px) rotate(2deg)}}
+
+/* Viñetas de manga */
+.card{position:relative;background:linear-gradient(160deg,var(--card2),var(--card));border:3px solid var(--tinta);border-radius:18px;padding:14px;margin:14px 0;box-shadow:5px 5px 0 var(--tinta),5px 5px 0 2px rgba(255,95,183,.7)}
+.cursos{display:flex;gap:10px;overflow-x:auto;padding:6px 16px 12px;margin:10px -16px 0;scrollbar-width:none}
+.cursos::-webkit-scrollbar{display:none}
+.cursos button{flex:none;min-height:48px;border:3px solid var(--tinta);border-radius:14px;background:#fff;color:var(--tinta);font:700 1rem var(--f);padding:0 14px;cursor:pointer;box-shadow:3px 3px 0 var(--tinta);transition:transform .15s}
+.cursos button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--tinta)}
+.cursos button[aria-selected="true"]{background:var(--amarillo);transform:rotate(-2deg) scale(1.04);box-shadow:4px 4px 0 var(--rosa)}
+.buscar{width:100%;min-height:50px;border-radius:16px;border:3px solid var(--tinta);background:#fff;color:var(--tinta);font:600 1rem var(--f);padding:0 16px;margin-top:6px;box-shadow:4px 4px 0 var(--cian)}
+.buscar::placeholder{color:#8a6aa8}
+.classroom{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta);background:var(--verde);border:3px solid var(--tinta);border-radius:16px;padding:12px 14px;font-weight:700;margin-top:14px;box-shadow:4px 4px 0 var(--tinta)}
+.periodo{margin-top:26px}
+.chip{display:inline-block;background:var(--rosa);color:#fff;border:3px solid var(--tinta);border-radius:12px;padding:2px 12px;font-weight:700;font-size:.9rem;transform:rotate(-3deg);box-shadow:3px 3px 0 var(--tinta);text-shadow:1px 1px 0 var(--tinta)}
+.barra{height:14px;border-radius:99px;background:rgba(0,0,0,.35);border:3px solid var(--tinta);overflow:hidden;margin:10px 0 3px}
+.barra i{display:block;height:100%;background:repeating-linear-gradient(-45deg,var(--cian) 0 10px,#7ff7ff 10px 20px);border-radius:99px;transition:width .6s;animation:corre 1.2s linear infinite;background-size:28px 28px}
+@keyframes corre{to{background-position:28px 0}}
+.avance{color:var(--suave);font-size:.88rem;font-weight:600}
+.rec{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--texto);transition:transform .15s}
+.rec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--c,var(--morado));border-radius:14px 0 0 14px;border-right:3px solid var(--tinta)}
+.rec{padding-left:22px}
+a.rec:active{transform:translate(3px,3px)}
+.rec .ico{width:58px;height:58px;border-radius:14px;flex:none;display:grid;place-items:center;font-size:1.8rem;background:#fff;border:3px solid var(--tinta);overflow:hidden}
+.rec .ico img{width:100%;height:100%;object-fit:cover}
+.rec .txt{flex:1;min-width:0}
+.rec b{display:block;font-size:1.12rem;letter-spacing:.03em;text-shadow:2px 2px 0 var(--tinta)}
+.rec span{display:block;color:var(--suave);font-size:.9rem}
+.rec .tipo{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--cian);margin-bottom:2px}
+.rec .ir{flex:none;background:var(--amarillo);color:var(--tinta);border:3px solid var(--tinta);border-radius:14px;padding:8px 12px;font-weight:700;box-shadow:3px 3px 0 var(--tinta)}
+.rec.visto .ir{background:var(--verde)}
+.rec.sinurl{opacity:.8}.rec.sinurl .ir{background:rgba(255,255,255,.2);color:var(--texto)}
+.vacio{color:var(--suave);text-align:center;padding:18px}
+details.card summary{cursor:pointer;font-weight:700}
+details.card ol{margin:8px 0 0;padding-left:22px} details.card li{margin:5px 0}
+.offline{display:none;background:var(--amarillo);color:var(--tinta);border:3px solid var(--tinta);border-radius:14px;padding:8px 12px;margin-top:10px;font-size:.92rem;font-weight:600}
+body.sinred .offline{display:block}
+.cerrado{filter:saturate(.35);opacity:.85}
+.cerrado .ir{background:#cfc2e6}
+.cand{display:flex;align-items:center;gap:12px;color:var(--suave);background:repeating-linear-gradient(-45deg,#2a1260 0 14px,#24104f 14px 28px)}.cand .ico{font-size:2rem}
+.chip.gris{background:#8d7ab0}
+.estado{display:inline-block;margin-left:8px;font-size:.78rem;font-weight:700;border:2px solid var(--tinta);border-radius:999px;padding:2px 10px}
+.estado.si{background:var(--verde);color:var(--tinta)}.estado.no{background:#cfc2e6;color:var(--tinta)}
+.profe{background:var(--verde);color:var(--tinta);border:3px solid var(--tinta);border-radius:14px;padding:8px 12px;margin-top:10px;font-size:.92rem;font-weight:600;box-shadow:3px 3px 0 var(--tinta)}
+.profe a{color:#5b1a8c}
+.migrupo{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--suave);font-weight:600}
+.migrupo input{width:90px;min-height:42px;border-radius:12px;border:3px solid var(--tinta);background:#fff;color:var(--tinta);font:700 1rem var(--f);text-align:center;text-transform:uppercase}
+.prog{display:block;margin-top:5px;font-size:.84rem;color:var(--amarillo);font-weight:600}
+.mini{display:block;height:8px;border-radius:9px;background:rgba(0,0,0,.35);border:2px solid var(--tinta);overflow:hidden;margin-top:4px}.mini i{display:block;height:100%;background:var(--amarillo)}
+.aviso{background:#fff;color:var(--tinta);border-radius:22px}.aviso b{text-shadow:none}.aviso small{color:#7a3c8a;font-weight:600}
+.aviso::after{content:"";position:absolute;left:28px;bottom:-15px;border:9px solid transparent;border-top:12px solid var(--tinta)}
+.nuevo{display:inline-block;background:var(--rosa);color:#fff;border:2px solid var(--tinta);border-radius:999px;padding:0 8px;font-size:.72rem;font-weight:700;margin-left:6px;animation:late 1.4s ease-in-out infinite}
+@keyframes late{50%{transform:scale(1.12) rotate(-4deg)}}
+.agenda li{margin:5px 0}.agenda ul{margin:6px 0 0;padding-left:20px}
+.cifras{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cifra{background:#fff;color:var(--tinta);border:3px solid var(--tinta);border-radius:16px;padding:10px;text-align:center;box-shadow:3px 3px 0 var(--rosa)}.cifra b{display:block;font-size:1.8rem;color:#c2187a}.cifra span{font-size:.85rem;font-weight:600}
+.insignias{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px}
+.ins{text-align:center;background:#fff;color:var(--tinta);border:3px solid var(--tinta);border-radius:50% 50% 18px 18px;padding:12px 6px 10px;font-size:.78rem;box-shadow:3px 3px 0 var(--amarillo);transform:rotate(var(--r,-2deg))}
+.ins:nth-child(even){--r:2deg}.ins i{display:block;font-style:normal;font-size:2.1rem}.ins b{display:block;font-size:.85rem}
+.ins.no{opacity:.4;filter:grayscale(1)}
+.fila{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-top:8px}.fila small{color:var(--suave)}
+footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:30px}
+/* Pétalos de cerezo */
+.petalos{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.petalos i{position:absolute;top:-30px;width:14px;height:11px;background:linear-gradient(135deg,#ffd1e8,#ff7fbf);border-radius:80% 0 80% 0;opacity:.85;animation:cae linear infinite,mece ease-in-out infinite alternate}
+@keyframes cae{to{top:105vh}}
+@keyframes mece{from{transform:translateX(-25px) rotate(0)}to{transform:translateX(25px) rotate(220deg)}}
+.chispa{position:absolute;width:12px;height:12px;pointer-events:none;background:var(--amarillo);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:chispa 1.2s ease-in-out infinite}
+@keyframes chispa{50%{transform:scale(1.5) rotate(45deg);opacity:.5}}
+@media (prefers-reduced-motion:reduce){.petalos{display:none}*{animation:none!important}}
+@media (max-width:420px){.rec .ico{width:50px;height:50px}.rec .ir{padding:7px 9px;font-size:.88rem}.mascota{width:78px;height:78px}.hero .kanji{font-size:4.2rem}}
+.entrada{margin-top:14px}
+.entrada h2{margin:0 0 6px;font-size:1.35rem}
+.entrada label{display:block;font-weight:700;margin:12px 0 4px;color:var(--suave)}
+.entrada input,.entrada select{width:100%;min-height:48px;border-radius:14px;border:3px solid var(--tinta);background:#fff;color:var(--tinta);font:600 1.05rem var(--f);padding:8px 12px}
+.entrada .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.entrada .btn{display:block;width:100%;margin-top:16px;min-height:52px;border:3px solid var(--tinta);border-radius:16px;background:var(--amarillo);color:var(--tinta);font:700 1.1rem var(--f);box-shadow:4px 4px 0 var(--tinta);cursor:pointer}
+.entrada .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--tinta)}
+.entrada .btn[disabled]{opacity:.6}
+.entrada .msg{margin-top:12px;padding:10px 12px;border-radius:12px;border:3px solid var(--tinta);background:#ffd0e8;color:var(--tinta);font-weight:700}
+.entrada .msg.ok{background:var(--verde)}
+.entrada .pie{margin-top:14px;text-align:center;font-weight:600}
+.entrada .pie a{color:var(--cian)}
+.entrada .priv{margin-top:12px;font-size:.88rem;color:var(--suave);background:rgba(0,0,0,.22);border-radius:12px;padding:10px}
+.entrada .acepto{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin-top:10px}
+.entrada .acepto input{width:24px;min-height:24px;flex:none;margin-top:2px}
+.entrada .ayuda{font-size:.85rem;color:var(--suave);margin-top:4px}
+.yo{display:flex;align-items:center;gap:10px;margin-top:12px;background:rgba(0,0,0,.25);border:3px solid var(--tinta);border-radius:16px;padding:8px 12px;font-weight:600}
+.yo .av{font-size:1.6rem}.yo b{color:var(--amarillo)}.yo .sal{margin-left:auto;color:var(--cian);font-size:.9rem}
+body.sin-sesion #cursos,body.sin-sesion #buscar,body.sin-sesion #profe,body.sin-sesion #migrupo,body.sin-sesion #classroom,body.sin-sesion #contenido{display:none}
+</style>
+</head>
+<body>
+<div class="petalos" aria-hidden="true"></div>
+<main>
+<header class="hero"><div class="lineas"></div><span class="kanji" aria-hidden="true">哲学</span>
+<div class="fila1"><svg class="mascota" viewBox="0 0 120 120" aria-hidden="true"><g stroke="#0d0420" stroke-width="4" stroke-linejoin="round">
+<path d="M28 36 L22 12 L46 28 Z" fill="#7b3fe4"/><path d="M92 36 L98 12 L74 28 Z" fill="#7b3fe4"/>
+<ellipse cx="60" cy="68" rx="40" ry="44" fill="#9b5cff"/><ellipse cx="60" cy="84" rx="25" ry="24" fill="#ffd9ef"/>
+<circle cx="42" cy="56" r="19" fill="#fff"/><circle cx="78" cy="56" r="19" fill="#fff"/></g>
+<circle cx="44" cy="58" r="11" fill="#2a0f5c"/><circle cx="76" cy="58" r="11" fill="#2a0f5c"/>
+<circle cx="40" cy="53" r="4.5" fill="#fff"/><circle cx="72" cy="53" r="4.5" fill="#fff"/><circle cx="47" cy="62" r="2" fill="#fff"/><circle cx="79" cy="62" r="2" fill="#fff"/>
+<path d="M54 70 L60 80 L66 70 Z" fill="#ffb020" stroke="#0d0420" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="30" cy="74" rx="6" ry="3.5" fill="#ff7fbf" opacity=".8"/><ellipse cx="90" cy="74" rx="6" ry="3.5" fill="#ff7fbf" opacity=".8"/>
+<path d="M30 20 L60 8 L90 20 L60 32 Z" fill="#0d0420"/><path d="M88 21 L92 38" stroke="#ffe14d" stroke-width="3"/><circle cx="92" cy="40" r="4" fill="#ffe14d"/></svg><div class="burbuja" id="frase">¡Hola! Soy Sofi, la búho del aula. ¿Lista o listo para pensar en grande?</div></div>
+<h1>Aula de Filosofía</h1>
+<p class="sub">Tus apps, lecturas y audios de clase, por grado y periodo. ✨</p>
+<span class="chispa" style="left:62%;top:58%"></span><span class="chispa" style="left:92%;top:72%;animation-delay:.5s"></span>
+</header>
+<div class="offline">📴 Estás sin internet. Lo que ya abriste antes sigue funcionando.</div>
+
+<div id="entrada" class="entrada"></div>
+<nav class="cursos" role="tablist" id="cursos" aria-label="Cursos"></nav>
+<input class="buscar" id="buscar" type="search" placeholder="🔎 Buscar: Kant, estoicos, latín…" aria-label="Buscar en el aula">
+<div id="profe"></div>
+<div id="migrupo"></div>
+<div id="classroom"></div>
+<div id="contenido"></div>
+
+<details class="card">
+<summary>📲 Cómo instalar el aula o una app en tu celular</summary>
+<ol>
+<li><b>Android:</b> abre el enlace en Chrome, toca los tres puntos ⋮ y elige <b>Instalar aplicación</b> o <b>Agregar a la pantalla principal</b>.</li>
+<li><b>iPhone:</b> abre el enlace en Safari, toca <b>Compartir</b> y luego <b>Agregar a inicio</b>.</li>
+<li>Ábrela una vez con internet. Después funciona sin datos y tu progreso se envía cuando vuelvas a tener señal.</li>
+<li>Entra siempre con tu mismo usuario. Cuando una app te ofrezca «Continúa como…», tócalo para usar el perfil de tu aula.</li>
+</ol>
+</details>
+
+<footer>Aula de Filosofía · Prof. Jorge Villanueva Ángel<br>Tu nombre, tu grado, tu grupo y tu avance llegan solo a tu profe. Tu clave no se guarda en ningún lado.</footer>
+</main>
+<script src="contenido.js"></script>
+<script src="aperturas.js"></script>
+<script src="candado.js"></script>
+<script src="cuenta.js"></script>
+<script>
+(function(){
+  const A = window.AULA, $ = s => document.querySelector(s);
+  const esc = t => String(t||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const ICON = {app:"🎮", lectura:"📖", audio:"🎧", video:"🎬", enlace:"🔗"};
+  const TIPO = {app:"App", lectura:"Lectura", audio:"Audio", video:"Video", enlace:"Actividad"};
+  let vistos = {}; try { vistos = JSON.parse(localStorage.getItem("aula-vistos") || "{}"); } catch(e) {}
+  const guardar = () => { try { localStorage.setItem("aula-vistos", JSON.stringify(vistos)); } catch(e) {} };
+  const clave = (c, r) => c + "|" + r.nombre;
+
+  // Une la biblioteca común con los periodos de cada curso
+  A.biblioteca.forEach(b => {
+    const c = A.cursos.find(x => x.id === String(b.curso)); if (!c) return;
+    const p = c.periodos.find(x => x.n === Number(b.periodo)) || c.periodos[0];
+    p.recursos.push(b);
+  });
+
+  const C = window.CUENTA;
+  let actual = (location.hash.slice(1)) || localStorage.getItem("aula-curso") || A.cursos[0].id;
+  /* Solo los cursos que le tocan: el estudiante de 10.º no ve 11.º y al revés. */
+  const vistaGrado = () => sessionStorage.getItem("aula-vista-grado") || "10";
+  const gradoVisible = () => vistaProfe() ? "" : (K.esProfe() ? vistaGrado() : K.gradoActual());
+  const cursosVisibles = () => { const g = gradoVisible(); return A.cursos.filter(c => !g || !(c.id === "10" || c.id === "11") || c.id === g); };
+  function pestanas() {
+    const vis = cursosVisibles();
+    if (actual !== "formacion" && !vis.some(c => c.id === actual)) actual = (vis.find(c => c.id === gradoVisible()) || vis[0]).id;
+    $("#cursos").innerHTML = vis.map(c =>
+      `<button role="tab" data-id="${esc(c.id)}" aria-selected="${c.id === actual}">${c.emoji} ${esc(c.nombre)}</button>`).join("")
+      + `<button role="tab" data-id="formacion" aria-selected="${actual === "formacion"}">⭐ Mi formación</button>`;
+  }
+  $("#cursos").onclick = e => { const b = e.target.closest("button"); if (b) { actual = b.dataset.id; $("#buscar").value = ""; pintar(); } };
+  $("#buscar").oninput = pintar;
+
+  const K = window.CANDADO, AP = window.APERTURAS || {};
+  const hayGrupos = Object.keys(AP.grupos || {}).length > 0;
+  const vistaProfe = () => K.esProfe() && sessionStorage.getItem("aula-vista") !== "estudiante";
+  const grupo = () => K.grupoActual("");
+  const cuando = e => e.desde && !e.abierto ? "Se abre el " + K.fechaLarga(e.desde) + "." : "Tu profe lo abrirá cuando llegue su momento.";
+
+  const esSerie = r => r.tipo === "app" && /\/PRESOCRATICOS\//.test(r.url || "");
+  const progresoDe = r => esSerie(r) ? K.progreso(K.slug(r.nombre)) : null;
+  const hoy = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); };
+  const dias = f => Math.round((new Date(f + "T00:00:00") - new Date(hoy() + "T00:00:00")) / 864e5);
+  const enDias = f => { const n = dias(f); return n === 0 ? "hoy" : n === 1 ? "mañana" : "en " + n + " días"; };
+
+  const todosAvisos = () => { let c = null; try { c = JSON.parse(localStorage.getItem("aula-config") || "null"); } catch(e) {}
+    return (A.avisos || []).concat((c && c.avisos) || []); };
+  function avisos(cid) {
+    const L = todosAvisos().filter(v => (v.curso === "todos" || String(v.curso) === cid) && (!v.desde || v.desde <= hoy()))
+      .sort((a, b) => String(b.desde || "").localeCompare(String(a.desde || ""))).slice(0, 3);
+    if (!L.length) return "";
+    const visto = localStorage.getItem("aula-avisos-" + cid) || "";
+    setTimeout(() => { try { localStorage.setItem("aula-avisos-" + cid, hoy()); } catch(e) {} }, 4000);
+    return L.map(v => `<div class="card aviso"><b>📣 ${esc(v.titulo)}</b>${(v.desde || "") > visto ? `<span class="nuevo">Nuevo</span>` : ""}
+      <div>${esc(v.texto)}</div>${v.desde ? `<small>${esc(K.fechaLarga(v.desde))}</small>` : ""}</div>`).join("");
+  }
+
+  /* Próximas fechas: aperturas programadas, entregas y avisos con fecha (como el calendario de Moodle). */
+  function agenda(cid) {
+    const g = grupo(), F = [], h = hoy(), c = A.cursos.find(x => x.id === cid);
+    const R = K.reglas() || {}, fuentes = [R.abrir || {}, (g && R.grupos && R.grupos[g]) || {}];
+    fuentes.forEach(m => Object.keys(m).forEach(k => {
+      const v = String(m[k]); if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || v <= h || k.split("-")[0] !== cid) return;
+      const partes = k.split("-"), p = (k.match(/-P(\d)/) || [])[1], ap = p ? partes[2] : partes[1];
+      const nom = ap ? ((c && c.periodos.flatMap(x => x.recursos).find(r => K.slug(r.nombre) === ap)) || {}).nombre || ap.toUpperCase() : "";
+      F.push([v, "🔓 Se abre " + (nom || (p ? "el periodo " + p : "el curso"))]);
+    }));
+    if (c) c.periodos.forEach(p => p.recursos.forEach(r => { if (r.entrega && r.entrega >= h) F.push([r.entrega, "📝 Entrega: " + r.nombre]); }));
+    todosAvisos().forEach(v => { if (v.fecha && v.fecha >= h && (v.curso === "todos" || String(v.curso) === cid)) F.push([v.fecha, "📌 " + v.titulo]); });
+    if (!F.length) return "";
+    F.sort((a, b) => a[0].localeCompare(b[0]));
+    return `<div class="card agenda"><b>📅 Próximas fechas</b><ul>${F.slice(0, 4).map(([f, t]) => `<li><b>${esc(K.fechaLarga(f))}</b> (${enDias(f)}): ${esc(t)}</li>`).join("")}</ul></div>`;
+  }
+
+  /* Mi formación: el avance del estudiante en todas sus apps, con insignias (todo queda en su celular). */
+  function formacion() {
+    const apps = [];
+    A.cursos.forEach(c => c.periodos.forEach(p => p.recursos.forEach(r => { if (esSerie(r)) apps.push({ c, p, r, pr: progresoDe(r) }); })));
+    const con = apps.filter(x => x.pr && x.pr.iniciada);
+    const sum = k => con.reduce((t, x) => t + (x.pr[k] || 0), 0);
+    const term = con.filter(x => x.pr.terminada).length, racha = Math.max(0, ...con.map(x => x.pr.racha));
+    const periodoListo = (cid, n) => { const L = apps.filter(x => x.c.id === cid && x.p.n === n); return L.length && L.every(x => x.pr && x.pr.terminada); };
+    const abiertosTodos = A.cursos.some(c => c.periodos.some(p => { const L = p.recursos.filter(r => r.url); return L.length && L.every(r => vistos[clave(c.id, r)]); }));
+    const I = [
+      ["🌱", "Primer paso", "Empezaste tu primera app", con.length > 0],
+      ["🧭", "Explorador", "Abriste todo lo de un periodo", abiertosTodos],
+      ["🏅", "App conquistada", "Superaste todas las estaciones de una app", term >= 1],
+      ["✍️", "Pluma filosófica", "Escribiste 10 reflexiones", sum("reflexiones") >= 10],
+      ["🔥", "Constancia", "5 días seguidos de estudio", racha >= 5],
+      ["🏛️", "Periodo 1 superado", "Terminaste todas las apps del periodo 1", periodoListo("10", 1) || periodoListo("11", 1)],
+      ["⛪", "Periodo 2 superado", "Terminaste todas las apps del periodo 2", periodoListo("10", 2) || periodoListo("11", 2)],
+      ["💡", "Periodo 3 superado", "Terminaste todas las apps del periodo 3", periodoListo("10", 3) || periodoListo("11", 3)],
+      ["🦉", "Filósofo del año", "Terminaste 9 apps", term >= 9]
+    ];
+    const filas = ["10", "11"].map(cid => {
+      const L = apps.filter(x => x.c.id === cid && x.pr && x.pr.iniciada); if (!L.length) return "";
+      return `<div class="card"><b>${esc(A.cursos.find(c => c.id === cid).nombre)}</b>${L.map(x => `<div class="fila"><span>${esc(x.r.nombre)}</span><small>${x.pr.hechas}/${x.pr.total} · ${x.pr.xp} XP</small></div><span class="mini"><i style="width:${Math.round(100*x.pr.hechas/x.pr.total)}%"></i></span>`).join("")}</div>`;
+    }).join("");
+    return `<section class="periodo"><h2>⭐ Mi formación</h2>
+      <p class="sub">Tu avance en todas las apps. Cuando entras al aula con internet, también le llega a tu profe.</p>
+      <div class="card cifras">
+        <div class="cifra"><b>${sum("xp")}</b><span>XP en total</span></div>
+        <div class="cifra"><b>${sum("hechas")}</b><span>estaciones superadas</span></div>
+        <div class="cifra"><b>${term}</b><span>apps terminadas</span></div>
+        <div class="cifra"><b>${sum("reflexiones")}</b><span>reflexiones escritas</span></div>
+      </div>
+      <h3 style="margin-top:18px">🏆 Mis insignias (${I.filter(x => x[3]).length} de ${I.length})</h3>
+      <div class="insignias">${I.map(([e, n, d, ok]) => `<div class="ins${ok ? "" : " no"}" title="${esc(d)}"><i>${e}</i><b>${esc(n)}</b><div>${esc(d)}</div></div>`).join("")}</div>
+      <h3 style="margin-top:18px">📈 Apps que ya empezaste</h3>
+      ${filas || `<div class="card vacio">Todavía no has empezado ninguna app en este celular. Abre la primera desde tu curso. 🚀</div>`}
+    </section>`;
+  }
+
+  function tarjeta(cid, r, abierto, est) {
+    const k = clave(cid, r), visto = !!vistos[k], url = r.url || "";
+    const ico = r.icono ? `<img src="${esc(r.icono)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${ICON[r.tipo]||"📌"}'))">` : (ICON[r.tipo] || "📌");
+    if (!abierto) return `<div class="card rec cerrado" style="--c:${esc(r.color||"#9b5cff")}">
+      <span class="ico">🔒</span>
+      <span class="txt"><span class="tipo">${TIPO[r.tipo]||"Recurso"}</span><b>${esc(r.nombre)}</b><span>${esc(est.falta || cuando(est))}</span></span>
+      <span class="ir">Cerrada</span></div>`;
+    const pr = progresoDe(r);
+    const ir = !url ? "Pronto" : pr && pr.terminada ? "✓ Repasar" : pr && pr.hechas ? "Seguir" : (visto ? "✓ Abrir" : "Abrir");
+    const linea = pr ? `<span class="prog">⭐ ${pr.hechas} de ${pr.total} estaciones · ${pr.xp} XP</span><span class="mini"><i style="width:${Math.round(100*pr.hechas/pr.total)}%"></i></span>` : "";
+    const tag = url ? `a href="${esc(url)}" target="_blank" rel="noopener"` : "div";
+    return `<${tag} class="card rec${visto?" visto":""}${url?"":" sinurl"}" style="--c:${esc(r.color||"#9b5cff")}" data-k="${esc(k)}">
+      <span class="ico">${ico}</span>
+      <span class="txt"><span class="tipo">${TIPO[r.tipo]||"Recurso"}</span><b>${esc(r.nombre)}</b><span>${esc(r.desc)}</span>${linea}</span>
+      <span class="ir">${ir}</span></${url?"a":"div"}>`;
+  }
+
+  function cabecera() {
+    if (K.esProfe()) {
+      const est = sessionStorage.getItem("aula-vista") === "estudiante", vg = vistaGrado();
+      $("#profe").innerHTML = est
+        ? `<div class="profe">👀 Estás viendo el aula como un estudiante de <a href="#" data-grado="10">${vg === "10" ? "<b>10.º</b>" : "10.º"}</a> · <a href="#" data-grado="11">${vg === "11" ? "<b>11.º</b>" : "11.º"}</a>${grupo() ? " del grupo " + esc(grupo()) : ""}. <a href="#" data-vista="profe">Volver a la vista del profe</a></div>`
+        : `<div class="profe">🧑‍🏫 Vista del profe: ves todo. Cada periodo dice si está abierto o cerrado para los estudiantes. Lo abres en la pestaña «Aula – Aperturas» de tu hoja. <a href="#" data-vista="estudiante">Ver como estudiante</a> · <a href="#" data-salir="profe">Cerrar sesión</a></div>`;
+      $("#migrupo").innerHTML = est && hayGrupos ? `<label class="migrupo">Grupo de prueba <input id="grupo" maxlength="4" placeholder="10B" value="${esc(grupo())}"></label>` : "";
+    } else {
+      $("#profe").innerHTML = "";
+      const s = K.cuenta(), p = s && s.perfil;
+      $("#migrupo").innerHTML = p ? `<div class="yo"><span class="av">🦉</span><span>¡Hola, <b>${esc(p.apodo || p.nombre.split(" ")[0])}</b>! Aula de ${esc(p.grado)}.º · grupo ${esc(p.grupo)}</span><a href="#" class="sal" data-salir="estudiante">Salir</a></div>` : "";
+    }
+  }
+
+  function pintar() {
+    document.querySelectorAll("#cursos button").forEach(b => b.setAttribute("aria-selected", b.dataset.id === actual));
+    try { localStorage.setItem("aula-curso", actual); } catch(e) {}
+    history.replaceState(null, "", "#" + actual);
+    const q = $("#buscar").value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const norm = t => String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    if (actual === "formacion" && !q) { $("#classroom").innerHTML = ""; $("#contenido").innerHTML = formacion(); return; }
+    const cursos = q ? cursosVisibles() : A.cursos.filter(c => c.id === actual);
+    const cr = A.classroom[actual], profe = vistaProfe(), g = grupo();
+    $("#classroom").innerHTML = (!q && cr) ? `<a class="classroom" href="${esc(cr)}" target="_blank" rel="noopener">🟩 Ir a mi clase en Google Classroom (tareas y anuncios)</a>` : "";
+    let html = q ? "" : avisos(actual) + agenda(actual), total = 0;
+    cursos.forEach(c => c.periodos.forEach(p => {
+      const items = p.recursos.map(r => { const e = K.estado(c.id, p.n, K.slug(r.nombre), g); return { r, e, ok: profe || e.abierto }; });
+      const ep = K.estado(c.id, p.n, null, g), algunoAbierto = items.some(x => x.e.abierto) || (!items.length && ep.abierto);
+      const lista = items.filter(x => !q || norm(x.r.nombre + " " + x.r.desc + " " + p.tema + " " + c.nombre).includes(q));
+      if (q && !lista.length) return;
+      total += lista.length;
+      const conUrl = items.filter(x => x.ok && x.r.url);
+      const peso = x => { const pr = progresoDe(x.r); return pr ? pr.hechas / pr.total : (vistos[clave(c.id, x.r)] ? 1 : 0); };
+      const hechos = conUrl.reduce((t, x) => t + peso(x), 0), pct = conUrl.length ? Math.round(100 * hechos / conUrl.length) : 0;
+      const marca = profe ? `<span class="estado ${algunoAbierto ? "si" : "no"}">${algunoAbierto ? (items.every(x => x.e.abierto) ? "Abierto" : "Abierto en parte") : "🔒 Cerrado" + (ep.desde ? " hasta el " + K.fechaLarga(ep.desde) : "")}</span>` : "";
+      const chip = p.n ? `<span class="chip${algunoAbierto || profe ? "" : " gris"}">${q ? esc(c.nombre) + " · " : ""}${algunoAbierto || profe ? "" : "🔒 "}Periodo ${p.n}</span>` : (q ? `<span class="chip">${esc(c.nombre)}</span>` : "");
+      let cuerpo;
+      if (!profe && !algunoAbierto && !q) cuerpo = `<div class="card cand"><span class="ico">🔒</span><span>${p.n ? "Este periodo" : "Este espacio"} todavía está cerrado. ${esc(cuando(ep))}</span></div>`;
+      else if (!lista.length) cuerpo = `<div class="card vacio">Tu profe está preparando este espacio. ¡Vuelve pronto!</div>`;
+      else cuerpo = lista.map(x => tarjeta(c.id, x.r, x.ok, x.e)).join("");
+      html += `<section class="periodo">${chip}${marca}
+        <h2>${esc(p.tema)}</h2>
+        ${conUrl.length && !q ? `<div class="barra"><i style="width:${pct}%"></i></div><span class="avance">Llevas el ${pct} % de este periodo</span>` : ""}
+        ${cuerpo}
+      </section>`;
+    }));
+    if (q && !total) html = `<div class="card vacio">No encontré nada con «${esc($("#buscar").value)}». Prueba con otra palabra.</div>`;
+    $("#contenido").innerHTML = html;
+  }
+
+  document.addEventListener("click", e => {
+    const gr = e.target.closest("[data-grado]");
+    if (gr) { e.preventDefault(); sessionStorage.setItem("aula-vista-grado", gr.dataset.grado); arrancar(); return; }
+    const sa = e.target.closest("[data-salir]");
+    if (sa) { e.preventDefault();
+      if (sa.dataset.salir === "profe") { try { localStorage.removeItem("arje_clave"); sessionStorage.removeItem("arje_clave"); } catch(x) {} }
+      else C.salir();
+      arrancar(); return; }
+    const v = e.target.closest("[data-vista]"); if (!v) return;
+    e.preventDefault(); sessionStorage.setItem("aula-vista", v.dataset.vista); arrancar();
+  });
+  document.addEventListener("change", e => {
+    if (e.target.id !== "grupo") return;
+    try { localStorage.setItem("aula-grupo", e.target.value.toUpperCase().replace(/[^0-9A-Z]/g, "")); } catch(x) {}
+    pintar();
+  });
+
+  /* ---------------- Entrada: usuario y clave de cada estudiante ---------------- */
+  const PRIV = `<div class="priv"><b>🔒 Aviso de privacidad.</b> Tu profe de Filosofía recoge tu nombre, tu grado, tu grupo y tu avance en las apps solo para acompañar tu aprendizaje. Se guardan en su hoja de Google y no se comparten con nadie más. Tú y tu acudiente pueden pedirle en cualquier momento conocerlos, corregirlos o borrarlos (Ley 1581 de 2012). Tu clave no se guarda: solo una huella cifrada que nadie puede leer.</div>`;
+  let modoActual = "";
+  function entrada(modo, aviso, ok) {
+    modoActual = modo;
+    document.body.classList.add("sin-sesion");
+    const m = aviso ? `<div class="msg${ok ? " ok" : ""}" role="alert">${esc(aviso)}</div>` : "";
+    let h;
+    if (modo === "crear") h = `<div class="card"><h2>✨ Crea tu cuenta</h2><p class="ayuda">Solo la primera vez. Pide ayuda a tu profe si algo no te queda claro.</p>
+      <form id="fCrear" autocomplete="off">
+      <label for="cNombre">Nombres y apellidos</label><input id="cNombre" required minlength="5" maxlength="80" autocomplete="name" placeholder="Ej.: Pérez Gómez Ana María">
+      <div class="dos"><div><label for="cGrado">Grado</label><select id="cGrado" required><option value="">Elige</option><option>10</option><option>11</option></select></div>
+      <div><label for="cGrupo">Grupo</label><input id="cGrupo" required maxlength="4" placeholder="10B"></div></div>
+      <label for="cApodo">Apodo para el ranking</label><input id="cApodo" required minlength="3" maxlength="14" placeholder="Ej.: Lechuza Sabia"><p class="ayuda">Tus compañeros verán solo tu apodo. No pongas tu nombre real.</p>
+      <label for="cCodigo">Código o documento (solo si tu profe lo pide)</label><input id="cCodigo" maxlength="20">
+      <label for="cUsuario">Inventa tu usuario</label><input id="cUsuario" required minlength="4" maxlength="24" autocapitalize="none" autocomplete="username" placeholder="Ej.: ana.perez"><p class="ayuda">De 4 a 24 letras o números, sin espacios ni tildes. Puedes usar punto.</p>
+      <div class="dos"><div><label for="cClave">Crea tu clave</label><input id="cClave" type="password" required minlength="6" maxlength="40" autocomplete="new-password"></div>
+      <div><label for="cClave2">Repítela</label><input id="cClave2" type="password" required minlength="6" maxlength="40" autocomplete="new-password"></div></div>
+      <p class="ayuda">Mínimo 6 caracteres. No la compartas con nadie y no uses la de tus redes.</p>
+      ${PRIV}<label class="acepto"><input type="checkbox" id="cAcepto" required> Leí este aviso con mi acudiente y estamos de acuerdo.</label>
+      ${m}<button class="btn" id="bCrear">Crear mi cuenta</button></form>
+      <p class="pie">¿Ya tienes cuenta? <a href="#" data-modo="entrar">Entra aquí</a></p></div>`;
+    else if (modo === "profe") h = `<div class="card"><h2>🧑‍🏫 Entrada del profe</h2><form id="fProfe"><label for="pClave">Clave del profe (la misma del Panel del profe)</label>
+      <input id="pClave" type="password" required autocomplete="current-password">${m}<button class="btn" id="bProfe">Entrar como profe</button></form>
+      <p class="pie"><a href="#" data-modo="entrar">← Volver</a></p></div>`;
+    else if (modo === "pronto") h = `<div class="card"><h2>🌸 El aula abre muy pronto</h2><p>Tu profe está activando las cuentas de los estudiantes. Cuando estén listas, aquí mismo crearás tu usuario y tu clave.</p>
+      <p>Mientras tanto, puedes seguir usando las apps que ya conoces.</p><p class="pie" style="font-size:.85rem"><a href="#" data-modo="profe">Soy docente</a></p></div>`;
+    else if (modo === "pendiente") h = `<div class="card"><h2>⏳ Ya casi</h2><p>Tu cuenta está creada. Tu profe debe aprobarla antes de que puedas entrar. Cuando te avise, entra con tu usuario y tu clave.</p>
+      <p class="pie"><a href="#" data-modo="entrar">Ir a la entrada</a></p></div>`;
+    else h = `<div class="card"><h2>🔑 Entra a tu aula</h2><form id="fEntrar">
+      <label for="eUsuario">Usuario</label><input id="eUsuario" required autocapitalize="none" autocomplete="username" placeholder="Ej.: ana.perez">
+      <label for="eClave">Clave</label><input id="eClave" type="password" required autocomplete="current-password">
+      ${m}<button class="btn" id="bEntrar">Entrar</button></form>
+      <p class="pie">¿Primera vez? <a href="#" data-modo="crear">Crea tu cuenta</a></p>
+      <p class="ayuda" style="text-align:center">¿Olvidaste tu clave? Pídele a tu profe que la reinicie. Luego entra con tu usuario y escribe una clave nueva.</p>
+      <p class="pie" style="font-size:.85rem"><a href="#" data-modo="profe">Soy docente</a></p></div>`;
+    $("#entrada").innerHTML = h;
+    if (modo === "entrar" && ultimoUsuario) $("#eUsuario").value = ultimoUsuario;
+    const f = $("#entrada form"); if (f) f.onsubmit = ev => { ev.preventDefault(); enviarForm(modo); };
+  }
+  let ultimoUsuario = "";
+  $("#entrada").addEventListener("click", e => { const a = e.target.closest("[data-modo]"); if (a) { e.preventDefault(); entrada(a.dataset.modo); } });
+  const valor = id => ($("#" + id) || {}).value || "";
+  const respuesta = (modo, r) => {
+    if (!r) return entrada(modo, "No hubo respuesta. Revisa tu internet e intenta de nuevo.");
+    if (!r.ok) return entrada(modo, r.error || "No se pudo. Intenta de nuevo.");
+    if (r.pendiente) return entrada("pendiente");
+    if (r.claveNueva) sessionStorage.setItem("aula-bienvenida", "Guardé tu clave nueva. ¡Bienvenido de nuevo!");
+    else if (modo === "crear") sessionStorage.setItem("aula-bienvenida", "¡Tu cuenta quedó lista! Recuerda tu usuario y tu clave.");
+    arrancar();
+  };
+  function enviarForm(modo) {
+    if (!navigator.onLine) return entrada(modo, "Necesitas internet para entrar. Después el aula funciona también sin datos.");
+    const b = $("#entrada .btn"); if (b) { b.disabled = true; b.textContent = "Un momento…"; }
+    const falla = () => entrada(modo, "No pude conectar con el aula. Revisa tu internet e intenta de nuevo.");
+    if (modo === "profe") {
+      const clave = valor("pClave");
+      return C.profe(clave).then(r => { if (r && r.ok) { try { localStorage.setItem("arje_clave", clave); } catch(x) {} arrancar(); } else entrada("profe", "Esa no es la clave del profe."); }).catch(falla);
+    }
+    if (modo === "crear") {
+      const d = { nombre: valor("cNombre").trim().replace(/\s+/g, " "), grado: valor("cGrado"), grupo: valor("cGrupo").toUpperCase().replace(/[^0-9A-Z]/g, ""),
+        apodo: valor("cApodo").trim().replace(/\s+/g, " "), codigo: valor("cCodigo").trim(), usuario: valor("cUsuario").trim().toLowerCase(), clave: valor("cClave"), acepta: $("#cAcepto").checked };
+      const err = d.nombre.split(" ").length < 2 ? "Escribe tus nombres y apellidos completos."
+        : d.grupo.indexOf(d.grado) !== 0 || d.grupo.length < 3 ? "Tu grupo debe empezar por tu grado, por ejemplo " + (d.grado || "10") + "B."
+        : !/^[a-z0-9._]{4,24}$/.test(d.usuario) ? "El usuario debe tener de 4 a 24 letras o números, sin espacios ni tildes."
+        : d.clave !== valor("cClave2") ? "Las dos claves no son iguales."
+        : d.clave.length < 6 ? "La clave debe tener al menos 6 caracteres."
+        : d.nombre.toLowerCase().split(" ").some(w => w.length > 2 && d.apodo.toLowerCase().includes(w)) ? "Tu apodo no debe incluir tu nombre real."
+        : d.clave.toLowerCase().includes(d.usuario) ? "Tu clave no puede contener tu usuario." : "";
+      if (err) { const vals = {}; document.querySelectorAll("#fCrear input,#fCrear select").forEach(i => vals[i.id] = i.type === "checkbox" ? i.checked : i.value);
+        entrada("crear", err); Object.keys(vals).forEach(k => { const i = $("#" + k); if (i) { if (i.type === "checkbox") i.checked = vals[k]; else if (i.type !== "password") i.value = vals[k]; } }); return; }
+      return C.registrar(d).then(r => respuesta("crear", r)).catch(falla);
+    }
+    ultimoUsuario = valor("eUsuario").trim().toLowerCase();
+    return C.entrar(valor("eUsuario"), valor("eClave")).then(r => respuesta("entrar", r)).catch(falla);
+  }
+
+  /* Arranque: sin cuenta (y sin ser el profe) solo se ve la entrada. */
+  function arrancar() {
+    if (!K.esProfe() && !K.cuenta()) { entrada(C.activas() ? "entrar" : "pronto"); return; }
+    modoActual = ""; document.body.classList.remove("sin-sesion"); $("#entrada").innerHTML = "";
+    const b = sessionStorage.getItem("aula-bienvenida");
+    if (b) { sessionStorage.removeItem("aula-bienvenida"); $("#entrada").innerHTML = `<div class="msg ok" role="status">🎉 ${esc(b)}</div>`; }
+    pestanas(); cabecera(); pintar();
+  }
+
+  $("#contenido").addEventListener("click", e => {
+    const a = e.target.closest("a.rec"); if (!a) return;
+    vistos[a.dataset.k] = Date.now(); guardar(); setTimeout(pintar, 300);
+  });
+
+  /* Pétalos de cerezo y frase del día de Sofi */
+  (function(){
+    const P = document.querySelector(".petalos");
+    if (P && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches))
+      for (let i = 0; i < 14; i++) { const e = document.createElement("i"); e.style.left = Math.random()*100 + "vw";
+        e.style.animationDuration = (9 + Math.random()*9) + "s," + (2 + Math.random()*2) + "s"; e.style.animationDelay = (-Math.random()*15) + "s,0s";
+        e.style.transform = "scale(" + (.6 + Math.random()*.7) + ")"; P.appendChild(e); }
+    const F = [["Atrévete a pensar por ti mismo.","Kant"],["Solo sé que no sé nada.","Sócrates"],["Todo fluye.","Heráclito"],["Conócete a ti mismo.","Templo de Delfos"],
+      ["Pienso, luego existo.","Descartes"],["El asombro es el comienzo de la filosofía.","Platón"],["Somos lo que hacemos repetidamente.","Will Durant, sobre Aristóteles"],["El hombre está condenado a ser libre.","Sartre"]];
+    const d = new Date(), f = F[(d.getDate() + d.getMonth()) % F.length];
+    const b = document.getElementById("frase"); if (b) b.innerHTML = "«" + f[0] + "»<small>— " + f[1] + " · frase del día</small>";
+  })();
+
+  const red = () => document.body.classList.toggle("sinred", !navigator.onLine);
+  addEventListener("online", red); addEventListener("offline", red); red();
+  arrancar();
+  C.listo().then(si => { if (!K.esProfe() && !K.cuenta() && (modoActual === "entrar" || modoActual === "pronto")) entrada(si ? "entrar" : "pronto"); });
+  /* Con internet: confirma la cuenta con la hoja del profe (grado, grupo, aperturas, avisos) y envía el avance. */
+  if (C.sesion()) C.revisar().then(r => { if (r && !r.ok && r.salir) entrada("entrar", r.error); else if (r && r.ok) arrancar(); });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+})();
+</script>
+</body>
+</html>
