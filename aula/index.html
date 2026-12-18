@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160933">
+<meta name="description" content="Aula de Filosofía INTECSA Santo Tomás: apps, lecturas y audios de clase por grado y periodo.">
+<title>Aula de Filosofía · INTECSA</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<style>
+@font-face{font-family:"Fredoka";src:url(../fonts/fredoka-latin.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{--bg:#160933;--card:#2b1763;--card2:#351d78;--linea:rgba(255,255,255,.12);--rosa:#ff4fa3;--cian:#29e7ff;--amarillo:#ffd23f;--morado:#9b5cff;--verde:#4ff0a0;--texto:#fff7ff;--suave:#c9b8f0;--f:"Fredoka","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--texto);font-family:var(--f);font-size:17px;line-height:1.45}
+body{min-height:100vh;background:radial-gradient(900px 500px at 85% -5%,rgba(255,79,163,.35),transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(41,231,255,.18),transparent 60%),linear-gradient(180deg,var(--bg),#0f0626 80%)}
+main{max-width:780px;margin:0 auto;padding:18px 16px 48px}
+h1,h2,h3{font-weight:700;margin:.3em 0;line-height:1.15}
+h1{font-size:clamp(1.7rem,7vw,2.4rem)} h2{font-size:1.25rem} h3{font-size:1.05rem}
+.sub{color:var(--suave);margin:0}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--linea);border-radius:20px;padding:14px;margin:12px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.cursos{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;margin:14px -16px 0;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.cursos::-webkit-scrollbar{display:none}
+.cursos button{flex:none;min-height:48px;border:0;border-radius:16px;background:rgba(255,255,255,.08);color:var(--texto);font:600 1rem var(--f);padding:0 16px;cursor:pointer}
+.cursos button[aria-selected="true"]{background:var(--amarillo);color:#2a0f5c;box-shadow:0 4px 0 #c49a00}
+.buscar{width:100%;min-height:48px;border-radius:16px;border:1px solid var(--linea);background:rgba(0,0,0,.25);color:var(--texto);font:500 1rem var(--f);padding:0 16px;margin-top:6px}
+.buscar::placeholder{color:var(--suave)}
+.classroom{display:flex;align-items:center;gap:10px;text-decoration:none;color:#0b2a12;background:var(--verde);border-radius:16px;padding:12px 14px;font-weight:700;margin-top:12px}
+.periodo{margin-top:22px}
+.chip{display:inline-block;background:var(--rosa);color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;font-size:.85rem}
+.barra{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:8px 0 2px}
+.barra i{display:block;height:100%;background:var(--cian);border-radius:99px;transition:width .4s}
+.avance{color:var(--suave);font-size:.85rem}
+.rec{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--texto);border-left:6px solid var(--c,var(--morado))}
+.rec .ico{width:56px;height:56px;border-radius:14px;flex:none;display:grid;place-items:center;font-size:1.7rem;background:rgba(255,255,255,.08);overflow:hidden}
+.rec .ico img{width:100%;height:100%;object-fit:cover}
+.rec .txt{flex:1;min-width:0}
+.rec b{display:block;font-size:1.08rem;letter-spacing:.02em}
+.rec span{display:block;color:var(--suave);font-size:.9rem}
+.rec .tipo{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--cian);margin-bottom:2px}
+.rec .ir{flex:none;background:var(--amarillo);color:#2a0f5c;border-radius:14px;padding:9px 12px;font-weight:700;box-shadow:0 4px 0 #c49a00}
+.rec.visto .ir{background:var(--verde);box-shadow:0 4px 0 #1f9e60}
+.rec.sinurl{opacity:.75}.rec.sinurl .ir{background:rgba(255,255,255,.15);color:var(--texto);box-shadow:none}
+.vacio{color:var(--suave);text-align:center;padding:18px}
+details.card summary{cursor:pointer;font-weight:700}
+details.card ol{margin:8px 0 0;padding-left:22px} details.card li{margin:5px 0}
+.offline{display:none;background:rgba(255,210,63,.15);border:1px solid rgba(255,210,63,.5);border-radius:14px;padding:8px 12px;margin-top:10px;font-size:.92rem}
+body.sinred .offline{display:block}
+footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:28px}
+@media (max-width:420px){.rec .ico{width:48px;height:48px}.rec .ir{padding:8px 10px;font-size:.9rem}}
+</style>
+</head>
+<body>
+<main>
+<p class="sub">Institución Educativa Técnica Comercial de Santo Tomás</p>
+<h1>🏛️ Aula de Filosofía</h1>
+<p class="sub">Todas tus apps, lecturas y audios de clase en un solo lugar, por grado y periodo.</p>
+<div class="offline">📴 Estás sin internet. Lo que ya abriste antes sigue funcionando.</div>
+
+<nav class="cursos" role="tablist" id="cursos" aria-label="Cursos"></nav>
+<input class="buscar" id="buscar" type="search" placeholder="🔎 Buscar: Kant, estoicos, latín…" aria-label="Buscar en el aula">
+<div id="classroom"></div>
+<div id="contenido"></div>
+
+<details class="card">
+<summary>📲 Cómo instalar el aula o una app en tu celular</summary>
+<ol>
+<li><b>Android:</b> abre el enlace en Chrome, toca los tres puntos ⋮ y elige <b>Instalar aplicación</b> o <b>Agregar a la pantalla principal</b>.</li>
+<li><b>iPhone:</b> abre el enlace en Safari, toca <b>Compartir</b> y luego <b>Agregar a inicio</b>.</li>
+<li>Ábrela una vez con internet. Después funciona sin datos y tu progreso se envía cuando vuelvas a tener señal.</li>
+<li>Escribe tu nombre siempre igual en todas las apps: <b>apellidos primero</b>, como en la lista del colegio.</li>
+</ol>
+</details>
+
+<footer>Aula de Filosofía · Prof. Jorge Villanueva Ángel · INTECSA Santo Tomás, Atlántico<br>Esta página no pide ni guarda datos personales: tu avance queda solo en tu celular.</footer>
+</main>
+<script src="contenido.js"></script>
+<script>
+(function(){
+  const A = window.AULA, $ = s => document.querySelector(s);
+  const esc = t => String(t||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const ICON = {app:"🎮", lectura:"📖", audio:"🎧", video:"🎬", enlace:"🔗"};
+  const TIPO = {app:"App", lectura:"Lectura", audio:"Audio", video:"Video", enlace:"Actividad"};
+  let vistos = {}; try { vistos = JSON.parse(localStorage.getItem("aula-vistos") || "{}"); } catch(e) {}
+  const guardar = () => { try { localStorage.setItem("aula-vistos", JSON.stringify(vistos)); } catch(e) {} };
+  const clave = (c, r) => c + "|" + r.nombre;
+
+  // Une la biblioteca común con los periodos de cada curso
+  A.biblioteca.forEach(b => {
+    const c = A.cursos.find(x => x.id === String(b.curso)); if (!c) return;
+    const p = c.periodos.find(x => x.n === Number(b.periodo)) || c.periodos[0];
+    p.recursos.push(b);
+  });
+
+  let actual = (location.hash.slice(1)) || localStorage.getItem("aula-curso") || A.cursos[0].id;
+  if (!A.cursos.some(c => c.id === actual)) actual = A.cursos[0].id;
+
+  $("#cursos").innerHTML = A.cursos.map(c =>
+    `<button role="tab" data-id="${esc(c.id)}" aria-selected="${c.id === actual}">${c.emoji} ${esc(c.nombre)}</button>`).join("");
+  $("#cursos").onclick = e => { const b = e.target.closest("button"); if (b) { actual = b.dataset.id; $("#buscar").value = ""; pintar(); } };
+  $("#buscar").oninput = pintar;
+
+  function tarjeta(cid, r) {
+    const k = clave(cid, r), visto = !!vistos[k], url = r.url || "";
+    const ico = r.icono ? `<img src="${esc(r.icono)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${ICON[r.tipo]||"📌"}'))">` : (ICON[r.tipo] || "📌");
+    const ir = !url ? "Pronto" : (visto ? "✓ Abrir" : "Abrir");
+    const tag = url ? `a href="${esc(url)}" target="_blank" rel="noopener"` : "div";
+    return `<${tag} class="card rec${visto?" visto":""}${url?"":" sinurl"}" style="--c:${esc(r.color||"#9b5cff")}" data-k="${esc(k)}">
+      <span class="ico">${ico}</span>
+      <span class="txt"><span class="tipo">${TIPO[r.tipo]||"Recurso"}</span><b>${esc(r.nombre)}</b><span>${esc(r.desc)}</span></span>
+      <span class="ir">${ir}</span></${url?"a":"div"}>`;
+  }
+
+  function pintar() {
+    document.querySelectorAll("#cursos button").forEach(b => b.setAttribute("aria-selected", b.dataset.id === actual));
+    try { localStorage.setItem("aula-curso", actual); } catch(e) {}
+    history.replaceState(null, "", "#" + actual);
+    const q = $("#buscar").value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const norm = t => String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const cursos = q ? A.cursos : A.cursos.filter(c => c.id === actual);
+    const cr = A.classroom[actual];
+    $("#classroom").innerHTML = (!q && cr) ? `<a class="classroom" href="${esc(cr)}" target="_blank" rel="noopener">🟩 Ir a mi clase en Google Classroom (tareas y anuncios)</a>` : "";
+    let html = "", total = 0;
+    cursos.forEach(c => c.periodos.forEach(p => {
+      const lista = p.recursos.filter(r => !q || norm(r.nombre + " " + r.desc + " " + p.tema + " " + c.nombre).includes(q));
+      if (q && !lista.length) return;
+      total += lista.length;
+      const conUrl = p.recursos.filter(r => r.url), hechos = conUrl.filter(r => vistos[clave(c.id, r)]).length;
+      html += `<section class="periodo">
+        ${p.n ? `<span class="chip">${q ? esc(c.nombre) + " · " : ""}Periodo ${p.n}</span>` : (q ? `<span class="chip">${esc(c.nombre)}</span>` : "")}
+        <h2>${esc(p.tema)}</h2>
+        ${conUrl.length && !q ? `<div class="barra"><i style="width:${Math.round(100*hechos/conUrl.length)}%"></i></div><span class="avance">Has abierto ${hechos} de ${conUrl.length}</span>` : ""}
+        ${lista.length ? lista.map(r => tarjeta(c.id, r)).join("") : `<div class="card vacio">Tu profe está preparando este espacio. ¡Vuelve pronto!</div>`}
+      </section>`;
+    }));
+    if (q && !total) html = `<div class="card vacio">No encontré nada con «${esc($("#buscar").value)}». Prueba con otra palabra.</div>`;
+    $("#contenido").innerHTML = html;
+  }
+
+  $("#contenido").addEventListener("click", e => {
+    const a = e.target.closest("a.rec"); if (!a) return;
+    vistos[a.dataset.k] = Date.now(); guardar(); setTimeout(pintar, 300);
+  });
+
+  const red = () => document.body.classList.toggle("sinred", !navigator.onLine);
+  addEventListener("online", red); addEventListener("offline", red); red();
+  pintar();
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+})();
+</script>
+</body>
+</html>
