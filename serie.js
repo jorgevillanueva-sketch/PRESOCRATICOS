@@ -19,3 +19,12 @@ window.SERIE = [
   { id: "critica", nombre: "CRÍTICA", tema: "Teoría crítica, pensamiento francés y posmodernidad", ruta: "../critica/", color: "#1d1d1b" },
   { id: "abyayala", nombre: "ABYA YALA", tema: "Pensamiento latinoamericano", ruta: "../abyayala/", color: "#2a1a12" }
 ];
+
+/* Candado del Aula de Filosofía: si el docente aún no abre esta app, muestra un aviso (ver aula/aperturas.js). */
+(function () {
+  try {
+    var s = document.currentScript; if (!s || !s.src) return;
+    var c = document.createElement("script"); c.src = new URL("aula/candado.js", s.src).href; c.async = true;
+    document.head.appendChild(c);
+  } catch (e) { }
+})();

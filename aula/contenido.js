@@ -1,15 +1,16 @@
 /* =====================================================================
-   AULA DE FILOSOFÍA · INTECSA — CONTENIDO
+   AULA DE FILOSOFÍA — CONTENIDO
    Este es el ÚNICO archivo que se edita para agregar cosas al aula.
    Tipos de recurso: "app", "lectura", "audio", "video", "enlace".
    Para agregar una lectura, copia una línea de ejemplo y cambia los datos.
+   Qué está abierto y desde cuándo se decide en aperturas.js.
    NUNCA pongas aquí nombres, notas ni datos de estudiantes.
    ===================================================================== */
 const P = "https://jorgevillanueva-sketch.github.io/PRESOCRATICOS/";
 const I = "https://jorgevillanueva-sketch.github.io/ceiba/";
 
 window.AULA = {
-  version: "2027.1",
+  version: "2027.2",
   // Enlaces de Classroom (se llenan cuando crees las clases). Vacío = no se muestra.
   classroom: { "10": "", "11": "", "idiomas": "", "etica": "", "religion": "" },
 

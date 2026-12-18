@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#160933">
-<meta name="description" content="Aula de Filosofía INTECSA Santo Tomás: apps, lecturas y audios de clase por grado y periodo.">
-<title>Aula de Filosofía · INTECSA</title>
+<meta name="description" content="Aula de Filosofía: apps, lecturas y audios de clase por grado y periodo.">
+<title>Aula de Filosofía</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
@@ -47,19 +47,30 @@ details.card summary{cursor:pointer;font-weight:700}
 details.card ol{margin:8px 0 0;padding-left:22px} details.card li{margin:5px 0}
 .offline{display:none;background:rgba(255,210,63,.15);border:1px solid rgba(255,210,63,.5);border-radius:14px;padding:8px 12px;margin-top:10px;font-size:.92rem}
 body.sinred .offline{display:block}
+.cerrado{opacity:.8;border-left-color:rgba(255,255,255,.25)}
+.cerrado .ir{background:rgba(255,255,255,.12);color:var(--suave);box-shadow:none}
+.cand{display:flex;align-items:center;gap:12px;color:var(--suave)}.cand .ico{font-size:1.8rem}
+.chip.gris{background:rgba(255,255,255,.18)}
+.estado{display:inline-block;margin-left:6px;font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 10px}
+.estado.si{background:var(--verde);color:#0b2a12}.estado.no{background:rgba(255,255,255,.15);color:var(--texto)}
+.profe{background:rgba(79,240,160,.12);border:1px solid rgba(79,240,160,.5);border-radius:14px;padding:8px 12px;margin-top:10px;font-size:.92rem}
+.profe a{color:var(--verde)}
+.migrupo{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--suave);font-size:.95rem}
+.migrupo input{width:90px;min-height:40px;border-radius:12px;border:1px solid var(--linea);background:rgba(0,0,0,.25);color:var(--texto);font:600 1rem var(--f);text-align:center;text-transform:uppercase}
 footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:28px}
 @media (max-width:420px){.rec .ico{width:48px;height:48px}.rec .ir{padding:8px 10px;font-size:.9rem}}
 </style>
 </head>
 <body>
 <main>
-<p class="sub">Institución Educativa Técnica Comercial de Santo Tomás</p>
 <h1>🏛️ Aula de Filosofía</h1>
 <p class="sub">Todas tus apps, lecturas y audios de clase en un solo lugar, por grado y periodo.</p>
 <div class="offline">📴 Estás sin internet. Lo que ya abriste antes sigue funcionando.</div>
 
 <nav class="cursos" role="tablist" id="cursos" aria-label="Cursos"></nav>
 <input class="buscar" id="buscar" type="search" placeholder="🔎 Buscar: Kant, estoicos, latín…" aria-label="Buscar en el aula">
+<div id="profe"></div>
+<div id="migrupo"></div>
 <div id="classroom"></div>
 <div id="contenido"></div>
 
@@ -69,13 +80,15 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:28px}
 <li><b>Android:</b> abre el enlace en Chrome, toca los tres puntos ⋮ y elige <b>Instalar aplicación</b> o <b>Agregar a la pantalla principal</b>.</li>
 <li><b>iPhone:</b> abre el enlace en Safari, toca <b>Compartir</b> y luego <b>Agregar a inicio</b>.</li>
 <li>Ábrela una vez con internet. Después funciona sin datos y tu progreso se envía cuando vuelvas a tener señal.</li>
-<li>Escribe tu nombre siempre igual en todas las apps: <b>apellidos primero</b>, como en la lista del colegio.</li>
+<li>Escribe tu nombre siempre igual en todas las apps: <b>apellidos primero</b>, como en la lista de tu curso.</li>
 </ol>
 </details>
 
-<footer>Aula de Filosofía · Prof. Jorge Villanueva Ángel · INTECSA Santo Tomás, Atlántico<br>Esta página no pide ni guarda datos personales: tu avance queda solo en tu celular.</footer>
+<footer>Aula de Filosofía · Prof. Jorge Villanueva Ángel<br>Esta página no pide ni guarda datos personales: tu avance queda solo en tu celular.</footer>
 </main>
 <script src="contenido.js"></script>
+<script src="aperturas.js"></script>
+<script src="candado.js"></script>
 <script>
 (function(){
   const A = window.AULA, $ = s => document.querySelector(s);
@@ -101,15 +114,35 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:28px}
   $("#cursos").onclick = e => { const b = e.target.closest("button"); if (b) { actual = b.dataset.id; $("#buscar").value = ""; pintar(); } };
   $("#buscar").oninput = pintar;
 
-  function tarjeta(cid, r) {
+  const K = window.CANDADO, AP = window.APERTURAS || {};
+  const hayGrupos = Object.keys(AP.grupos || {}).length > 0;
+  const vistaProfe = () => K.esProfe() && sessionStorage.getItem("aula-vista") !== "estudiante";
+  const grupo = () => K.grupoActual("");
+  const cuando = e => e.desde && !e.abierto ? "Se abre el " + K.fechaLarga(e.desde) + "." : "Tu profe lo abrirá cuando llegue su momento.";
+
+  function tarjeta(cid, r, abierto, est) {
     const k = clave(cid, r), visto = !!vistos[k], url = r.url || "";
     const ico = r.icono ? `<img src="${esc(r.icono)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${ICON[r.tipo]||"📌"}'))">` : (ICON[r.tipo] || "📌");
+    if (!abierto) return `<div class="card rec cerrado" style="--c:${esc(r.color||"#9b5cff")}">
+      <span class="ico">🔒</span>
+      <span class="txt"><span class="tipo">${TIPO[r.tipo]||"Recurso"}</span><b>${esc(r.nombre)}</b><span>${esc(cuando(est))}</span></span>
+      <span class="ir">Cerrada</span></div>`;
     const ir = !url ? "Pronto" : (visto ? "✓ Abrir" : "Abrir");
     const tag = url ? `a href="${esc(url)}" target="_blank" rel="noopener"` : "div";
     return `<${tag} class="card rec${visto?" visto":""}${url?"":" sinurl"}" style="--c:${esc(r.color||"#9b5cff")}" data-k="${esc(k)}">
       <span class="ico">${ico}</span>
       <span class="txt"><span class="tipo">${TIPO[r.tipo]||"Recurso"}</span><b>${esc(r.nombre)}</b><span>${esc(r.desc)}</span></span>
       <span class="ir">${ir}</span></${url?"a":"div"}>`;
+  }
+
+  function cabecera() {
+    if (K.esProfe()) {
+      const est = sessionStorage.getItem("aula-vista") === "estudiante";
+      $("#profe").innerHTML = est
+        ? `<div class="profe">👀 Estás viendo el aula como un estudiante${grupo() ? " del grupo " + esc(grupo()) : ""}. <a href="#" data-vista="profe">Volver a la vista del profe</a></div>`
+        : `<div class="profe">🧑‍🏫 Vista del profe: ves todo. Cada periodo dice si está abierto o cerrado para los estudiantes. <a href="#" data-vista="estudiante">Ver como estudiante</a></div>`;
+    } else $("#profe").innerHTML = "";
+    $("#migrupo").innerHTML = hayGrupos ? `<label class="migrupo">Tu grupo <input id="grupo" maxlength="4" placeholder="10B" value="${esc(grupo())}"></label>` : "";
   }
 
   function pintar() {
@@ -119,24 +152,42 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:28px}
     const q = $("#buscar").value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     const norm = t => String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     const cursos = q ? A.cursos : A.cursos.filter(c => c.id === actual);
-    const cr = A.classroom[actual];
+    const cr = A.classroom[actual], profe = vistaProfe(), g = grupo();
     $("#classroom").innerHTML = (!q && cr) ? `<a class="classroom" href="${esc(cr)}" target="_blank" rel="noopener">🟩 Ir a mi clase en Google Classroom (tareas y anuncios)</a>` : "";
     let html = "", total = 0;
     cursos.forEach(c => c.periodos.forEach(p => {
-      const lista = p.recursos.filter(r => !q || norm(r.nombre + " " + r.desc + " " + p.tema + " " + c.nombre).includes(q));
+      const items = p.recursos.map(r => { const e = K.estado(c.id, p.n, K.slug(r.nombre), g); return { r, e, ok: profe || e.abierto }; });
+      const ep = K.estado(c.id, p.n, null, g), algunoAbierto = items.some(x => x.e.abierto) || (!items.length && ep.abierto);
+      const lista = items.filter(x => !q || norm(x.r.nombre + " " + x.r.desc + " " + p.tema + " " + c.nombre).includes(q));
       if (q && !lista.length) return;
       total += lista.length;
-      const conUrl = p.recursos.filter(r => r.url), hechos = conUrl.filter(r => vistos[clave(c.id, r)]).length;
-      html += `<section class="periodo">
-        ${p.n ? `<span class="chip">${q ? esc(c.nombre) + " · " : ""}Periodo ${p.n}</span>` : (q ? `<span class="chip">${esc(c.nombre)}</span>` : "")}
+      const conUrl = items.filter(x => x.ok && x.r.url), hechos = conUrl.filter(x => vistos[clave(c.id, x.r)]).length;
+      const marca = profe ? `<span class="estado ${algunoAbierto ? "si" : "no"}">${algunoAbierto ? (items.every(x => x.e.abierto) ? "Abierto" : "Abierto en parte") : "🔒 Cerrado" + (ep.desde ? " hasta el " + K.fechaLarga(ep.desde) : "")}</span>` : "";
+      const chip = p.n ? `<span class="chip${algunoAbierto || profe ? "" : " gris"}">${q ? esc(c.nombre) + " · " : ""}${algunoAbierto || profe ? "" : "🔒 "}Periodo ${p.n}</span>` : (q ? `<span class="chip">${esc(c.nombre)}</span>` : "");
+      let cuerpo;
+      if (!profe && !algunoAbierto && !q) cuerpo = `<div class="card cand"><span class="ico">🔒</span><span>${p.n ? "Este periodo" : "Este espacio"} todavía está cerrado. ${esc(cuando(ep))}</span></div>`;
+      else if (!lista.length) cuerpo = `<div class="card vacio">Tu profe está preparando este espacio. ¡Vuelve pronto!</div>`;
+      else cuerpo = lista.map(x => tarjeta(c.id, x.r, x.ok, x.e)).join("");
+      html += `<section class="periodo">${chip}${marca}
         <h2>${esc(p.tema)}</h2>
         ${conUrl.length && !q ? `<div class="barra"><i style="width:${Math.round(100*hechos/conUrl.length)}%"></i></div><span class="avance">Has abierto ${hechos} de ${conUrl.length}</span>` : ""}
-        ${lista.length ? lista.map(r => tarjeta(c.id, r)).join("") : `<div class="card vacio">Tu profe está preparando este espacio. ¡Vuelve pronto!</div>`}
+        ${cuerpo}
       </section>`;
     }));
     if (q && !total) html = `<div class="card vacio">No encontré nada con «${esc($("#buscar").value)}». Prueba con otra palabra.</div>`;
     $("#contenido").innerHTML = html;
   }
+
+  document.addEventListener("click", e => {
+    const v = e.target.closest("[data-vista]"); if (!v) return;
+    e.preventDefault(); sessionStorage.setItem("aula-vista", v.dataset.vista); cabecera(); pintar();
+  });
+  document.addEventListener("change", e => {
+    if (e.target.id !== "grupo") return;
+    try { localStorage.setItem("aula-grupo", e.target.value.toUpperCase().replace(/[^0-9A-Z]/g, "")); } catch(x) {}
+    pintar();
+  });
+  cabecera();
 
   $("#contenido").addEventListener("click", e => {
     const a = e.target.closest("a.rec"); if (!a) return;
