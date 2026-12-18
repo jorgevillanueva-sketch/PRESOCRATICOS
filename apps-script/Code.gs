@@ -10,11 +10,12 @@
  * según las fechas y porcentajes que el docente escribe en la pestaña "Notas – Configuración".
  * BLOQUE DE NOTAS v6 (15/12/2026): columnas "aciertos que cuentan %" y "revisar"; escala del PEI
  * INTECSA 2026-2030 (Superior desde 4,8); reflexiones esperadas = una por estación.
+ * VERSIÓN 6 DEL CARTERO (18/12/2026): cuentas del Aula de Filosofía en el archivo aparte Aula.gs.
  * BLOQUE DE NOTAS v7 (17/12/2026): una reflexión cuenta solo si es de un filósofo nuevo Y su texto no
  * repite otra reflexión del mismo estudiante. "revisar" avisa si dos estudiantes entregan el mismo texto.
  */
 
-const VERSION_CARTERO = 5;
+const VERSION_CARTERO = 6;   // 6 = incluye las cuentas del Aula (archivo Aula.gs)
 /** Nombre bonito de cada app (las que no estén aquí también funcionan: se usa su código en mayúsculas). */
 const APPS = { arje: 'ARJÉ', paideia: 'PAIDEÍA', ataraxia: 'ATARAXÍA', confessio: 'CONFESSIO', summa: 'SUMMA',
   rinascita: 'RINASCITA', cogito: 'COGITO', tabularasa: 'TABULA RASA', luces: 'LUCES', sapereaude: 'SAPERE AUDE',
@@ -65,6 +66,7 @@ const ENC_RESUMEN = ['nombre', 'apodo', 'grado', 'grupo', 'codigo', 'xp', 'nivel
 function doPost(e) {
   try {
     const datos = JSON.parse(e.postData.contents);
+    if (String(datos.accion || '').indexOf('aula_') === 0) return aula_(datos);   // AULA (archivo Aula.gs)
     const eventos = (datos.eventos || []).slice(0, 200);
     const C = conf_(datos.app);
     const h = hoja_(C.eventos, COLUMNAS);
@@ -88,6 +90,7 @@ function doPost(e) {
 /** Panel del profe (con clave) y ranking por apodos (sin datos personales). */
 function doGet(e) {
   const p = (e && e.parameter) || {};
+  if (p.accion === 'aula_config') return aula_(p);   // AULA (archivo Aula.gs)
   const C = conf_(p.app);
   if (p.accion === 'version') return json_({ ok: true, version: VERSION_CARTERO, apps: Object.keys(APPS) });
   if (p.accion === 'ranking') return json_({ ok: true, ranking: ranking_(p.grupo || '', C.rk) });

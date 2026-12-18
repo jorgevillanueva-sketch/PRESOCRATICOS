@@ -1,10 +1,11 @@
 /* =====================================================================
    AULA DE FILOSOFÍA · CANDADO
-   Decide si un periodo, curso o app está abierto según aperturas.js.
-   - En el aula: oculta lo cerrado.
-   - Dentro de cada app: si la app está cerrada, muestra un aviso con candado.
+   Decide si un periodo, curso o app está abierto.
+   - Lo que el profe escribe en la pestaña «Aula – Aperturas» de su hoja manda (llega al iniciar sesión).
+     Si todavía no hay datos de la hoja, se usa aperturas.js.
+   - En el aula: oculta lo cerrado y muestra solo el grado del estudiante.
+   - Dentro de cada app: pide entrar primero al aula, bloquea las apps de otro grado y las cerradas.
    El docente con sesión iniciada en el «Panel del profe» lo ve todo.
-   No pide ni envía datos: solo lee el grupo que el estudiante ya escribió en su celular.
    ===================================================================== */
 (function () {
   "use strict";
@@ -23,9 +24,33 @@
     return { abierto: false };
   }
 
+  /* Reglas de la hoja del profe (guardadas en este celular al iniciar sesión en el aula). */
+  var hojaCache = null, hojaLeida = "";
+  function leerHoja() {
+    try { var c = JSON.parse(localStorage.getItem("aula-config") || "null"); return c && Array.isArray(c.aperturas) ? c : null; } catch (e) { return null; }
+  }
+  function aplicarConfig(c) {
+    if (!c || !Array.isArray(c.aperturas)) return;
+    var abrir = {}, grupos = {};
+    c.aperturas.forEach(function (r) {
+      var k = String(r.curso || "").toLowerCase(); if (!k) return;
+      if (r.periodo) k += "-P" + r.periodo;
+      if (r.app) k += "-" + slug(r.app);
+      var m = r.grupo ? (grupos[normGrupo(r.grupo)] = grupos[normGrupo(r.grupo)] || {}) : abrir;
+      m[k] = String(r.abre || "");
+    });
+    hojaCache = { abrir: abrir, grupos: grupos }; hojaLeida = c.leido || "x";
+  }
+  function reglas() {
+    var c = leerHoja(); if (c && (c.leido || "x") !== hojaLeida) aplicarConfig(c);
+    var AP = window.APERTURAS || null;
+    if (!hojaCache) return AP;
+    return { abrir: hojaCache.abrir, grupos: hojaCache.grupos, requisitos: AP && AP.requisitos, mensaje: AP && AP.mensaje };
+  }
+
   /* curso: "10", "11", "idiomas"…; periodo: 1, 2, 3 (0 si el curso no tiene periodos); id: nombre corto del recurso */
   function estado(curso, periodo, id, grupo) {
-    var AP = window.APERTURAS;
+    var AP = reglas();
     if (!AP) return { abierto: true, sinReglas: true };
     var g = normGrupo(grupo), mg = (g && AP.grupos && AP.grupos[g]) || null, mapas = [mg, AP.abrir || {}];
     var c = String(curso), claves = periodo ? [c + "-P" + periodo + (id ? "-" + id : ""), c + "-P" + periodo, c] : [c + (id ? "-" + id : ""), c];
@@ -73,11 +98,18 @@
     return null;
   }
 
+  /* La cuenta del aula (usuario, grado y grupo que confirma la hoja del profe). */
+  function cuenta() { try { var s = JSON.parse(localStorage.getItem("aula_sesion") || "null"); return s && s.perfil ? s : null; } catch (e) { return null; } }
+  function gradoActual() { var s = cuenta(); return s ? String(s.perfil.grado) : ""; }
+  /* ¿Este curso le corresponde al estudiante? 10.º y 11.º son de su grado; Idiomas, Ética y Religión son de todos. */
+  function suCurso(curso) { var g = gradoActual(); curso = String(curso); return !(curso === "10" || curso === "11") || !g || curso === g; }
+
   function esProfe() { try { return !!(sessionStorage.getItem("arje_clave") || localStorage.getItem("arje_clave")); } catch (e) { return false; } }
 
   /* El grupo que el estudiante escribió en sus apps (o el que eligió en el aula). */
   function grupoActual(app) {
     try {
+      var s = cuenta(); if (s && s.perfil.grupo) return normGrupo(s.perfil.grupo);
       var g = localStorage.getItem("aula-grupo"); if (g) return normGrupo(g);
       var ks = [app ? app + "_estado_v1" : ""].concat(Object.keys(localStorage).filter(function (k) { return /_estado_v1$/.test(k); }));
       for (var i = 0; i < ks.length; i++) { if (!ks[i]) continue; var p = (JSON.parse(localStorage.getItem(ks[i]) || "null") || {}).perfil; if (p && p.grupo) return normGrupo(p.grupo); }
@@ -85,7 +117,8 @@
     return "";
   }
 
-  window.CANDADO = { estado: estado, progreso: progreso, esProfe: esProfe, grupoActual: grupoActual, slug: slug, fechaLarga: fechaLarga };
+  window.CANDADO = { estado: estado, progreso: progreso, esProfe: esProfe, grupoActual: grupoActual, slug: slug, fechaLarga: fechaLarga,
+    aplicarConfig: aplicarConfig, reglas: reglas, cuenta: cuenta, gradoActual: gradoActual, suCurso: suCurso };
 
   /* ---------- Dentro de una app ---------- */
   function appActual() {
@@ -117,23 +150,43 @@
     var AP = window.APERTURAS || {};
     d = document.createElement("div"); d.id = "aula-candado"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true");
     d.style.cssText = "position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:24px;background:rgba(14,6,34,.96);color:#fff7ff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:center";
-    var cuando = est.falta || (est.desde ? "Se abre el " + fechaLarga(est.desde) + "." : (AP.mensaje || "Tu profe la abrirá cuando llegue su momento."));
+    var nom = String(est.nombre || "Esta app").replace(/[<>&]/g, ""), titulo, cuando, boton = "Ir al Aula de Filosofía";
+    if (est.motivo === "cuenta") { titulo = "Primero entra a tu aula"; cuando = "Para usar " + nom + " entra al Aula de Filosofía con tu usuario y tu clave. Si aún no tienes cuenta, allí mismo la creas."; boton = "Entrar a mi aula"; }
+    else if (est.motivo === "grado") { titulo = nom + " es de " + est.curso + ".º"; cuando = "Tu aula es la de " + gradoActual() + ".º. Allí están las apps que te corresponden."; boton = "Ir a mi aula"; }
+    else { titulo = nom + " todavía está cerrada"; cuando = est.falta || (est.desde ? "Se abre el " + fechaLarga(est.desde) + "." : (AP.mensaje || "Tu profe la abrirá cuando llegue su momento.")); }
     d.innerHTML = '<div style="max-width:420px"><div style="font-size:64px;line-height:1">🔒</div>' +
-      '<h2 style="margin:14px 0 8px;font-size:1.5rem">' + String(est.nombre || "Esta app").replace(/[<>&]/g, "") + ' todavía está cerrada</h2>' +
+      '<h2 style="margin:14px 0 8px;font-size:1.5rem">' + titulo + '</h2>' +
       '<p style="margin:0 0 20px;color:#c9b8f0;font-size:1.05rem">' + cuando.replace(/[<>&]/g, "") + '</p>' +
-      '<a href="' + base + '" style="display:inline-block;background:#ffd23f;color:#2a0f5c;font-weight:700;text-decoration:none;border-radius:16px;padding:14px 22px;box-shadow:0 4px 0 #c49a00">Ir al Aula de Filosofía</a>' +
+      '<a href="' + base + '" style="display:inline-block;background:#ffd23f;color:#2a0f5c;font-weight:700;text-decoration:none;border-radius:16px;padding:14px 22px;box-shadow:0 4px 0 #c49a00">' + boton + '</a>' +
       '<p style="margin-top:26px;font-size:.85rem"><a href="#/master" style="color:#c9b8f0">Soy docente</a></p></div>';
     document.body.appendChild(d);
+  }
+  function cuentasActivas() { try { return Number(localStorage.getItem("aula-cuentas")) >= 6 || Number(localStorage.getItem("serie_cartero")) >= 6; } catch (e) { return false; } }
+  function revisarVersion() {
+    var u = window.AULA && window.AULA.registro; if (!u || !navigator.onLine) return Promise.resolve();
+    return Promise.race([fetch(u + "?accion=version").then(function (r) { return r.json(); }).then(function (j) {
+      try { localStorage.setItem("aula-cuentas", String(Number(j.version) || 0)); } catch (e) { }
+    }), new Promise(function (r) { setTimeout(r, 4000); })]).catch(function () { });
   }
   function vigilar() {
     var id = appActual(); if (!id) return;
     var guardado = "aula-candado-" + id;
-    Promise.all([cargar("contenido.js", "AULA"), cargar("aperturas.js", "APERTURAS")]).then(function () {
-      var u = ubicar(id); if (!u) return null;
-      var e = estado(u.curso, u.periodo, id, grupoActual(id)); e.nombre = u.nombre;
+    Promise.all([cargar("contenido.js", "AULA"), cargar("aperturas.js", "APERTURAS")]).then(revisarVersion).then(function () {
+      var u = ubicar(id); if (!u) return { noapp: true };
+      var e = estado(u.curso, u.periodo, id, grupoActual(id)); e.nombre = u.nombre; e.curso = u.curso;
       try { localStorage.setItem(guardado, JSON.stringify(e)); } catch (x) { }
       return e;
     }).catch(function () { try { return JSON.parse(localStorage.getItem(guardado) || "null"); } catch (x) { return null; } })
+      .then(function (e) {
+        /* Sin cuenta del aula no se entra a ninguna app; con cuenta, solo a las de su grado. */
+        if (e && e.noapp) return null;
+        var nombre = (e && e.nombre) || id.toUpperCase();
+        /* Las cuentas se exigen solo cuando la hoja del profe ya las tiene activadas (versión 6). */
+        if (!cuentasActivas()) return e;
+        if (!cuenta()) return { abierto: false, motivo: "cuenta", nombre: nombre };
+        if (e && e.curso && !suCurso(e.curso)) return { abierto: false, motivo: "grado", nombre: nombre, curso: e.curso };
+        return e;
+      })
       .then(function (e) {
         if (!e || e.abierto) return;
         aviso(e);

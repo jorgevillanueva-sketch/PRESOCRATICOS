@@ -106,6 +106,25 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:30px}
 @keyframes chispa{50%{transform:scale(1.5) rotate(45deg);opacity:.5}}
 @media (prefers-reduced-motion:reduce){.petalos{display:none}*{animation:none!important}}
 @media (max-width:420px){.rec .ico{width:50px;height:50px}.rec .ir{padding:7px 9px;font-size:.88rem}.mascota{width:78px;height:78px}.hero .kanji{font-size:4.2rem}}
+.entrada{margin-top:14px}
+.entrada h2{margin:0 0 6px;font-size:1.35rem}
+.entrada label{display:block;font-weight:700;margin:12px 0 4px;color:var(--suave)}
+.entrada input,.entrada select{width:100%;min-height:48px;border-radius:14px;border:3px solid var(--tinta);background:#fff;color:var(--tinta);font:600 1.05rem var(--f);padding:8px 12px}
+.entrada .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.entrada .btn{display:block;width:100%;margin-top:16px;min-height:52px;border:3px solid var(--tinta);border-radius:16px;background:var(--amarillo);color:var(--tinta);font:700 1.1rem var(--f);box-shadow:4px 4px 0 var(--tinta);cursor:pointer}
+.entrada .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--tinta)}
+.entrada .btn[disabled]{opacity:.6}
+.entrada .msg{margin-top:12px;padding:10px 12px;border-radius:12px;border:3px solid var(--tinta);background:#ffd0e8;color:var(--tinta);font-weight:700}
+.entrada .msg.ok{background:var(--verde)}
+.entrada .pie{margin-top:14px;text-align:center;font-weight:600}
+.entrada .pie a{color:var(--cian)}
+.entrada .priv{margin-top:12px;font-size:.88rem;color:var(--suave);background:rgba(0,0,0,.22);border-radius:12px;padding:10px}
+.entrada .acepto{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin-top:10px}
+.entrada .acepto input{width:24px;min-height:24px;flex:none;margin-top:2px}
+.entrada .ayuda{font-size:.85rem;color:var(--suave);margin-top:4px}
+.yo{display:flex;align-items:center;gap:10px;margin-top:12px;background:rgba(0,0,0,.25);border:3px solid var(--tinta);border-radius:16px;padding:8px 12px;font-weight:600}
+.yo .av{font-size:1.6rem}.yo b{color:var(--amarillo)}.yo .sal{margin-left:auto;color:var(--cian);font-size:.9rem}
+body.sin-sesion #cursos,body.sin-sesion #buscar,body.sin-sesion #profe,body.sin-sesion #migrupo,body.sin-sesion #classroom,body.sin-sesion #contenido{display:none}
 </style>
 </head>
 <body>
@@ -127,6 +146,7 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:30px}
 </header>
 <div class="offline">📴 Estás sin internet. Lo que ya abriste antes sigue funcionando.</div>
 
+<div id="entrada" class="entrada"></div>
 <nav class="cursos" role="tablist" id="cursos" aria-label="Cursos"></nav>
 <input class="buscar" id="buscar" type="search" placeholder="🔎 Buscar: Kant, estoicos, latín…" aria-label="Buscar en el aula">
 <div id="profe"></div>
@@ -140,15 +160,16 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:30px}
 <li><b>Android:</b> abre el enlace en Chrome, toca los tres puntos ⋮ y elige <b>Instalar aplicación</b> o <b>Agregar a la pantalla principal</b>.</li>
 <li><b>iPhone:</b> abre el enlace en Safari, toca <b>Compartir</b> y luego <b>Agregar a inicio</b>.</li>
 <li>Ábrela una vez con internet. Después funciona sin datos y tu progreso se envía cuando vuelvas a tener señal.</li>
-<li>Escribe tu nombre siempre igual en todas las apps: <b>apellidos primero</b>, como en la lista de tu curso.</li>
+<li>Entra siempre con tu mismo usuario. Cuando una app te ofrezca «Continúa como…», tócalo para usar el perfil de tu aula.</li>
 </ol>
 </details>
 
-<footer>Aula de Filosofía · Prof. Jorge Villanueva Ángel<br>Esta página no pide ni guarda datos personales: tu avance queda solo en tu celular.</footer>
+<footer>Aula de Filosofía · Prof. Jorge Villanueva Ángel<br>Tu nombre, tu grado, tu grupo y tu avance llegan solo a tu profe. Tu clave no se guarda en ningún lado.</footer>
 </main>
 <script src="contenido.js"></script>
 <script src="aperturas.js"></script>
 <script src="candado.js"></script>
+<script src="cuenta.js"></script>
 <script>
 (function(){
   const A = window.AULA, $ = s => document.querySelector(s);
@@ -166,12 +187,19 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:30px}
     p.recursos.push(b);
   });
 
+  const C = window.CUENTA;
   let actual = (location.hash.slice(1)) || localStorage.getItem("aula-curso") || A.cursos[0].id;
-  if (actual !== "formacion" && !A.cursos.some(c => c.id === actual)) actual = A.cursos[0].id;
-
-  $("#cursos").innerHTML = A.cursos.map(c =>
-    `<button role="tab" data-id="${esc(c.id)}" aria-selected="${c.id === actual}">${c.emoji} ${esc(c.nombre)}</button>`).join("")
-    + `<button role="tab" data-id="formacion" aria-selected="${actual === "formacion"}">⭐ Mi formación</button>`;
+  /* Solo los cursos que le tocan: el estudiante de 10.º no ve 11.º y al revés. */
+  const vistaGrado = () => sessionStorage.getItem("aula-vista-grado") || "10";
+  const gradoVisible = () => vistaProfe() ? "" : (K.esProfe() ? vistaGrado() : K.gradoActual());
+  const cursosVisibles = () => { const g = gradoVisible(); return A.cursos.filter(c => !g || !(c.id === "10" || c.id === "11") || c.id === g); };
+  function pestanas() {
+    const vis = cursosVisibles();
+    if (actual !== "formacion" && !vis.some(c => c.id === actual)) actual = (vis.find(c => c.id === gradoVisible()) || vis[0]).id;
+    $("#cursos").innerHTML = vis.map(c =>
+      `<button role="tab" data-id="${esc(c.id)}" aria-selected="${c.id === actual}">${c.emoji} ${esc(c.nombre)}</button>`).join("")
+      + `<button role="tab" data-id="formacion" aria-selected="${actual === "formacion"}">⭐ Mi formación</button>`;
+  }
   $("#cursos").onclick = e => { const b = e.target.closest("button"); if (b) { actual = b.dataset.id; $("#buscar").value = ""; pintar(); } };
   $("#buscar").oninput = pintar;
 
@@ -187,8 +215,10 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:30px}
   const dias = f => Math.round((new Date(f + "T00:00:00") - new Date(hoy() + "T00:00:00")) / 864e5);
   const enDias = f => { const n = dias(f); return n === 0 ? "hoy" : n === 1 ? "mañana" : "en " + n + " días"; };
 
+  const todosAvisos = () => { let c = null; try { c = JSON.parse(localStorage.getItem("aula-config") || "null"); } catch(e) {}
+    return (A.avisos || []).concat((c && c.avisos) || []); };
   function avisos(cid) {
-    const L = (A.avisos || []).filter(v => (v.curso === "todos" || String(v.curso) === cid) && (!v.desde || v.desde <= hoy()))
+    const L = todosAvisos().filter(v => (v.curso === "todos" || String(v.curso) === cid) && (!v.desde || v.desde <= hoy()))
       .sort((a, b) => String(b.desde || "").localeCompare(String(a.desde || ""))).slice(0, 3);
     if (!L.length) return "";
     const visto = localStorage.getItem("aula-avisos-" + cid) || "";
@@ -200,7 +230,7 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:30px}
   /* Próximas fechas: aperturas programadas, entregas y avisos con fecha (como el calendario de Moodle). */
   function agenda(cid) {
     const g = grupo(), F = [], h = hoy(), c = A.cursos.find(x => x.id === cid);
-    const fuentes = [AP.abrir || {}, (g && AP.grupos && AP.grupos[g]) || {}];
+    const R = K.reglas() || {}, fuentes = [R.abrir || {}, (g && R.grupos && R.grupos[g]) || {}];
     fuentes.forEach(m => Object.keys(m).forEach(k => {
       const v = String(m[k]); if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || v <= h || k.split("-")[0] !== cid) return;
       const partes = k.split("-"), p = (k.match(/-P(\d)/) || [])[1], ap = p ? partes[2] : partes[1];
@@ -208,7 +238,7 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:30px}
       F.push([v, "🔓 Se abre " + (nom || (p ? "el periodo " + p : "el curso"))]);
     }));
     if (c) c.periodos.forEach(p => p.recursos.forEach(r => { if (r.entrega && r.entrega >= h) F.push([r.entrega, "📝 Entrega: " + r.nombre]); }));
-    (A.avisos || []).forEach(v => { if (v.fecha && v.fecha >= h && (v.curso === "todos" || String(v.curso) === cid)) F.push([v.fecha, "📌 " + v.titulo]); });
+    todosAvisos().forEach(v => { if (v.fecha && v.fecha >= h && (v.curso === "todos" || String(v.curso) === cid)) F.push([v.fecha, "📌 " + v.titulo]); });
     if (!F.length) return "";
     F.sort((a, b) => a[0].localeCompare(b[0]));
     return `<div class="card agenda"><b>📅 Próximas fechas</b><ul>${F.slice(0, 4).map(([f, t]) => `<li><b>${esc(K.fechaLarga(f))}</b> (${enDias(f)}): ${esc(t)}</li>`).join("")}</ul></div>`;
@@ -239,7 +269,7 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:30px}
       return `<div class="card"><b>${esc(A.cursos.find(c => c.id === cid).nombre)}</b>${L.map(x => `<div class="fila"><span>${esc(x.r.nombre)}</span><small>${x.pr.hechas}/${x.pr.total} · ${x.pr.xp} XP</small></div><span class="mini"><i style="width:${Math.round(100*x.pr.hechas/x.pr.total)}%"></i></span>`).join("")}</div>`;
     }).join("");
     return `<section class="periodo"><h2>⭐ Mi formación</h2>
-      <p class="sub">Tu avance en todas las apps. Se calcula en este celular y no se envía a nadie desde aquí.</p>
+      <p class="sub">Tu avance en todas las apps. Cuando entras al aula con internet, también le llega a tu profe.</p>
       <div class="card cifras">
         <div class="cifra"><b>${sum("xp")}</b><span>XP en total</span></div>
         <div class="cifra"><b>${sum("hechas")}</b><span>estaciones superadas</span></div>
@@ -272,12 +302,16 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:30px}
 
   function cabecera() {
     if (K.esProfe()) {
-      const est = sessionStorage.getItem("aula-vista") === "estudiante";
+      const est = sessionStorage.getItem("aula-vista") === "estudiante", vg = vistaGrado();
       $("#profe").innerHTML = est
-        ? `<div class="profe">👀 Estás viendo el aula como un estudiante${grupo() ? " del grupo " + esc(grupo()) : ""}. <a href="#" data-vista="profe">Volver a la vista del profe</a></div>`
-        : `<div class="profe">🧑‍🏫 Vista del profe: ves todo. Cada periodo dice si está abierto o cerrado para los estudiantes. <a href="#" data-vista="estudiante">Ver como estudiante</a></div>`;
-    } else $("#profe").innerHTML = "";
-    $("#migrupo").innerHTML = hayGrupos ? `<label class="migrupo">Tu grupo <input id="grupo" maxlength="4" placeholder="10B" value="${esc(grupo())}"></label>` : "";
+        ? `<div class="profe">👀 Estás viendo el aula como un estudiante de <a href="#" data-grado="10">${vg === "10" ? "<b>10.º</b>" : "10.º"}</a> · <a href="#" data-grado="11">${vg === "11" ? "<b>11.º</b>" : "11.º"}</a>${grupo() ? " del grupo " + esc(grupo()) : ""}. <a href="#" data-vista="profe">Volver a la vista del profe</a></div>`
+        : `<div class="profe">🧑‍🏫 Vista del profe: ves todo. Cada periodo dice si está abierto o cerrado para los estudiantes. Lo abres en la pestaña «Aula – Aperturas» de tu hoja. <a href="#" data-vista="estudiante">Ver como estudiante</a> · <a href="#" data-salir="profe">Cerrar sesión</a></div>`;
+      $("#migrupo").innerHTML = est && hayGrupos ? `<label class="migrupo">Grupo de prueba <input id="grupo" maxlength="4" placeholder="10B" value="${esc(grupo())}"></label>` : "";
+    } else {
+      $("#profe").innerHTML = "";
+      const s = K.cuenta(), p = s && s.perfil;
+      $("#migrupo").innerHTML = p ? `<div class="yo"><span class="av">🦉</span><span>¡Hola, <b>${esc(p.apodo || p.nombre.split(" ")[0])}</b>! Aula de ${esc(p.grado)}.º · grupo ${esc(p.grupo)}</span><a href="#" class="sal" data-salir="estudiante">Salir</a></div>` : "";
+    }
   }
 
   function pintar() {
@@ -287,7 +321,7 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:30px}
     const q = $("#buscar").value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     const norm = t => String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     if (actual === "formacion" && !q) { $("#classroom").innerHTML = ""; $("#contenido").innerHTML = formacion(); return; }
-    const cursos = q ? A.cursos : A.cursos.filter(c => c.id === actual);
+    const cursos = q ? cursosVisibles() : A.cursos.filter(c => c.id === actual);
     const cr = A.classroom[actual], profe = vistaProfe(), g = grupo();
     $("#classroom").innerHTML = (!q && cr) ? `<a class="classroom" href="${esc(cr)}" target="_blank" rel="noopener">🟩 Ir a mi clase en Google Classroom (tareas y anuncios)</a>` : "";
     let html = q ? "" : avisos(actual) + agenda(actual), total = 0;
@@ -317,15 +351,107 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:30px}
   }
 
   document.addEventListener("click", e => {
+    const gr = e.target.closest("[data-grado]");
+    if (gr) { e.preventDefault(); sessionStorage.setItem("aula-vista-grado", gr.dataset.grado); arrancar(); return; }
+    const sa = e.target.closest("[data-salir]");
+    if (sa) { e.preventDefault();
+      if (sa.dataset.salir === "profe") { try { localStorage.removeItem("arje_clave"); sessionStorage.removeItem("arje_clave"); } catch(x) {} }
+      else C.salir();
+      arrancar(); return; }
     const v = e.target.closest("[data-vista]"); if (!v) return;
-    e.preventDefault(); sessionStorage.setItem("aula-vista", v.dataset.vista); cabecera(); pintar();
+    e.preventDefault(); sessionStorage.setItem("aula-vista", v.dataset.vista); arrancar();
   });
   document.addEventListener("change", e => {
     if (e.target.id !== "grupo") return;
     try { localStorage.setItem("aula-grupo", e.target.value.toUpperCase().replace(/[^0-9A-Z]/g, "")); } catch(x) {}
     pintar();
   });
-  cabecera();
+
+  /* ---------------- Entrada: usuario y clave de cada estudiante ---------------- */
+  const PRIV = `<div class="priv"><b>🔒 Aviso de privacidad.</b> Tu profe de Filosofía recoge tu nombre, tu grado, tu grupo y tu avance en las apps solo para acompañar tu aprendizaje. Se guardan en su hoja de Google y no se comparten con nadie más. Tú y tu acudiente pueden pedirle en cualquier momento conocerlos, corregirlos o borrarlos (Ley 1581 de 2012). Tu clave no se guarda: solo una huella cifrada que nadie puede leer.</div>`;
+  let modoActual = "";
+  function entrada(modo, aviso, ok) {
+    modoActual = modo;
+    document.body.classList.add("sin-sesion");
+    const m = aviso ? `<div class="msg${ok ? " ok" : ""}" role="alert">${esc(aviso)}</div>` : "";
+    let h;
+    if (modo === "crear") h = `<div class="card"><h2>✨ Crea tu cuenta</h2><p class="ayuda">Solo la primera vez. Pide ayuda a tu profe si algo no te queda claro.</p>
+      <form id="fCrear" autocomplete="off">
+      <label for="cNombre">Nombres y apellidos</label><input id="cNombre" required minlength="5" maxlength="80" autocomplete="name" placeholder="Ej.: Pérez Gómez Ana María">
+      <div class="dos"><div><label for="cGrado">Grado</label><select id="cGrado" required><option value="">Elige</option><option>10</option><option>11</option></select></div>
+      <div><label for="cGrupo">Grupo</label><input id="cGrupo" required maxlength="4" placeholder="10B"></div></div>
+      <label for="cApodo">Apodo para el ranking</label><input id="cApodo" required minlength="3" maxlength="14" placeholder="Ej.: Lechuza Sabia"><p class="ayuda">Tus compañeros verán solo tu apodo. No pongas tu nombre real.</p>
+      <label for="cCodigo">Código o documento (solo si tu profe lo pide)</label><input id="cCodigo" maxlength="20">
+      <label for="cUsuario">Inventa tu usuario</label><input id="cUsuario" required minlength="4" maxlength="24" autocapitalize="none" autocomplete="username" placeholder="Ej.: ana.perez"><p class="ayuda">De 4 a 24 letras o números, sin espacios ni tildes. Puedes usar punto.</p>
+      <div class="dos"><div><label for="cClave">Crea tu clave</label><input id="cClave" type="password" required minlength="6" maxlength="40" autocomplete="new-password"></div>
+      <div><label for="cClave2">Repítela</label><input id="cClave2" type="password" required minlength="6" maxlength="40" autocomplete="new-password"></div></div>
+      <p class="ayuda">Mínimo 6 caracteres. No la compartas con nadie y no uses la de tus redes.</p>
+      ${PRIV}<label class="acepto"><input type="checkbox" id="cAcepto" required> Leí este aviso con mi acudiente y estamos de acuerdo.</label>
+      ${m}<button class="btn" id="bCrear">Crear mi cuenta</button></form>
+      <p class="pie">¿Ya tienes cuenta? <a href="#" data-modo="entrar">Entra aquí</a></p></div>`;
+    else if (modo === "profe") h = `<div class="card"><h2>🧑‍🏫 Entrada del profe</h2><form id="fProfe"><label for="pClave">Clave del profe (la misma del Panel del profe)</label>
+      <input id="pClave" type="password" required autocomplete="current-password">${m}<button class="btn" id="bProfe">Entrar como profe</button></form>
+      <p class="pie"><a href="#" data-modo="entrar">← Volver</a></p></div>`;
+    else if (modo === "pronto") h = `<div class="card"><h2>🌸 El aula abre muy pronto</h2><p>Tu profe está activando las cuentas de los estudiantes. Cuando estén listas, aquí mismo crearás tu usuario y tu clave.</p>
+      <p>Mientras tanto, puedes seguir usando las apps que ya conoces.</p><p class="pie" style="font-size:.85rem"><a href="#" data-modo="profe">Soy docente</a></p></div>`;
+    else if (modo === "pendiente") h = `<div class="card"><h2>⏳ Ya casi</h2><p>Tu cuenta está creada. Tu profe debe aprobarla antes de que puedas entrar. Cuando te avise, entra con tu usuario y tu clave.</p>
+      <p class="pie"><a href="#" data-modo="entrar">Ir a la entrada</a></p></div>`;
+    else h = `<div class="card"><h2>🔑 Entra a tu aula</h2><form id="fEntrar">
+      <label for="eUsuario">Usuario</label><input id="eUsuario" required autocapitalize="none" autocomplete="username" placeholder="Ej.: ana.perez">
+      <label for="eClave">Clave</label><input id="eClave" type="password" required autocomplete="current-password">
+      ${m}<button class="btn" id="bEntrar">Entrar</button></form>
+      <p class="pie">¿Primera vez? <a href="#" data-modo="crear">Crea tu cuenta</a></p>
+      <p class="ayuda" style="text-align:center">¿Olvidaste tu clave? Pídele a tu profe que la reinicie. Luego entra con tu usuario y escribe una clave nueva.</p>
+      <p class="pie" style="font-size:.85rem"><a href="#" data-modo="profe">Soy docente</a></p></div>`;
+    $("#entrada").innerHTML = h;
+    if (modo === "entrar" && ultimoUsuario) $("#eUsuario").value = ultimoUsuario;
+    const f = $("#entrada form"); if (f) f.onsubmit = ev => { ev.preventDefault(); enviarForm(modo); };
+  }
+  let ultimoUsuario = "";
+  $("#entrada").addEventListener("click", e => { const a = e.target.closest("[data-modo]"); if (a) { e.preventDefault(); entrada(a.dataset.modo); } });
+  const valor = id => ($("#" + id) || {}).value || "";
+  const respuesta = (modo, r) => {
+    if (!r) return entrada(modo, "No hubo respuesta. Revisa tu internet e intenta de nuevo.");
+    if (!r.ok) return entrada(modo, r.error || "No se pudo. Intenta de nuevo.");
+    if (r.pendiente) return entrada("pendiente");
+    if (r.claveNueva) sessionStorage.setItem("aula-bienvenida", "Guardé tu clave nueva. ¡Bienvenido de nuevo!");
+    else if (modo === "crear") sessionStorage.setItem("aula-bienvenida", "¡Tu cuenta quedó lista! Recuerda tu usuario y tu clave.");
+    arrancar();
+  };
+  function enviarForm(modo) {
+    if (!navigator.onLine) return entrada(modo, "Necesitas internet para entrar. Después el aula funciona también sin datos.");
+    const b = $("#entrada .btn"); if (b) { b.disabled = true; b.textContent = "Un momento…"; }
+    const falla = () => entrada(modo, "No pude conectar con el aula. Revisa tu internet e intenta de nuevo.");
+    if (modo === "profe") {
+      const clave = valor("pClave");
+      return C.profe(clave).then(r => { if (r && r.ok) { try { localStorage.setItem("arje_clave", clave); } catch(x) {} arrancar(); } else entrada("profe", "Esa no es la clave del profe."); }).catch(falla);
+    }
+    if (modo === "crear") {
+      const d = { nombre: valor("cNombre").trim().replace(/\s+/g, " "), grado: valor("cGrado"), grupo: valor("cGrupo").toUpperCase().replace(/[^0-9A-Z]/g, ""),
+        apodo: valor("cApodo").trim().replace(/\s+/g, " "), codigo: valor("cCodigo").trim(), usuario: valor("cUsuario").trim().toLowerCase(), clave: valor("cClave"), acepta: $("#cAcepto").checked };
+      const err = d.nombre.split(" ").length < 2 ? "Escribe tus nombres y apellidos completos."
+        : d.grupo.indexOf(d.grado) !== 0 || d.grupo.length < 3 ? "Tu grupo debe empezar por tu grado, por ejemplo " + (d.grado || "10") + "B."
+        : !/^[a-z0-9._]{4,24}$/.test(d.usuario) ? "El usuario debe tener de 4 a 24 letras o números, sin espacios ni tildes."
+        : d.clave !== valor("cClave2") ? "Las dos claves no son iguales."
+        : d.clave.length < 6 ? "La clave debe tener al menos 6 caracteres."
+        : d.nombre.toLowerCase().split(" ").some(w => w.length > 2 && d.apodo.toLowerCase().includes(w)) ? "Tu apodo no debe incluir tu nombre real."
+        : d.clave.toLowerCase().includes(d.usuario) ? "Tu clave no puede contener tu usuario." : "";
+      if (err) { const vals = {}; document.querySelectorAll("#fCrear input,#fCrear select").forEach(i => vals[i.id] = i.type === "checkbox" ? i.checked : i.value);
+        entrada("crear", err); Object.keys(vals).forEach(k => { const i = $("#" + k); if (i) { if (i.type === "checkbox") i.checked = vals[k]; else if (i.type !== "password") i.value = vals[k]; } }); return; }
+      return C.registrar(d).then(r => respuesta("crear", r)).catch(falla);
+    }
+    ultimoUsuario = valor("eUsuario").trim().toLowerCase();
+    return C.entrar(valor("eUsuario"), valor("eClave")).then(r => respuesta("entrar", r)).catch(falla);
+  }
+
+  /* Arranque: sin cuenta (y sin ser el profe) solo se ve la entrada. */
+  function arrancar() {
+    if (!K.esProfe() && !K.cuenta()) { entrada(C.activas() ? "entrar" : "pronto"); return; }
+    modoActual = ""; document.body.classList.remove("sin-sesion"); $("#entrada").innerHTML = "";
+    const b = sessionStorage.getItem("aula-bienvenida");
+    if (b) { sessionStorage.removeItem("aula-bienvenida"); $("#entrada").innerHTML = `<div class="msg ok" role="status">🎉 ${esc(b)}</div>`; }
+    pestanas(); cabecera(); pintar();
+  }
 
   $("#contenido").addEventListener("click", e => {
     const a = e.target.closest("a.rec"); if (!a) return;
@@ -347,7 +473,10 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:30px}
 
   const red = () => document.body.classList.toggle("sinred", !navigator.onLine);
   addEventListener("online", red); addEventListener("offline", red); red();
-  pintar();
+  arrancar();
+  C.listo().then(si => { if (!K.esProfe() && !K.cuenta() && (modoActual === "entrar" || modoActual === "pronto")) entrada(si ? "entrar" : "pronto"); });
+  /* Con internet: confirma la cuenta con la hoja del profe (grado, grupo, aperturas, avisos) y envía el avance. */
+  if (C.sesion()) C.revisar().then(r => { if (r && !r.ok && r.salir) entrada("entrar", r.error); else if (r && r.ok) arrancar(); });
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
 </script>
