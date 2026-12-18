@@ -32,9 +32,45 @@
     if (!id) claves.shift();
     for (var i = 0; i < claves.length; i++) for (var j = 0; j < 2; j++) {
       var m = mapas[j];
-      if (m && Object.prototype.hasOwnProperty.call(m, claves[i])) { var r = valor(m[claves[i]]); r.clave = claves[i]; return r; }
+      if (m && Object.prototype.hasOwnProperty.call(m, claves[i])) {
+        var r = valor(m[claves[i]]); r.clave = claves[i];
+        if (r.abierto) { var q = requisito(claves); if (q) return q; }
+        return r;
+      }
     }
     return { abierto: false };
+  }
+
+  /* Avance real de una app de la serie, leído del mismo celular (no se envía nada). */
+  var TOTAL = { sapereaude: 15, sospecha: 15 };
+  function progreso(id) {
+    try {
+      var e = JSON.parse(localStorage.getItem(id + "_estado_v1") || "null");
+      if (!e) return null;
+      var est = e.estaciones || {}, hechas = 0;
+      for (var k in est) if (est[k] && est[k].hecha) hechas++;
+      var total = TOTAL[id] || 14;
+      return { hechas: Math.min(hechas, total), total: total, xp: Number(e.xp) || 0, reflexiones: (e.reflexiones || []).length,
+        racha: (e.racha && e.racha.dias) || 0, iniciada: !!e.perfil, terminada: hechas >= total };
+    } catch (x) { return null; }
+  }
+  function nombreDe(id) {
+    var A = window.AULA; if (!A) return id.toUpperCase();
+    for (var i = 0; i < A.cursos.length; i++) for (var j = 0; j < A.cursos[i].periodos.length; j++) {
+      var rs = A.cursos[i].periodos[j].recursos;
+      for (var k = 0; k < rs.length; k++) if (slug(rs[k].nombre) === id) return rs[k].nombre;
+    }
+    return id.toUpperCase();
+  }
+  /* Requisito previo (como la «restricción por finalización» de Moodle). */
+  function requisito(claves) {
+    var R = (window.APERTURAS && window.APERTURAS.requisitos) || {};
+    for (var i = 0; i < claves.length; i++) if (Object.prototype.hasOwnProperty.call(R, claves[i])) {
+      var q = R[claves[i]] || {}, app = slug(q.app), n = Number(q.estaciones) || 1, p = progreso(app);
+      if (!p || p.hechas < n) return { abierto: false, falta: "Antes supera " + n + (n === 1 ? " estación" : " estaciones") + " de " + nombreDe(app) + (p ? " (llevas " + p.hechas + ")" : "") + "." };
+      return null;
+    }
+    return null;
   }
 
   function esProfe() { try { return !!(sessionStorage.getItem("arje_clave") || localStorage.getItem("arje_clave")); } catch (e) { return false; } }
@@ -49,7 +85,7 @@
     return "";
   }
 
-  window.CANDADO = { estado: estado, esProfe: esProfe, grupoActual: grupoActual, slug: slug, fechaLarga: fechaLarga };
+  window.CANDADO = { estado: estado, progreso: progreso, esProfe: esProfe, grupoActual: grupoActual, slug: slug, fechaLarga: fechaLarga };
 
   /* ---------- Dentro de una app ---------- */
   function appActual() {
@@ -81,7 +117,7 @@
     var AP = window.APERTURAS || {};
     d = document.createElement("div"); d.id = "aula-candado"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true");
     d.style.cssText = "position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:24px;background:rgba(14,6,34,.96);color:#fff7ff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:center";
-    var cuando = est.desde ? "Se abre el " + fechaLarga(est.desde) + "." : (AP.mensaje || "Tu profe la abrirá cuando llegue su momento.");
+    var cuando = est.falta || (est.desde ? "Se abre el " + fechaLarga(est.desde) + "." : (AP.mensaje || "Tu profe la abrirá cuando llegue su momento."));
     d.innerHTML = '<div style="max-width:420px"><div style="font-size:64px;line-height:1">🔒</div>' +
       '<h2 style="margin:14px 0 8px;font-size:1.5rem">' + String(est.nombre || "Esta app").replace(/[<>&]/g, "") + ' todavía está cerrada</h2>' +
       '<p style="margin:0 0 20px;color:#c9b8f0;font-size:1.05rem">' + cuando.replace(/[<>&]/g, "") + '</p>' +

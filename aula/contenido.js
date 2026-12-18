@@ -69,8 +69,16 @@ window.AULA = {
     { id: "religion", nombre: "Religión", emoji: "🕊️", periodos: [ { n: 0, tema: "Muy pronto: fe, cultura y sentido", recursos: [] } ] }
   ],
 
+  // Avisos del profe (como el tablón de Moodle). Se muestran desde la fecha «desde».
+  // curso: "10", "11", "idiomas", "etica", "religion" o "todos". Ejemplo:
+  // { desde: "2027-02-01", curso: "todos", titulo: "¡Bienvenidos al Aula!", texto: "Empieza por ARJÉ y escribe tu nombre con apellidos primero." },
+  // { desde: "2027-03-01", curso: "10", titulo: "Entrega de PAIDEÍA", texto: "Cierra el 15 de marzo.", fecha: "2027-03-15" },
+  //   (con «fecha», el aviso también aparece en «Próximas fechas»)
+  avisos: [],
+
   // Biblioteca común (lecturas, audios y videos). Ejemplo de cómo agregar:
   // { curso: "10", periodo: 1, tipo: "lectura", nombre: "Fragmentos de Heráclito", desc: "PDF de 3 páginas", url: "lecturas/heraclito.pdf" },
+  // Cualquier recurso puede llevar «entrega: "2027-03-15"» y aparece en «Próximas fechas».
   // { curso: "11", periodo: 2, tipo: "audio", nombre: "Podcast: Sartre en 5 minutos", desc: "MP3", url: "audios/sartre.mp3" },
   biblioteca: []
 };

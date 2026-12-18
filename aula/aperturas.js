@@ -30,5 +30,11 @@ window.APERTURAS = {
     // "10B": { "10-P2": "siempre" }
   },
 
+  /* Requisito previo (opcional): una app solo se abre cuando el estudiante supera
+     cierto número de estaciones de otra. Ejemplo:
+     "10-P1-paideia": { app: "arje", estaciones: 7 }   → PAIDEÍA se abre tras 7 estaciones de ARJÉ */
+  requisitos: {
+  },
+
   mensaje: "Tu profe la abrirá cuando llegue su momento. ¡Sigue con lo que ya está abierto!"
 };

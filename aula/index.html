@@ -57,6 +57,16 @@ body.sinred .offline{display:block}
 .profe a{color:var(--verde)}
 .migrupo{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--suave);font-size:.95rem}
 .migrupo input{width:90px;min-height:40px;border-radius:12px;border:1px solid var(--linea);background:rgba(0,0,0,.25);color:var(--texto);font:600 1rem var(--f);text-align:center;text-transform:uppercase}
+.prog{display:block;margin-top:5px;font-size:.82rem;color:var(--amarillo)}
+.mini{display:block;height:5px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:4px}.mini i{display:block;height:100%;background:var(--amarillo)}
+.aviso{border-left:6px solid var(--amarillo)}.aviso small{color:var(--suave)}.nuevo{background:var(--rosa);color:#fff;border-radius:999px;padding:1px 8px;font-size:.72rem;font-weight:700;margin-left:6px}
+.agenda li{margin:4px 0}.agenda ul{margin:6px 0 0;padding-left:20px}
+.cifras{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cifra{background:rgba(0,0,0,.2);border-radius:16px;padding:12px;text-align:center}.cifra b{display:block;font-size:1.7rem;color:var(--amarillo)}.cifra span{color:var(--suave);font-size:.85rem}
+.insignias{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}
+.ins{text-align:center;background:rgba(0,0,0,.2);border-radius:16px;padding:10px 6px;font-size:.8rem}.ins i{display:block;font-style:normal;font-size:2rem}
+.ins.no{opacity:.35;filter:grayscale(1)}
+.fila{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-top:8px}.fila small{color:var(--suave)}
 footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:28px}
 @media (max-width:420px){.rec .ico{width:48px;height:48px}.rec .ir{padding:8px 10px;font-size:.9rem}}
 </style>
@@ -107,10 +117,11 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:28px}
   });
 
   let actual = (location.hash.slice(1)) || localStorage.getItem("aula-curso") || A.cursos[0].id;
-  if (!A.cursos.some(c => c.id === actual)) actual = A.cursos[0].id;
+  if (actual !== "formacion" && !A.cursos.some(c => c.id === actual)) actual = A.cursos[0].id;
 
   $("#cursos").innerHTML = A.cursos.map(c =>
-    `<button role="tab" data-id="${esc(c.id)}" aria-selected="${c.id === actual}">${c.emoji} ${esc(c.nombre)}</button>`).join("");
+    `<button role="tab" data-id="${esc(c.id)}" aria-selected="${c.id === actual}">${c.emoji} ${esc(c.nombre)}</button>`).join("")
+    + `<button role="tab" data-id="formacion" aria-selected="${actual === "formacion"}">⭐ Mi formación</button>`;
   $("#cursos").onclick = e => { const b = e.target.closest("button"); if (b) { actual = b.dataset.id; $("#buscar").value = ""; pintar(); } };
   $("#buscar").oninput = pintar;
 
@@ -120,18 +131,92 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:28px}
   const grupo = () => K.grupoActual("");
   const cuando = e => e.desde && !e.abierto ? "Se abre el " + K.fechaLarga(e.desde) + "." : "Tu profe lo abrirá cuando llegue su momento.";
 
+  const esSerie = r => r.tipo === "app" && /\/PRESOCRATICOS\//.test(r.url || "");
+  const progresoDe = r => esSerie(r) ? K.progreso(K.slug(r.nombre)) : null;
+  const hoy = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); };
+  const dias = f => Math.round((new Date(f + "T00:00:00") - new Date(hoy() + "T00:00:00")) / 864e5);
+  const enDias = f => { const n = dias(f); return n === 0 ? "hoy" : n === 1 ? "mañana" : "en " + n + " días"; };
+
+  function avisos(cid) {
+    const L = (A.avisos || []).filter(v => (v.curso === "todos" || String(v.curso) === cid) && (!v.desde || v.desde <= hoy()))
+      .sort((a, b) => String(b.desde || "").localeCompare(String(a.desde || ""))).slice(0, 3);
+    if (!L.length) return "";
+    const visto = localStorage.getItem("aula-avisos-" + cid) || "";
+    setTimeout(() => { try { localStorage.setItem("aula-avisos-" + cid, hoy()); } catch(e) {} }, 4000);
+    return L.map(v => `<div class="card aviso"><b>📣 ${esc(v.titulo)}</b>${(v.desde || "") > visto ? `<span class="nuevo">Nuevo</span>` : ""}
+      <div>${esc(v.texto)}</div>${v.desde ? `<small>${esc(K.fechaLarga(v.desde))}</small>` : ""}</div>`).join("");
+  }
+
+  /* Próximas fechas: aperturas programadas, entregas y avisos con fecha (como el calendario de Moodle). */
+  function agenda(cid) {
+    const g = grupo(), F = [], h = hoy(), c = A.cursos.find(x => x.id === cid);
+    const fuentes = [AP.abrir || {}, (g && AP.grupos && AP.grupos[g]) || {}];
+    fuentes.forEach(m => Object.keys(m).forEach(k => {
+      const v = String(m[k]); if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || v <= h || k.split("-")[0] !== cid) return;
+      const partes = k.split("-"), p = (k.match(/-P(\d)/) || [])[1], ap = p ? partes[2] : partes[1];
+      const nom = ap ? ((c && c.periodos.flatMap(x => x.recursos).find(r => K.slug(r.nombre) === ap)) || {}).nombre || ap.toUpperCase() : "";
+      F.push([v, "🔓 Se abre " + (nom || (p ? "el periodo " + p : "el curso"))]);
+    }));
+    if (c) c.periodos.forEach(p => p.recursos.forEach(r => { if (r.entrega && r.entrega >= h) F.push([r.entrega, "📝 Entrega: " + r.nombre]); }));
+    (A.avisos || []).forEach(v => { if (v.fecha && v.fecha >= h && (v.curso === "todos" || String(v.curso) === cid)) F.push([v.fecha, "📌 " + v.titulo]); });
+    if (!F.length) return "";
+    F.sort((a, b) => a[0].localeCompare(b[0]));
+    return `<div class="card agenda"><b>📅 Próximas fechas</b><ul>${F.slice(0, 4).map(([f, t]) => `<li><b>${esc(K.fechaLarga(f))}</b> (${enDias(f)}): ${esc(t)}</li>`).join("")}</ul></div>`;
+  }
+
+  /* Mi formación: el avance del estudiante en todas sus apps, con insignias (todo queda en su celular). */
+  function formacion() {
+    const apps = [];
+    A.cursos.forEach(c => c.periodos.forEach(p => p.recursos.forEach(r => { if (esSerie(r)) apps.push({ c, p, r, pr: progresoDe(r) }); })));
+    const con = apps.filter(x => x.pr && x.pr.iniciada);
+    const sum = k => con.reduce((t, x) => t + (x.pr[k] || 0), 0);
+    const term = con.filter(x => x.pr.terminada).length, racha = Math.max(0, ...con.map(x => x.pr.racha));
+    const periodoListo = (cid, n) => { const L = apps.filter(x => x.c.id === cid && x.p.n === n); return L.length && L.every(x => x.pr && x.pr.terminada); };
+    const abiertosTodos = A.cursos.some(c => c.periodos.some(p => { const L = p.recursos.filter(r => r.url); return L.length && L.every(r => vistos[clave(c.id, r)]); }));
+    const I = [
+      ["🌱", "Primer paso", "Empezaste tu primera app", con.length > 0],
+      ["🧭", "Explorador", "Abriste todo lo de un periodo", abiertosTodos],
+      ["🏅", "App conquistada", "Superaste todas las estaciones de una app", term >= 1],
+      ["✍️", "Pluma filosófica", "Escribiste 10 reflexiones", sum("reflexiones") >= 10],
+      ["🔥", "Constancia", "5 días seguidos de estudio", racha >= 5],
+      ["🏛️", "Periodo 1 superado", "Terminaste todas las apps del periodo 1", periodoListo("10", 1) || periodoListo("11", 1)],
+      ["⛪", "Periodo 2 superado", "Terminaste todas las apps del periodo 2", periodoListo("10", 2) || periodoListo("11", 2)],
+      ["💡", "Periodo 3 superado", "Terminaste todas las apps del periodo 3", periodoListo("10", 3) || periodoListo("11", 3)],
+      ["🦉", "Filósofo del año", "Terminaste 9 apps", term >= 9]
+    ];
+    const filas = ["10", "11"].map(cid => {
+      const L = apps.filter(x => x.c.id === cid && x.pr && x.pr.iniciada); if (!L.length) return "";
+      return `<div class="card"><b>${esc(A.cursos.find(c => c.id === cid).nombre)}</b>${L.map(x => `<div class="fila"><span>${esc(x.r.nombre)}</span><small>${x.pr.hechas}/${x.pr.total} · ${x.pr.xp} XP</small></div><span class="mini"><i style="width:${Math.round(100*x.pr.hechas/x.pr.total)}%"></i></span>`).join("")}</div>`;
+    }).join("");
+    return `<section class="periodo"><h2>⭐ Mi formación</h2>
+      <p class="sub">Tu avance en todas las apps. Se calcula en este celular y no se envía a nadie desde aquí.</p>
+      <div class="card cifras">
+        <div class="cifra"><b>${sum("xp")}</b><span>XP en total</span></div>
+        <div class="cifra"><b>${sum("hechas")}</b><span>estaciones superadas</span></div>
+        <div class="cifra"><b>${term}</b><span>apps terminadas</span></div>
+        <div class="cifra"><b>${sum("reflexiones")}</b><span>reflexiones escritas</span></div>
+      </div>
+      <h3 style="margin-top:18px">🏆 Mis insignias (${I.filter(x => x[3]).length} de ${I.length})</h3>
+      <div class="insignias">${I.map(([e, n, d, ok]) => `<div class="ins${ok ? "" : " no"}" title="${esc(d)}"><i>${e}</i><b>${esc(n)}</b><div>${esc(d)}</div></div>`).join("")}</div>
+      <h3 style="margin-top:18px">📈 Apps que ya empezaste</h3>
+      ${filas || `<div class="card vacio">Todavía no has empezado ninguna app en este celular. Abre la primera desde tu curso. 🚀</div>`}
+    </section>`;
+  }
+
   function tarjeta(cid, r, abierto, est) {
     const k = clave(cid, r), visto = !!vistos[k], url = r.url || "";
     const ico = r.icono ? `<img src="${esc(r.icono)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${ICON[r.tipo]||"📌"}'))">` : (ICON[r.tipo] || "📌");
     if (!abierto) return `<div class="card rec cerrado" style="--c:${esc(r.color||"#9b5cff")}">
       <span class="ico">🔒</span>
-      <span class="txt"><span class="tipo">${TIPO[r.tipo]||"Recurso"}</span><b>${esc(r.nombre)}</b><span>${esc(cuando(est))}</span></span>
+      <span class="txt"><span class="tipo">${TIPO[r.tipo]||"Recurso"}</span><b>${esc(r.nombre)}</b><span>${esc(est.falta || cuando(est))}</span></span>
       <span class="ir">Cerrada</span></div>`;
-    const ir = !url ? "Pronto" : (visto ? "✓ Abrir" : "Abrir");
+    const pr = progresoDe(r);
+    const ir = !url ? "Pronto" : pr && pr.terminada ? "✓ Repasar" : pr && pr.hechas ? "Seguir" : (visto ? "✓ Abrir" : "Abrir");
+    const linea = pr ? `<span class="prog">⭐ ${pr.hechas} de ${pr.total} estaciones · ${pr.xp} XP</span><span class="mini"><i style="width:${Math.round(100*pr.hechas/pr.total)}%"></i></span>` : "";
     const tag = url ? `a href="${esc(url)}" target="_blank" rel="noopener"` : "div";
     return `<${tag} class="card rec${visto?" visto":""}${url?"":" sinurl"}" style="--c:${esc(r.color||"#9b5cff")}" data-k="${esc(k)}">
       <span class="ico">${ico}</span>
-      <span class="txt"><span class="tipo">${TIPO[r.tipo]||"Recurso"}</span><b>${esc(r.nombre)}</b><span>${esc(r.desc)}</span></span>
+      <span class="txt"><span class="tipo">${TIPO[r.tipo]||"Recurso"}</span><b>${esc(r.nombre)}</b><span>${esc(r.desc)}</span>${linea}</span>
       <span class="ir">${ir}</span></${url?"a":"div"}>`;
   }
 
@@ -151,17 +236,20 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:28px}
     history.replaceState(null, "", "#" + actual);
     const q = $("#buscar").value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     const norm = t => String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    if (actual === "formacion" && !q) { $("#classroom").innerHTML = ""; $("#contenido").innerHTML = formacion(); return; }
     const cursos = q ? A.cursos : A.cursos.filter(c => c.id === actual);
     const cr = A.classroom[actual], profe = vistaProfe(), g = grupo();
     $("#classroom").innerHTML = (!q && cr) ? `<a class="classroom" href="${esc(cr)}" target="_blank" rel="noopener">🟩 Ir a mi clase en Google Classroom (tareas y anuncios)</a>` : "";
-    let html = "", total = 0;
+    let html = q ? "" : avisos(actual) + agenda(actual), total = 0;
     cursos.forEach(c => c.periodos.forEach(p => {
       const items = p.recursos.map(r => { const e = K.estado(c.id, p.n, K.slug(r.nombre), g); return { r, e, ok: profe || e.abierto }; });
       const ep = K.estado(c.id, p.n, null, g), algunoAbierto = items.some(x => x.e.abierto) || (!items.length && ep.abierto);
       const lista = items.filter(x => !q || norm(x.r.nombre + " " + x.r.desc + " " + p.tema + " " + c.nombre).includes(q));
       if (q && !lista.length) return;
       total += lista.length;
-      const conUrl = items.filter(x => x.ok && x.r.url), hechos = conUrl.filter(x => vistos[clave(c.id, x.r)]).length;
+      const conUrl = items.filter(x => x.ok && x.r.url);
+      const peso = x => { const pr = progresoDe(x.r); return pr ? pr.hechas / pr.total : (vistos[clave(c.id, x.r)] ? 1 : 0); };
+      const hechos = conUrl.reduce((t, x) => t + peso(x), 0), pct = conUrl.length ? Math.round(100 * hechos / conUrl.length) : 0;
       const marca = profe ? `<span class="estado ${algunoAbierto ? "si" : "no"}">${algunoAbierto ? (items.every(x => x.e.abierto) ? "Abierto" : "Abierto en parte") : "🔒 Cerrado" + (ep.desde ? " hasta el " + K.fechaLarga(ep.desde) : "")}</span>` : "";
       const chip = p.n ? `<span class="chip${algunoAbierto || profe ? "" : " gris"}">${q ? esc(c.nombre) + " · " : ""}${algunoAbierto || profe ? "" : "🔒 "}Periodo ${p.n}</span>` : (q ? `<span class="chip">${esc(c.nombre)}</span>` : "");
       let cuerpo;
@@ -170,7 +258,7 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:28px}
       else cuerpo = lista.map(x => tarjeta(c.id, x.r, x.ok, x.e)).join("");
       html += `<section class="periodo">${chip}${marca}
         <h2>${esc(p.tema)}</h2>
-        ${conUrl.length && !q ? `<div class="barra"><i style="width:${Math.round(100*hechos/conUrl.length)}%"></i></div><span class="avance">Has abierto ${hechos} de ${conUrl.length}</span>` : ""}
+        ${conUrl.length && !q ? `<div class="barra"><i style="width:${pct}%"></i></div><span class="avance">Llevas el ${pct} % de este periodo</span>` : ""}
         ${cuerpo}
       </section>`;
     }));
