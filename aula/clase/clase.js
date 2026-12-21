@@ -68,7 +68,7 @@
         lote.forEach(function (id) { var ahora = S.reg[id] ? S.reg[id].t : -1; if (ahora === mandadas[id]) delete S.cola[id]; });
         S.servidor = "clase"; S.ultimaSync = new Date().toISOString(); guardarLocal(); pintarSync();
         if (Object.keys(S.cola).length) programarSync();
-      } else if (r && r.clave === false) { aviso("La clave del profe cambió. Vuelve a entrar."); salir(); }
+      } else if (r && r.clave === false) { olvidarClave(); aviso("Tu clave del profe cambió: sigo guardando en este celular. Entra de nuevo como profe en el aula."); pintarSync(); }
       else if (r && (/desconocida/i.test(r.error || "") || (r.ok && !(Number(r.version) >= 7)))) { S.servidor = "viejo"; guardarLocal(); pintarSync(); }
       else pintarSync();
     }).catch(function () { enviando = false; pintarSync(); });
@@ -86,13 +86,14 @@
         guardarLocal(); return true;
       }
       if (r && (/desconocida/i.test(r.error || "") || (r.ok && !(Number(r.version) >= 7)))) { S.servidor = "viejo"; guardarLocal(); }
-      if (r && r.clave === false) { aviso("La clave del profe cambió. Vuelve a entrar."); salir(); }
+      if (r && r.clave === false) { olvidarClave(); aviso("Tu clave del profe cambió: sigo guardando en este celular. Entra de nuevo como profe en el aula."); pintarSync(); }
       return false;
     }).catch(function () { return false; });
   }
   function pintarSync() {
     var el = $("#sync"); if (!el) return;
     var n = Object.keys(S.cola).length;
+    if (!clave()) { el.className = "sync local"; el.textContent = "📱 En este celular"; el.title = "Todo queda guardado en este celular. Para copiarlo también en tu hoja de Google, entra como profe en el aula (una sola vez)."; return; }
     if (S.servidor === "viejo") { el.className = "sync local"; el.textContent = "📱 Solo en este celular"; el.title = "Tu hoja aún no tiene el modo clase. Actualiza el archivo Aula.gs (ver la guía)."; return; }
     if (n) { el.className = "sync pend"; el.textContent = (navigator.onLine === false ? "📴 " : "⏳ ") + n + " por enviar"; el.title = "Se guardó en este celular. Se enviará a tu hoja cuando haya internet."; return; }
     el.className = "sync"; el.textContent = "☁️ Al día"; el.title = S.ultimaSync ? "Última vez: " + new Date(S.ultimaSync).toLocaleString("es-CO") : "";
@@ -190,32 +191,13 @@
   }
 
   /* =================================================================
-     ENTRADA DEL PROFE
+     SIN CLAVE NUEVA: el modo clase entra directo. Si en este celular ya
+     entraste como profe en el aula, además se copia en tu hoja de Google;
+     si no, todo queda guardado en este celular. Los datos de la hoja solo
+     se leen con la clave del profe (la revisa el Apps Script).
      ================================================================= */
-  function pantallaEntrada(msg) {
-    $("#app").innerHTML = '<div class="entrar"><h1>🎌 Modo clase</h1><p class="nota" style="font-size:1rem">Tu puesto de mando para dar clase: lista, plan del día, tareas, convivencia y herramientas. Solo para el profe.</p>' +
-      '<form class="card" id="fEntrar"><label class="campo" for="cl">Clave del Panel del profe</label><input class="t" id="cl" type="password" autocomplete="current-password" required>' +
-      '<p class="nota">Es la misma clave que usas en el Panel del profe de las apps.</p>' + (msg ? '<div class="alerta roja">' + esc(msg) + '</div>' : '') +
-      '<div class="fila fin" style="margin-top:12px"><a class="btn b" href="../">Volver al aula</a><button class="btn">Entrar</button></div></form></div>';
-    $("#fEntrar").addEventListener("submit", function (e) {
-      e.preventDefault();
-      var c = $("#cl").value.trim(), b = $("#fEntrar button"); if (!c) return;
-      b.disabled = true; b.textContent = "Revisando…";
-      post({ accion: "aula_clase_estado", clave: c }).then(function (r) {
-        if (r && r.ok && Number(r.version) >= 7) return "ok";
-        if (r && r.clave === false) return "mala";
-        return ping(c).then(function (p) { return p && p.ok ? "viejo" : "mala"; });
-      }).catch(function () { return ping(c).then(function (p) { return p && p.ok ? "viejo" : "mala"; }).catch(function () { return "red"; }); })
-        .then(function (res) {
-          if (res === "mala") { pantallaEntrada("Esa clave no es la del Panel del profe."); return; }
-          if (res === "red") { pantallaEntrada("No hay internet. La primera vez necesitas conexión para revisar tu clave."); return; }
-          try { localStorage.setItem(CLAVE, c); } catch (x) { }
-          if (res === "viejo") S.servidor = "viejo";
-          guardarLocal(); arrancar();
-        });
-    });
-  }
-  function salir() { try { localStorage.removeItem(CLAVE); sessionStorage.removeItem(CLAVE); } catch (e) { } pantallaEntrada(); }
+  function olvidarClave() { try { localStorage.removeItem(CLAVE); sessionStorage.removeItem(CLAVE); } catch (e) { } }
+  function salir() { olvidarClave(); location.href = "../"; }
 
   /* =================================================================
      PANTALLA PRINCIPAL
@@ -228,8 +210,12 @@
       '<nav class="tabs" role="tablist">' + TABS.map(function (t) { return '<button role="tab" data-tab="' + t[0] + '"><span>' + t[1] + '</span>' + t[2] + '</button>'; }).join("") + '</nav>' +
       '<main><section id="ahora"></section><section id="panel"></section></main>';
     $("#selGrupo").addEventListener("change", function (e) { if (e.target.value === "+") { e.target.value = V.grupo; nuevoGrupo(); return; } V.grupo = e.target.value; V.tarea = ""; pintar(); });
-    $(".tabs").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) { V.tab = b.dataset.tab; V.tarea = ""; pintar(); window.scrollTo(0, 0); } });
+    $(".tabs").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) { V.tab = b.dataset.tab; V.tarea = ""; try { history.replaceState(null, "", "#" + V.tab); } catch (x) { } pintar(); window.scrollTo(0, 0); } });
     $("#bAjustes").addEventListener("click", ajustes);
+    $("#sync").addEventListener("click", function () {
+      if (!clave()) hoja('<h2>📱 Guardado en este celular</h2><p>Todo lo que haces aquí queda guardado en este celular, aunque no haya internet.</p><p>Para que también se copie en tu hoja de Google (y no se pierda si cambias de celular), abre el aula, toca <b>Soy docente</b> y escribe tu clave del Panel del profe <b>una sola vez</b>. Desde ahí el modo clase entra solo.</p><div class="fila fin"><a class="btn b" href="../">Ir al aula</a><button class="btn" data-cerrar>Entendido</button></div>');
+      else sincronizar();
+    });
     $("#bProy").addEventListener("click", function () { proyectar("clase"); });
     setInterval(pintarAhora, 30000);
   }
@@ -778,8 +764,8 @@
       '<h3>📅 Fechas de los periodos</h3><p class="nota">Según el calendario de tu colegio. Sirven para contar inasistencias y para el resumen.</p>' + per.map(function (p, i) { return '<div class="fila" style="margin-bottom:6px"><b>P' + p.n + '</b><input class="t" type="date" data-pd="' + i + '" value="' + esc(p.desde) + '" style="width:auto"> a <input class="t" type="date" data-ph="' + i + '" value="' + esc(p.hasta) + '" style="width:auto"></div>'; }).join("") +
       '<h3>📄 App de actas de convivencia</h3><input class="t" id="ajActas" value="' + esc(a.actas || "") + '" placeholder="https://…">' +
       '<div class="fila fin" style="margin-top:12px"><button class="btn v" id="ajGuardar">Guardar ajustes</button></div>' +
-      '<h3>☁️ Tu hoja de Google</h3><p class="nota">' + (S.servidor === "viejo" ? "Tu hoja aún no tiene el modo clase. Todo queda en este celular hasta que actualices el archivo Aula.gs (pasos en tu guía)." : "Lo que haces aquí se guarda también en tu hoja, en las pestañas «Clase – …».") + (S.ultimaSync ? " Última vez: " + esc(new Date(S.ultimaSync).toLocaleString("es-CO")) + "." : "") + '</p><div class="fila"><button class="btn s c" id="ajSync">🔄 Sincronizar ahora</button></div>' +
-      '<h3>🔒 Este celular</h3><p class="nota">Aquí se guardan listas y anotaciones de tus estudiantes. Si prestas o cambias de celular, bórralas.</p><div class="fila"><button class="btn s b" id="ajSalir">Cerrar sesión</button><button class="btn s r" id="ajBorrar">Borrar los datos de este celular</button></div>');
+      '<h3>☁️ Tu hoja de Google</h3><p class="nota">' + (!clave() ? "Por ahora todo queda en este celular. Para copiarlo en tu hoja, entra una vez como profe en el aula (Soy docente)." : S.servidor === "viejo" ? "Tu hoja aún no tiene el modo clase. Todo queda en este celular hasta que actualices el archivo Aula.gs (pasos en tu guía)." : "Lo que haces aquí se guarda también en tu hoja, en las pestañas «Clase – …».") + (S.ultimaSync ? " Última vez: " + esc(new Date(S.ultimaSync).toLocaleString("es-CO")) + "." : "") + '</p><div class="fila"><button class="btn s c" id="ajSync">🔄 Sincronizar ahora</button></div>' +
+      '<h3>🔒 Este celular</h3><p class="nota">Aquí se guardan listas y anotaciones de tus estudiantes. Si prestas o cambias de celular, bórralas.</p><div class="fila">' + (clave() ? '<button class="btn s b" id="ajSalir">Dejar de ser profe en este celular</button>' : "") + '<button class="btn s r" id="ajBorrar">Borrar los datos de este celular</button></div>');
     function pintarH() {
       $("#hor").innerHTML = hor.map(function (h, i) { return '<div class="fila" style="margin-bottom:6px"><select class="t" data-hd="' + i + '" style="width:auto">' + [1, 2, 3, 4, 5, 6].map(function (d) { return '<option value="' + d + '"' + (Number(h.dia) === d ? " selected" : "") + '>' + DIAS[d] + '</option>'; }).join("") + '</select><input class="t" type="time" data-hi="' + i + '" value="' + esc(h.ini) + '" style="width:auto"><input class="t" type="time" data-hf="' + i + '" value="' + esc(h.fin) + '" style="width:auto"><input class="t" data-hg="' + i + '" value="' + esc(h.grupo) + '" placeholder="10B" maxlength="4" style="width:70px;text-transform:uppercase"><input class="t" type="number" min="1" max="4" data-hh="' + i + '" value="' + esc(h.horas || 1) + '" title="horas" style="width:60px"><button class="btn s b" data-hx="' + i + '">✕</button></div>'; }).join("") || '<p class="nota">Sin clases todavía.</p>';
     }
@@ -797,11 +783,11 @@
       poner("ajus|1", "ajus", S.ajustes); cerrarHoja(); aviso("Ajustes guardados ✔"); pintar();
     };
     $("#ajSync").onclick = function () { aviso("Sincronizando…"); sincronizar().then(traer).then(function () { pintar(); aviso("Listo ✔"); }); };
-    $("#ajSalir").onclick = function () { cerrarHoja(); salir(); };
+    var aS = $("#ajSalir"); if (aS) aS.onclick = function () { cerrarHoja(); salir(); };
     $("#ajBorrar").onclick = function () {
       var n = Object.keys(S.cola).length;
       if (!confirm((n ? "⚠️ Hay " + n + " cambios que todavía no llegan a tu hoja y se perderían.\n\n" : "") + "¿Borrar listas, asistencia y anotaciones de ESTE celular? Lo que ya está en tu hoja de Google se conserva.")) return;
-      localStorage.removeItem(LS); salir(); location.reload();
+      localStorage.removeItem(LS); location.reload();
     };
   }
 
@@ -809,9 +795,9 @@
      ARRANQUE
      ================================================================= */
   function arrancar() {
-    if (!clave()) { pantallaEntrada(); return; }
+    var h = (location.hash || "").slice(1); if (TABS.some(function (t) { return t[0] === h; })) V.tab = h;
     armar(); pintar();
-    traer().then(function (ok) { if (ok) pintar(); return sincronizar(); });
+    traer().then(function (ok) { if (ok) pintar(); else pintarSync(); return sincronizar(); });
   }
   window.MODO_CLASE = { S: S, V: V, pintar: pintar, sincronizar: sincronizar, traer: traer, guardarLista: guardarLista, conteo: conteoAsistencia, marcar: marcar, girar: girar };
   arrancar();

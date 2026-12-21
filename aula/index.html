@@ -126,6 +126,9 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:30px}
 .yo .av{font-size:1.6rem}.yo b{color:var(--amarillo)}.yo .sal{margin-left:auto;color:var(--cian);font-size:.9rem}
 .modoclase{display:block;text-decoration:none;margin-top:12px;background:linear-gradient(110deg,#ff5fb7,#a46bff 60%,#35f0ff);color:var(--tinta);border:3px solid var(--tinta);border-radius:16px;padding:12px 14px;font-weight:700;font-size:1.15rem;box-shadow:4px 4px 0 var(--tinta)}
 .modoclase small{display:block;font-weight:600;font-size:.85rem}
+.atajos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.atajos a{text-align:center;text-decoration:none;background:#fff;color:var(--tinta);border:3px solid var(--tinta);border-radius:14px;padding:8px 4px;font-weight:700;font-size:.9rem;box-shadow:3px 3px 0 var(--tinta)}
+.atajos a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--tinta)}
 .hoyclase{border-color:var(--tinta);background:linear-gradient(160deg,#4a1d8f,#2a1260)}
 .ir-hoy{display:inline-block;margin:6px 6px 0 0;background:var(--amarillo);color:var(--tinta);border:2px solid var(--tinta);border-radius:12px;padding:4px 10px;font-weight:700;text-decoration:none;box-shadow:2px 2px 0 var(--tinta)}
 .tarea-al{border-top:2px dashed rgba(255,255,255,.2);padding:8px 0}.tarea-al:first-of-type{border-top:0}
@@ -319,12 +322,23 @@ body.sin-sesion #cursos,body.sin-sesion #buscar,body.sin-sesion #profe,body.sin-
       <span class="ir">${ir}</span></${url?"a":"div"}>`;
   }
 
+  /* El profe llega al salón: su clase de ahora (según el horario del modo clase) a un toque. */
+  function miClase() {
+    let c = null; try { c = JSON.parse(localStorage.getItem("clase_v1") || "null"); } catch(e) {}
+    const hor = (c && c.ajustes && c.ajustes.horario) || [], d = new Date(), dia = d.getDay(), h = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+    const hoyB = hor.filter(b => Number(b.dia) === dia && b.grupo && b.ini).sort((a, b) => a.ini < b.ini ? -1 : 1);
+    const ya = hoyB.find(b => h >= b.ini && h < b.fin), luego = hoyB.find(b => b.ini > h), b = ya || luego;
+    const titulo = b ? (ya ? `Ahora: ${esc(b.grupo)} · ${esc(b.ini)}–${esc(b.fin)}` : `Próxima: ${esc(b.grupo)} a las ${esc(b.ini)}`) : "Dar clase";
+    return `<a class="modoclase" href="clase/#lista">🎌 ${titulo}<small>Toca para llamar a lista y tener tu clase a la mano</small></a>
+      <div class="atajos"><a href="clase/#lista">📋 Lista</a><a href="clase/#hoy">📚 Plan de hoy</a><a href="clase/#tareas">✅ Tareas</a><a href="clase/#conv">🤝 Convivencia</a><a href="clase/#herr">🎲 Herramientas</a><a href="clase/#angela">📤 Angela</a></div>`;
+  }
+
   function cabecera() {
     if (K.esProfe()) {
       const est = sessionStorage.getItem("aula-vista") === "estudiante", vg = vistaGrado();
       $("#profe").innerHTML = est
         ? `<div class="profe">👀 Estás viendo el aula como un estudiante de <a href="#" data-grado="10">${vg === "10" ? "<b>10.º</b>" : "10.º"}</a> · <a href="#" data-grado="11">${vg === "11" ? "<b>11.º</b>" : "11.º"}</a>${grupo() ? " del grupo " + esc(grupo()) : ""}. <a href="#" data-vista="profe">Volver a la vista del profe</a></div>`
-        : `<a class="modoclase" href="clase/">🎌 Abrir el modo clase<small>Lista, plan del día, tareas, convivencia y herramientas</small></a><div class="profe">🧑‍🏫 Vista del profe: ves todo. Cada periodo dice si está abierto o cerrado para los estudiantes. Lo abres en la pestaña «Aula – Aperturas» de tu hoja. <a href="#" data-vista="estudiante">Ver como estudiante</a> · <a href="#" data-salir="profe">Cerrar sesión</a></div>`;
+        : `${miClase()}<div class="profe">🧑‍🏫 Vista del profe: ves todo. Cada periodo dice si está abierto o cerrado para los estudiantes. Lo abres en la pestaña «Aula – Aperturas» de tu hoja. <a href="#" data-vista="estudiante">Ver como estudiante</a> · <a href="#" data-salir="profe">Cerrar sesión</a></div>`;
       $("#migrupo").innerHTML = est && hayGrupos ? `<label class="migrupo">Grupo de prueba <input id="grupo" maxlength="4" placeholder="10B" value="${esc(grupo())}"></label>` : "";
     } else {
       $("#profe").innerHTML = "";
