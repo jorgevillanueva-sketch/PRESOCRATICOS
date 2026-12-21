@@ -129,6 +129,9 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:30px}
 .atajos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .atajos a{text-align:center;text-decoration:none;background:#fff;color:var(--tinta);border:3px solid var(--tinta);border-radius:14px;padding:8px 4px;font-weight:700;font-size:.9rem;box-shadow:3px 3px 0 var(--tinta)}
 .atajos a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--tinta)}
+.semana-profe{display:block;margin:8px 0 0;padding:10px 14px;border:3px solid var(--tinta);border-radius:16px;background:#fff5c2;color:#1b1035;font-weight:800;text-decoration:none}
+.semana-profe small{display:block;font-weight:600;opacity:.8}
+.semana{border-color:var(--tinta);background:linear-gradient(160deg,#0f5b6b,#123a6b)}
 .hoyclase{border-color:var(--tinta);background:linear-gradient(160deg,#4a1d8f,#2a1260)}
 .ir-hoy{display:inline-block;margin:6px 6px 0 0;background:var(--amarillo);color:var(--tinta);border:2px solid var(--tinta);border-radius:12px;padding:4px 10px;font-weight:700;text-decoration:none;box-shadow:2px 2px 0 var(--tinta)}
 .tarea-al{border-top:2px dashed rgba(255,255,255,.2);padding:8px 0}.tarea-al:first-of-type{border-top:0}
@@ -175,6 +178,7 @@ body.sin-sesion #cursos,body.sin-sesion #buscar,body.sin-sesion #profe,body.sin-
 <footer>Aula de Filosofía · Prof. Jorge Villanueva Ángel<br>Tu nombre, tu grado, tu grupo y tu avance llegan solo a tu profe. Tu clave no se guarda en ningún lado.</footer>
 </main>
 <script src="contenido.js"></script>
+<script src="clase/plan2027.js"></script>
 <script src="aperturas.js"></script>
 <script src="candado.js"></script>
 <script src="cuenta.js"></script>
@@ -237,9 +241,24 @@ body.sin-sesion #cursos,body.sin-sesion #buscar,body.sin-sesion #profe,body.sin-
 
   /* Lo que el profe publica desde el modo clase: el plan de hoy y las tareas de cada grupo (sin datos personales). */
   const confAula = () => { try { return JSON.parse(localStorage.getItem("aula-config") || "null") || {}; } catch(e) { return {}; } };
+  function estaSemana(cid, g, c) {
+    const P = window.PLAN2027; if (!P || !P.grado(cid) || !c.calendario) return "";
+    const n = P.semanaDe(hoy(), c.calendario, cid); if (!n) return "";
+    const per = P.periodoDeSemana(cid, n), u = P.unidad(cid, n); if (!per || !u) return "";
+    if (!K.estado(cid, per.n, "", g).abierto) return "";
+    const cur = A.cursos.find(x => x.id === cid), app = u.app && cur ? cur.periodos.flatMap(x => x.recursos).find(r => K.slug(r.nombre) === K.slug(u.app)) : null;
+    const appAbierta = app && app.url && K.estado(cid, per.n, K.slug(app.nombre), g).abierto;
+    return `<div class="card semana"><span class="chip">📅 Semana ${n} de 40 · Periodo ${per.n}</span><h2>${esc(u.titulo.replace(/^App [^.]+\.\s*/, ""))}</h2>
+      <div class="burbuja" style="margin:8px 0 6px">❓ ${esc(u.pregunta)}</div>
+      <p class="sub">🧭 Esta semana: ${esc(u.focos[n] || "")}</p>
+      ${u.retos[n] ? `<p class="sub">📖 Reto de lectura: ${esc(u.retos[n])}</p>` : ""}
+      <p class="sub">🎯 Vas a lograr: ${esc(u.desempeno)}. Lo muestras con: ${esc(u.evidencia)}.</p>
+      ${appAbierta ? `<a class="ir-hoy" href="${esc(app.url)}">📱 Abrir ${esc(app.nombre)}</a>` : ""}</div>`;
+  }
   function claseHoy(cid) {
     const g = grupo(); if (!g || g.slice(0, 2) !== cid || vistaProfe()) return "";
     const c = confAula(), h = hoy(), out = [];
+    const sem = estaSemana(cid, g, c); if (sem) out.push(sem);
     (c.hoy || []).filter(x => x.grupo === g && x.fecha === h).forEach(x => out.push(`<div class="card hoyclase"><span class="chip">🎌 Hoy en clase</span><h2>${esc(x.tema || "Clase de filosofía")}</h2>
       ${x.pregunta ? `<div class="burbuja" style="margin:8px 0 6px">❓ ${esc(x.pregunta)}</div>` : ""}${x.proposito ? `<p class="sub">🎯 ${esc(x.proposito)}</p>` : ""}
       ${(x.recursos || []).length ? `<div class="fila" style="flex-wrap:wrap;justify-content:flex-start">${x.recursos.map(r => r.url ? `<a class="ir-hoy" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.nombre)} ↗</a>` : `<span class="ir-hoy">${esc(r.nombre)}</span>`).join("")}</div>` : ""}</div>`));
@@ -329,8 +348,13 @@ body.sin-sesion #cursos,body.sin-sesion #buscar,body.sin-sesion #profe,body.sin-
     const hoyB = hor.filter(b => Number(b.dia) === dia && b.grupo && b.ini).sort((a, b) => a.ini < b.ini ? -1 : 1);
     const ya = hoyB.find(b => h >= b.ini && h < b.fin), luego = hoyB.find(b => b.ini > h), b = ya || luego;
     const titulo = b ? (ya ? `Ahora: ${esc(b.grupo)} · ${esc(b.ini)}–${esc(b.fin)}` : `Próxima: ${esc(b.grupo)} a las ${esc(b.ini)}`) : "Dar clase";
-    return `<a class="modoclase" href="clase/#lista">🎌 ${titulo}<small>Toca para llamar a lista y tener tu clase a la mano</small></a>
-      <div class="atajos"><a href="clase/#lista">📋 Lista</a><a href="clase/#hoy">📚 Plan de hoy</a><a href="clase/#tareas">✅ Tareas</a><a href="clase/#conv">🤝 Convivencia</a><a href="clase/#herr">🎲 Herramientas</a><a href="clase/#angela">📤 Angela</a></div>`;
+    const P = window.PLAN2027, gr = b ? String(b.grupo).slice(0, 2) : "10", aj = (c && c.ajustes) || {};
+    const n = P && P.semanaDe(hoy(), aj, gr), u = n && P.unidad(gr, n);
+    const plan = !P ? "" : u ? `<a class="semana-profe" href="clase/#hoy">📅 Semana ${n} de 40 · ${esc(gr)}.º: ${esc(u.titulo)}<small>${esc(u.focos[n] || "")}</small></a>`
+      : P.calendarioListo(aj) ? `<a class="semana-profe" href="clase/#ano">📅 Hoy no hay semana de clase según tu calendario · Ver mi año</a>`
+      : `<a class="semana-profe" href="clase/#ano">🗓️ Tu plan anual 2027 está listo (40 semanas)<small>Pon las fechas de los periodos en el modo clase cuando salga el calendario 2027</small></a>`;
+    return `<a class="modoclase" href="clase/#lista">🎌 ${titulo}<small>Toca para llamar a lista y tener tu clase a la mano</small></a>${plan}
+      <div class="atajos"><a href="clase/#lista">📋 Lista</a><a href="clase/#ano">🗓️ Mi año</a><a href="clase/#hoy">📚 Plan de hoy</a><a href="clase/#tareas">✅ Tareas</a><a href="clase/#conv">🤝 Convivencia</a><a href="clase/#herr">🎲 Herramientas</a><a href="clase/#angela">📤 Angela</a></div>`;
   }
 
   function cabecera() {

@@ -28,7 +28,7 @@
  * Estas pestañas tienen datos de menores de edad: no comparta la hoja (Ley 1581 de 2012).
  */
 
-const AULA_VERSION = 7;
+const AULA_VERSION = 8;
 const AULA_EST = 'Aula – Estudiantes', AULA_AV = 'Aula – Avance', AULA_AP = 'Aula – Aperturas',
   AULA_AVI = 'Aula – Avisos', AULA_CONF = 'Aula – Configuración';
 const ENC_AULA_EST = ['usuario', 'nombres y apellidos', 'grado', 'grupo', 'código', 'apodo', 'estado',
@@ -129,7 +129,7 @@ function aulaConfig_() {
     desde: aulaFecha_(r[0]), curso: String(r[1]).trim().toLowerCase(), titulo: String(r[2]).trim().slice(0, 120),
     texto: String(r[3]).trim().slice(0, 600), fecha: aulaFecha_(r[4]) }));
   const pub = clasePublico_();
-  const out = { aperturas: aperturas, avisos: avisos, aprobar: aulaConfSi_(2), hoy: pub.hoy, tareas: pub.tareas, leido: new Date().toISOString() };
+  const out = { aperturas: aperturas, avisos: avisos, aprobar: aulaConfSi_(2), hoy: pub.hoy, tareas: pub.tareas, calendario: pub.calendario, leido: new Date().toISOString() };
   cache.put('aula_conf', JSON.stringify(out), 120);
   return out;
 }
@@ -248,7 +248,7 @@ const CLASE_TIPOS = {
   conv:  { hoja: 'Clase – Convivencia', enc: ['fecha', 'hora', 'grupo', 'estudiante', 'tipo', 'qué pasó', 'qué se hizo', 'necesita acta', 'acta hecha'],
            fila: d => [d.fecha, d.hora, d.grupo, d.nombre, d.tipo, d.descripcion, d.accion, d.acta ? 'SÍ' : 'NO', d.actaHecha ? 'SÍ' : 'NO'] },
   ajus:  { hoja: 'Clase – Ajustes', enc: ['ajuste', 'resumen'],
-           fila: d => ['ajustes del modo clase', 'Horario: ' + (d.horario || []).length + ' bloques · periodos: ' + (d.periodos || []).length] }
+           fila: d => ['ajustes del modo clase', 'Horario: ' + (d.horario || []).length + ' bloques · periodos: ' + (d.periodos || []).length + ' · semanas sin clase: ' + (d.recesos || []).length] }
 };
 
 function clase_(d) {
@@ -335,9 +335,20 @@ function claseEstado_() {
 
 /** Lo que el aula muestra a los estudiantes: el plan de hoy y las tareas publicadas (sin datos personales). */
 function clasePublico_() {
-  const out = { hoy: [], tareas: [] };
+  const out = { hoy: [], tareas: [], calendario: null };
+  const fecha = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : '';
   try {
     const hoy = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+    /* Calendario del plan anual: solo las fechas de los periodos y de las semanas sin clase (sin datos de estudiantes). */
+    const TA = CLASE_TIPOS.ajus, sa = libro_().getSheetByName(TA.hoja);
+    if (sa) claseFilas_(sa, TA.enc.length + 2).forEach(r => {
+      let d; try { d = JSON.parse(String(r[TA.enc.length + 1])); } catch (e) { return; }
+      if (!d) return;
+      out.calendario = {
+        periodos: (d.periodos || []).slice(0, 4).map(p => ({ n: Number(p.n) || 0, desde: fecha(p.desde), hasta: fecha(p.hasta) })),
+        recesos: (d.recesos || []).slice(0, 12).map(x => ({ desde: fecha(x.desde), hasta: fecha(x.hasta) })).filter(x => x.desde && x.hasta)
+      };
+    });
     [['plan', 'hoy'], ['tarea', 'tareas']].forEach(par => {
       const T = CLASE_TIPOS[par[0]], sh = libro_().getSheetByName(T.hoja);
       if (!sh) return;

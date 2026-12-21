@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plan de clase · Filosofía 2027</title>
+<style>
+:root{--tinta:#1b1035;--borde:#2c2150;--suave:#5c5478;--amarillo:#ffd60a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:#f6f3ff;line-height:1.45}
+.barra{position:sticky;top:0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--tinta);color:#fff}
+.barra a,.barra button{font:inherit;font-weight:700;border:2px solid #fff;border-radius:12px;padding:6px 12px;background:var(--amarillo);color:var(--tinta);text-decoration:none;cursor:pointer}
+.barra a.b{background:transparent;color:#fff}
+main{max-width:900px;margin:0 auto;padding:14px}
+.plan{background:#fff;border:2px solid var(--borde);border-radius:14px;padding:16px;margin:0 0 18px;page-break-after:always}
+.plan:last-child{page-break-after:auto}
+h1{font-size:1.25rem;margin:0 0 2px}
+.sub{color:var(--suave);font-size:.9rem;margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{border:1px solid var(--borde);padding:6px 8px;vertical-align:top;text-align:left}
+th{width:30%;background:#efeaff}
+.nota{color:var(--suave);font-size:.85rem}
+h2{font-size:1rem;margin:14px 0 6px}
+ol{margin:4px 0 0;padding-left:20px}
+.aviso{background:#fff7cc;border:2px solid var(--borde);border-radius:12px;padding:8px 12px;margin:0 0 14px;font-size:.9rem}
+@media print{.barra,.aviso{display:none}body{background:#fff}main{padding:0;max-width:none}.plan{border:0;border-radius:0;padding:0}th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="barra"><a class="b" href="./#ano">← Volver al modo clase</a><span id="tit">Plan de clase</span><button onclick="window.print()">🖨️ Imprimir o guardar en PDF</button></div>
+<main id="m"></main>
+<script src="plan2027.js"></script>
+<script>
+(function () {
+  var P = window.PLAN2027, q = new URLSearchParams(location.search), g = (q.get("g") || "10").slice(0, 2);
+  var esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var G = P && P.grado(g), m = document.getElementById("m");
+  if (!G) { m.innerHTML = "<p>No encontré el plan de ese grado.</p>"; return; }
+  var us = G.unidades;
+  if (q.get("u")) us = us.filter(function (u) { return String(u.u) === q.get("u"); });
+  else if (q.get("p")) { var per = G.periodos.filter(function (x) { return String(x.n) === q.get("p"); })[0]; us = per ? us.filter(function (u) { return u.s[0] >= per.desde && u.s[0] <= per.hasta; }) : []; }
+  if (!us.length) { m.innerHTML = "<p>No encontré esa unidad.</p>"; return; }
+  var docente = "Jorge Luis Villanueva Ángel";
+  var fila = function (a, b) { return "<tr><th>" + a + "</th><td>" + b + "</td></tr>"; };
+  document.getElementById("tit").textContent = g + ".º · " + (us.length === 1 ? "Unidad " + us[0].u : "Periodo " + q.get("p"));
+  m.innerHTML = '<div class="aviso">Formato institucional de plan de clase (sección 6.1 del Ecosistema docente de Filosofía 2027), lleno con la malla aceptada. Los momentos y los retos de lectura son una propuesta: ajústalos antes de imprimir si lo necesitas. La unidad de Sócrates de 10.º es el ejemplo oficial del formato.</div>' +
+    us.map(function (u) {
+      var per = P.periodoDeSemana(g, u.s[0]), n = u.s.length, sem = n === 1 ? "semana " + u.s[0] : "semanas " + u.s[0] + "-" + u.s[n - 1];
+      return '<section class="plan"><h1>Plan de clase · Filosofía ' + g + '.º</h1><p class="sub">Periodo ' + per.n + ': ' + esc(per.titulo) + ' · Pregunta problema: ' + esc(per.pregunta) + '</p><table>' +
+        fila("Área / asignatura", "Humanidades / Filosofía") +
+        fila("Grado / periodo / unidad", g + ".º / Periodo " + per.n + " / Unidad " + u.u + ": " + esc(u.titulo.replace(/^App [A-ZÁÉÍÓÚÑ ]+\.\s*/, "").replace(/^App [A-ZÁÉÍÓÚÑ ]+, parte \d\.\s*/, "")) + " (" + (u.app ? "app " + esc(u.app) + ", " : "") + sem + ")") +
+        fila("N.º de sesiones / I.H.S.", "3 sesiones por semana (" + 3 * n + " en la unidad) / 3 h") +
+        fila("Docente / fecha", docente + " / ____") +
+        fila("Pregunta orientadora", esc(u.pregunta)) +
+        fila("Objetivo de aprendizaje", esc(u.objetivo || u.desempeno) + (u.objetivo ? "" : ' <span class="nota">(desempeño de la malla)</span>')) +
+        fila("Lineamiento / referente", esc(P.lineamiento(u))) +
+        fila("Estándar / competencia ICFES", "Lectura crítica: " + esc(u.icfes)) +
+        fila("DBA", "No aplica: el MEN no ha expedido DBA de Filosofía") +
+        fila("Contenidos", esc(u.contenidos61 || u.contenidos)) +
+        fila("Evidencias de aprendizaje", esc(u.evidencia61 || u.evidencia) + (u.casilla ? ' <span class="nota">· Nota en Ángela 1290: ' + esc(u.casilla) + '</span>' : "")) +
+        fila("Exploración (20 min por semana)", esc(u.fases.exploracion)) +
+        fila("Estructuración (50 min por semana)", esc(u.fases.estructuracion)) +
+        fila("Práctica o transferencia (60 min por semana)", esc(u.fases.practica) + " Incluye el Reto de lectura semanal de 20 min.") +
+        fila("Evaluación (20 min por semana)", esc(u.fases.evaluacion)) +
+        fila("Ruta por semana", "<ol start=\"" + u.s[0] + "\">" + u.s.map(function (w) { return "<li><b>Semana " + w + ":</b> " + esc(u.focos[w]) + "<br><span class=\"nota\">📖 Reto de lectura: " + esc(u.retos[w]) + "</span></li>"; }).join("") + "</ol>") +
+        fila("Recursos", esc(u.recursos)) +
+        fila("Ajuste razonable", "Según PIAR: " + esc(u.ajuste)) +
+        fila("Observaciones", "Descanso pedagógico de 5 minutos por hora incluido en los tiempos (Decreto 277 de 2025). Los 150 min del formato dejan 15 min de margen por semana. Fechas según el calendario académico 2027 de la Secretaría de Educación del Atlántico.") +
+        '</table></section>';
+    }).join("");
+})();
+</script>
+</body>
+</html>

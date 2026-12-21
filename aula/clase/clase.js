@@ -202,7 +202,7 @@
   /* =================================================================
      PANTALLA PRINCIPAL
      ================================================================= */
-  var TABS = [["lista", "📋", "Lista"], ["hoy", "📚", "Hoy"], ["tareas", "✅", "Tareas"], ["conv", "🤝", "Convivencia"], ["herr", "🎲", "Herramientas"], ["angela", "📤", "Angela"]];
+  var TABS = [["lista", "📋", "Lista"], ["ano", "🗓️", "Mi año"], ["hoy", "📚", "Hoy"], ["tareas", "✅", "Tareas"], ["conv", "🤝", "Convivencia"], ["herr", "🎲", "Herramientas"], ["angela", "📤", "Angela"]];
   function armar() {
     $("#app").innerHTML =
       '<header class="top"><span class="logo">🎌 <i>Modo</i> clase</span><select id="selGrupo" aria-label="Grupo"></select><span class="esp"></span>' +
@@ -248,7 +248,7 @@
     pintarGrupos(); pintarAhora(); pintarSync();
     $$(".tabs [data-tab]").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === V.tab); });
     $("#panel").onclick = null;
-    var f = { lista: vLista, hoy: vHoy, tareas: vTareas, conv: vConv, herr: vHerr, angela: vAngela }[V.tab];
+    var f = { lista: vLista, ano: vAno, hoy: vHoy, tareas: vTareas, conv: vConv, herr: vHerr, angela: vAngela }[V.tab];
     if (!V.grupo && V.tab !== "herr") { $("#panel").innerHTML = '<div class="card"><h2>Empecemos</h2><p>Agrega tu primer grupo con el selector de arriba (<b>+ Grupo</b>) y luego carga su lista desde la planilla de Angela.</p><button class="btn" id="pg">+ Agregar un grupo</button></div>'; $("#pg").onclick = nuevoGrupo; return; }
     f();
   }
@@ -402,14 +402,135 @@
     var g = PREGUNTAS[gradoDe(grupo)] || PREGUNTAS["10"], lista = g[periodo] || g[1].concat(g[2], g[3]);
     return lista[Math.floor(Math.random() * lista.length)];
   }
+  /* =================================================================
+     📅 PLAN ANUAL 2027 (malla del Ecosistema): semana, sesión y plan del día
+     ================================================================= */
+  var PL = window.PLAN2027 || null;
+  function lunesISO(iso) { var p = iso.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return hoyISO(d); }
+  function semanasEntre(a, b) { var pa = lunesISO(a).split("-"), pb = lunesISO(b).split("-"); return Math.round((new Date(+pb[0], +pb[1] - 1, +pb[2]) - new Date(+pa[0], +pa[1] - 1, +pa[2])) / 6048e5); }
+  /* { n, fuente: "calendario" | "anterior" | "sin" } o null si el calendario dice que no hay clase */
+  function semanaDe(grupo, fecha) {
+    if (!PL || !grupo) return null;
+    var n = PL.semanaDe(fecha, S.ajustes, grupo);
+    if (n) return { n: n, fuente: "calendario" };
+    if (PL.calendarioListo(S.ajustes)) return null;
+    var ant = regs("plan", function (d) { return d.grupo === grupo && d.fecha < fecha && d.semana; }).sort(function (a, b) { return a.d.fecha < b.d.fecha ? 1 : -1; })[0];
+    if (ant) return { n: Math.max(1, Math.min(40, Number(ant.d.semana) + semanasEntre(ant.d.fecha, fecha))), fuente: "anterior" };
+    return { n: 1, fuente: "sin" };
+  }
+  /* Qué sesiones de la semana (1, 2, 3) son las de esta clase, según tu horario o según las clases ya planeadas esta semana. */
+  function sesionesDe(grupo, fecha, bloque) {
+    var p = fecha.split("-"), dia = new Date(+p[0], +p[1] - 1, +p[2]).getDay();
+    var bs = (S.ajustes.horario || []).filter(function (b) { return b.grupo === grupo && b.ini; }).sort(function (a, b) { return (a.dia - b.dia) || (a.ini < b.ini ? -1 : 1); });
+    var hoyB = bs.filter(function (b) { return Number(b.dia) === dia; });
+    if (hoyB.length) {
+      var este = hoyB.filter(function (b) { return b.ini === bloque; })[0] || hoyB[0], antes = 0;
+      for (var i = 0; i < bs.length && bs[i] !== este; i++) antes += Number(bs[i].horas) || 1;
+      var out = []; for (var k = 0; k < (Number(este.horas) || 1); k++) if (antes + k + 1 <= 3) out.push(antes + k + 1);
+      return out.length ? out : [3];
+    }
+    var lun = lunesISO(fecha), ya = regs("plan", function (d) { return d.grupo === grupo && d.fecha >= lun && d.fecha < fecha; }).length;
+    return [Math.min(3, ya + 1)];
+  }
+  var FIJO = {};   /* semana o sesión elegidas a mano para un grupo y fecha, antes de guardar */
+  function recursoApp(grupo, app) {
+    if (!app) return [];
+    var r = recursosDe(grupo).reduce(function (a, p) { return a.concat(p.recursos); }, []).filter(function (x) { return norm(x.nombre) === norm(app); })[0];
+    return r ? [{ nombre: r.nombre, url: r.url }] : [];
+  }
+  function planMalla(grupo, fecha, sem, ses) {
+    if (!PL) return null;
+    var m = PL.planDelDia(grupo, sem, ses); if (!m) return null;
+    return { grupo: grupo, fecha: fecha, periodo: m.periodo, tema: m.tema, proposito: m.proposito, pregunta: m.pregunta, momentos: m.momentos,
+      recursos: recursoApp(grupo, m.app), publicado: false, cierre: "", semana: sem, sesiones: ses, unidad: m.unidad, malla: true };
+  }
   function planActual() {
     var id = "plan|" + V.grupo + "|" + V.fecha, r = S.reg[id];
-    return r ? JSON.parse(JSON.stringify(r.d)) : { grupo: V.grupo, fecha: V.fecha, periodo: periodoDe(V.fecha) || 1, tema: "", proposito: "", pregunta: "", momentos: [{ nombre: "Inicio", min: 10, texto: "" }, { nombre: "Desarrollo", min: 30, texto: "" }, { nombre: "Cierre", min: 10, texto: "" }], recursos: [], publicado: false, cierre: "" };
+    if (r) return JSON.parse(JSON.stringify(r.d));
+    var fijo = FIJO[V.grupo + "|" + V.fecha], sem = fijo ? { n: fijo.sem, fuente: "mano" } : semanaDe(V.grupo, V.fecha);
+    var ses = fijo && fijo.ses ? fijo.ses : sesionesDe(V.grupo, V.fecha, V.bloque);
+    var m = sem ? planMalla(V.grupo, V.fecha, sem.n, ses) : null;
+    if (m) { m.fuenteSemana = sem.fuente; return m; }
+    return { grupo: V.grupo, fecha: V.fecha, periodo: periodoDe(V.fecha) || 1, tema: "", proposito: "", pregunta: "", momentos: [{ nombre: "Inicio", min: 10, texto: "" }, { nombre: "Desarrollo", min: 30, texto: "" }, { nombre: "Cierre", min: 10, texto: "" }], recursos: [], publicado: false, cierre: "" };
+  }
+  var FUENTE = { calendario: "según las fechas de tu calendario", anterior: "calculada desde tu clase anterior: confírmala", sin: "aún no hay fechas del calendario 2027: elige la semana", mano: "elegida por ti" };
+  function cajaMalla(p) {
+    if (!PL || !V.grupo) return "";
+    var g = gradoDe(V.grupo), sem = p.semana || (semanaDe(V.grupo, V.fecha) || {}).n, u = sem ? PL.unidad(g, sem) : null;
+    var fuera = !p.semana && !semanaDe(V.grupo, V.fecha);
+    var ses = p.sesiones || sesionesDe(V.grupo, V.fecha, V.bloque), sesTxt = ses.join("-");
+    var opS = ["1", "2", "3", "1-2", "2-3"]; if (opS.indexOf(sesTxt) < 0) opS.push(sesTxt);
+    return '<div class="malla"><div class="fila" style="justify-content:space-between"><b>📅 Plan anual 2027</b>' + (p.malla ? '<span class="chip P">Tomado de la malla</span>' : (p.semana ? '<span class="chip">Ajustado por ti</span>' : "")) + '</div>' +
+      (fuera ? '<p class="nota">Según tu calendario, este día no cae en una semana de clase. Puedes elegir la semana a mano.</p>' : "") +
+      '<div class="fila"><label class="nota">Semana <select class="t mini" id="pSem">' + (fuera ? '<option value="">—</option>' : "") + Array.apply(null, Array(40)).map(function (x, i) { return '<option' + (sem === i + 1 && !fuera ? " selected" : "") + '>' + (i + 1) + '</option>'; }).join("") + '</select> de 40</label>' +
+      '<label class="nota">Sesión <select class="t mini" id="pSes">' + opS.map(function (o) { return '<option' + (o === sesTxt ? " selected" : "") + '>' + o + '</option>'; }).join("") + '</select> de 3</label></div>' +
+      (u ? '<p style="margin:6px 0 2px"><b>Unidad ' + u.u + ':</b> ' + esc(u.titulo) + (u.app ? ' · <span class="chip">📱 ' + esc(u.app) + (u.casilla ? " → " + esc(u.casilla) : "") + '</span>' : (u.casilla ? ' · <span class="chip">' + esc(u.casilla) + '</span>' : "")) + '</p>' +
+        '<p class="nota" style="margin:2px 0">' + (p.fuenteSemana ? esc(FUENTE[p.fuenteSemana] || "") + ". " : "") + 'Evidencia: ' + esc(u.evidencia) + '. Competencia ICFES: ' + esc(u.icfes) + '.</p>' : "") +
+      '<div class="fila"><button type="button" class="btn s" id="pMalla">🔄 Llenar con la malla</button>' + (u ? '<a class="btn s b" target="_blank" rel="noopener" href="plan-clase.html?g=' + g + '&u=' + u.u + '">🖨️ Plan de clase de la unidad</a>' : "") + '<button type="button" class="btn s b" id="pAno">🗓️ Ver el año</button></div></div>';
+  }
+  function conectarMalla(leer) {
+    function elegir() {
+      var sem = Number($("#pSem").value), ses = $("#pSes").value.split("-").map(Number); if (!sem) return;
+      var id = "plan|" + V.grupo + "|" + V.fecha;
+      if (S.reg[id]) {
+        if (!confirm("¿Cambiar el plan de hoy por el de la semana " + sem + ", sesión " + ses.join(" y ") + ", de la malla? Lo que escribiste en este plan se reemplaza.")) { pintar(); return; }
+        var q = planMalla(V.grupo, V.fecha, sem, ses), viejo = S.reg[id].d; q.publicado = viejo.publicado; q.cierre = viejo.cierre; poner(id, "plan", q); aviso("Plan de la semana " + sem + " ✔");
+      } else FIJO[V.grupo + "|" + V.fecha] = { sem: sem, ses: ses };
+      pintar();
+    }
+    var a = $("#pSem"), b = $("#pSes"); if (a) a.onchange = elegir; if (b) b.onchange = elegir;
+    var m = $("#pMalla"); if (m) m.onclick = function () {
+      var sem = Number($("#pSem").value), ses = $("#pSes").value.split("-").map(Number); if (!sem) { aviso("Elige primero la semana."); return; }
+      var id = "plan|" + V.grupo + "|" + V.fecha;
+      if (S.reg[id] && !confirm("Esto reemplaza lo que escribiste en el plan de hoy por el de la malla. ¿Seguir?")) return;
+      var q = planMalla(V.grupo, V.fecha, sem, ses), viejo = S.reg[id] ? S.reg[id].d : {}; q.publicado = !!viejo.publicado; q.cierre = viejo.cierre || "";
+      poner(id, "plan", q); aviso("Plan lleno con la malla ✔"); pintar();
+    };
+    var y = $("#pAno"); if (y) y.onclick = function () { V.tab = "ano"; pintar(); };
+  }
+
+  /* =================================================================
+     🗓️ MI AÑO: todo el plan anual en orden, semana por semana
+     ================================================================= */
+  function vAno() {
+    if (!PL) { $("#panel").innerHTML = '<div class="card"><p>No se pudo cargar el plan anual.</p></div>'; return; }
+    var g = gradoDe(V.grupo), G = PL.grado(g);
+    if (!G) { $("#panel").innerHTML = '<div class="card"><h2>🗓️ Mi año</h2><p class="nota">El plan anual es de Filosofía 10.º y 11.º. Elige un grupo de 10 u 11 arriba.</p></div>'; return; }
+    var cal = PL.calendarioListo(S.ajustes), act = semanaDe(V.grupo, hoyISO()), actN = act && act.fuente === "calendario" ? act.n : 0;
+    var dadas = {}; regs("plan", function (d) { return d.grupo === V.grupo && d.semana; }).forEach(function (r) { dadas[r.d.semana] = (dadas[r.d.semana] || 0) + 1; });
+    var tareas = regs("tarea", function (d) { return d.grupo === V.grupo && d.entrega; });
+    var html = '<div class="card"><div class="fila" style="justify-content:space-between"><h2 style="margin:0">🗓️ Mi año con ' + esc(V.grupo) + '</h2><span class="nota">' + esc(G.titulo) + '</span></div>' +
+      (cal ? '<p class="nota">Las fechas salen de los periodos y las semanas sin clase que pusiste en ⚙️ Ajustes.</p>' : '<div class="alerta">📌 Fechas por confirmar. Cuando la Secretaría de Educación del Atlántico publique el calendario escolar 2027, pon en ⚙️ Ajustes las fechas de cada periodo y las semanas sin clase: cada semana tendrá su fecha y el plan del día saldrá solo.</div>') +
+      '<p class="nota">Fuente: ' + esc(PL.fuente) + '. Las actividades de cada momento y los retos de lectura son una propuesta para ajustar.</p></div>';
+    G.periodos.forEach(function (per) {
+      html += '<div class="card periodo"><h2>Periodo ' + per.n + ' · ' + esc(per.titulo) + '</h2><p class="nota">❓ ' + esc(per.pregunta) + ' · semanas ' + per.desde + '-' + per.hasta + '</p>' +
+        '<a class="btn s b" target="_blank" rel="noopener" href="plan-clase.html?g=' + g + '&p=' + per.n + '">🖨️ Planes de clase del periodo</a><ol class="semanas">';
+      for (var w = per.desde; w <= per.hasta; w++) {
+        var u = PL.unidad(g, w), lun = cal ? PL.lunesDeSemana(w, S.ajustes, g) : "", primera = u && u.s[0] === w;
+        var tw = lun ? tareas.filter(function (t) { return t.d.entrega >= lun && t.d.entrega <= hoyISO(new Date(new Date(lun + "T12:00").getTime() + 6 * 864e5)); }) : [];
+        html += (primera ? '<li class="unidad"><b>Unidad ' + u.u + ': ' + esc(u.titulo) + '</b>' + (u.app ? ' <span class="chip">📱 ' + esc(u.app) + '</span>' : "") + (u.casilla ? ' <span class="chip N">' + esc(u.casilla) + '</span>' : "") + '<br><span class="nota">' + esc(u.pregunta) + ' · Evidencia: ' + esc(u.evidencia) + '</span> <a target="_blank" rel="noopener" href="plan-clase.html?g=' + g + '&u=' + u.u + '">🖨️ plan</a></li>' : "") +
+          '<li class="sem' + (w === actN ? " ahora" : "") + '" data-sem="' + w + '"><div class="fila" style="justify-content:space-between"><b>Semana ' + w + (lun ? ' · <span class="nota">' + esc(fechaLarga(lun)) + '</span>' : "") + '</b>' +
+          (w === actN ? '<span class="chip P">Esta semana</span>' : dadas[w] ? '<span class="chip">✔ ' + dadas[w] + ' plan' + (dadas[w] > 1 ? "es" : "") + '</span>' : "") + '</div>' +
+          '<div>' + esc(u ? u.focos[w] || "" : "") + '</div>' + (u && u.retos[w] ? '<div class="nota">📖 ' + esc(u.retos[w]) + '</div>' : "") +
+          tw.map(function (t) { return '<div class="nota">✅ Entrega: ' + esc(t.d.titulo) + ' (' + esc(fechaLarga(t.d.entrega)) + ')</div>'; }).join("") +
+          '<button class="btn s" data-usar="' + w + '">📚 Usar en la clase de hoy</button></li>';
+      }
+      html += '</ol></div>';
+    });
+    $("#panel").innerHTML = html;
+    $("#panel").onclick = function (e) {
+      var b = e.target.closest("[data-usar]"); if (!b) return;
+      var sem = Number(b.dataset.usar), id = "plan|" + V.grupo + "|" + V.fecha, ses = sesionesDe(V.grupo, V.fecha, V.bloque);
+      if (S.reg[id]) { if (!confirm("Ya tienes un plan para el " + fechaLarga(V.fecha) + ". ¿Cambiarlo por el de la semana " + sem + "?")) return; var q = planMalla(V.grupo, V.fecha, sem, ses), v = S.reg[id].d; q.publicado = v.publicado; q.cierre = v.cierre; poner(id, "plan", q); }
+      else FIJO[V.grupo + "|" + V.fecha] = { sem: sem, ses: ses };
+      V.tab = "hoy"; pintar(); window.scrollTo(0, 0);
+    };
+    var ya = $(".sem.ahora"); if (ya && ya.scrollIntoView) ya.scrollIntoView({ block: "center" });
   }
   function vHoy() {
     var p = planActual(), pers = recursosDe(V.grupo), sel = {}; (p.recursos || []).forEach(function (r) { sel[r.nombre] = 1; });
     var anterior = regs("plan", function (d) { return d.grupo === V.grupo && d.fecha < V.fecha; }).sort(function (a, b) { return a.d.fecha < b.d.fecha ? 1 : -1; })[0];
-    $("#panel").innerHTML = '<div class="grid2"><form class="card" id="fPlan"><div class="fila" style="justify-content:space-between"><h2>📚 Clase de ' + esc(V.grupo) + '</h2><input class="t" type="date" id="pFecha" value="' + V.fecha + '" style="width:auto;min-height:40px"></div>' +
+    $("#panel").innerHTML = '<div class="grid2"><form class="card" id="fPlan"><div class="fila" style="justify-content:space-between"><h2>📚 Clase de ' + esc(V.grupo) + '</h2><input class="t" type="date" id="pFecha" value="' + V.fecha + '" style="width:auto;min-height:40px"></div>' + cajaMalla(p) +
       (anterior && !p.tema ? '<div class="alerta">La clase anterior fue el ' + esc(fechaLarga(anterior.d.fecha)) + ': «' + esc(anterior.d.tema || "sin tema") + '». <a href="#" id="copiarAnt">Partir de ese plan</a></div>' : "") +
       '<label class="campo">Periodo</label><select class="t" id="pPer">' + [1, 2, 3, 4].map(function (n) { return '<option' + (Number(p.periodo) === n ? " selected" : "") + '>' + n + '</option>'; }).join("") + '</select>' +
       '<label class="campo" for="pTema">Tema</label><input class="t" id="pTema" value="' + esc(p.tema) + '" placeholder="Ej.: Heráclito y el cambio">' +
@@ -422,7 +543,7 @@
       '<label class="rec" style="margin-top:12px"><input type="checkbox" id="pPub"' + (p.publicado ? " checked" : "") + '><span><b>Mostrar «Hoy en clase» a ' + esc(V.grupo) + ' en el aula</b><br><span class="nota">Verán el tema, la pregunta y los recursos solo durante este día.</span></span></label>' +
       '<div class="fila fin" style="margin-top:12px"><button type="button" class="btn c" id="pProy">📽️ Proyectar</button><button class="btn v">💾 Guardar plan</button></div></form>' +
       '<div><div class="card"><h2>📝 Cierre y bitácora</h2><p class="nota">Al terminar: qué se logró, qué faltó, qué ajustar. Queda en tu bitácora (sirve como evidencia para tu evaluación de desempeño).</p><textarea class="t" id="pCierre" placeholder="Ej.: Se logró el propósito con 28 de 32. Faltó el cierre; retomar el jueves.">' + esc(p.cierre) + '</textarea><div class="fila fin" style="margin-top:8px"><button class="btn s" id="gCierre">Guardar cierre</button></div></div>' +
-      '<div class="card blanca"><h2>🧭 Una clase en tres momentos</h2><p class="nota"><b>Inicio:</b> pregunta que despierte el asombro. <b>Desarrollo:</b> app o lectura con un reto. <b>Cierre:</b> cada uno escribe en una línea qué aprendió (sirve como evidencia de proceso, Decreto 1290 y tu SIEE).</p></div></div></div>';
+      '<div class="card blanca"><h2>🧭 Los cuatro momentos del formato institucional</h2><p class="nota"><b>Exploración</b> 20 min · <b>Estructuración</b> 50 · <b>Práctica o transferencia</b> 60, con el Reto de lectura de 20 · <b>Evaluación</b> 20. Se reparten en las 3 sesiones de la semana y dejan 15 min de margen. El cierre escrito de cada clase sirve como evidencia de proceso (Decreto 1290 y tu SIEE).</p></div></div></div>';
     function leer() {
       var q = planActual();
       q.fecha = V.fecha; q.periodo = Number($("#pPer").value); q.tema = $("#pTema").value.trim(); q.proposito = $("#pProp").value.trim(); q.pregunta = $("#pPreg").value.trim();
@@ -433,9 +554,13 @@
       if (en && /^https:\/\//.test(eu)) q.recursos.push({ nombre: en, url: eu, extra: true });
       else if (en || eu) aviso("El enlace debe empezar por https://");
       q.publicado = $("#pPub").checked; q.cierre = $("#pCierre").value.trim();
+      var sv = $("#pSem"), ss = $("#pSes"); if (sv && sv.value) { q.semana = Number(sv.value); q.sesiones = ss.value.split("-").map(Number); var u = PL && PL.unidad(gradoDe(V.grupo), q.semana); if (u) q.unidad = u.u; }
+      if (q.malla) { var m = PL && q.semana ? PL.planDelDia(V.grupo, q.semana, q.sesiones) : null; q.malla = !!m && m.tema === q.tema && m.proposito === q.proposito && m.pregunta === q.pregunta && JSON.stringify(m.momentos.map(function (x) { return [x.nombre, x.min, x.texto]; })) === JSON.stringify(q.momentos.map(function (x) { return [x.nombre, x.min, x.texto]; })); }
+      delete q.fuenteSemana;
       return q;
     }
     $("#pFecha").onchange = function (e) { V.fecha = e.target.value || hoyISO(); pintar(); };
+    conectarMalla();
     $("#sugerir").onclick = function () { $("#pPreg").value = preguntaAzar(V.grupo, Number($("#pPer").value)); };
     var ca = $("#copiarAnt"); if (ca) ca.onclick = function (e) { e.preventDefault(); var q = JSON.parse(JSON.stringify(anterior.d)); q.fecha = V.fecha; q.publicado = false; q.cierre = ""; poner("plan|" + V.grupo + "|" + V.fecha, "plan", q); pintar(); };
     $("#fPlan").addEventListener("submit", function (e) { e.preventDefault(); poner("plan|" + V.grupo + "|" + V.fecha, "plan", leer()); aviso("Plan guardado ✔" + ($("#pPub").checked ? " · " + V.grupo + " lo verá en el aula" : "")); pintar(); });
@@ -446,6 +571,13 @@
   /* =================================================================
      ✅ TAREAS Y REVISIÓN
      ================================================================= */
+  function sugerenciaTarea() {
+    if (!PL || !V.grupo) return "";
+    var sem = (semanaDe(V.grupo, V.fecha) || {}).n, u = sem ? PL.unidad(gradoDe(V.grupo), sem) : null; if (!u) return "";
+    var x = u.app ? { titulo: "App " + u.app + ": completar las estaciones", ins: "Desarrolla la app " + u.app + " en el celular hasta superar todas sus estaciones. Es la nota de la " + (u.casilla || "casilla académica") + " en Ángela 1290.", app: u.app }
+      : { titulo: u.evidencia, ins: "Evidencia de la semana " + sem + ": " + u.desempeno + ".", app: "" };
+    return '<div class="alerta">💡 Según la malla (semana ' + sem + '): <b>' + esc(x.titulo) + '</b> <button type="button" class="btn s" id="tSug" data-s="' + esc(JSON.stringify(x)) + '">Usar</button></div>';
+  }
   function vTareas() {
     if (V.tarea && S.reg[V.tarea]) return vRevisar(S.reg[V.tarea]);
     var ts = regs("tarea", function (d) { return d.grupo === V.grupo; }).sort(function (a, b) { return (b.d.entrega || "") < (a.d.entrega || "") ? -1 : 1; }), L = lista(V.grupo);
@@ -458,13 +590,17 @@
         '<div class="barra"><i style="width:' + (L.length ? Math.round(rev / L.length * 100) : 0) + '%"></i></div><p class="nota">' + rev + ' de ' + L.length + ' revisadas · ' + entregaron + ' entregaron</p>' +
         '<div class="fila"><button class="btn v" data-rev="' + esc(t.id) + '">✔ Revisar</button><button class="btn b s" data-edit="' + esc(t.id) + '">Editar</button></div></div>';
     }).join("") : '<div class="card"><h2>✅ Tareas de ' + esc(V.grupo) + '</h2><p class="nota">Aún no hay tareas. Crea la primera a la derecha.</p></div>') + '</div>' +
-      '<form class="card" id="fTarea"><h2>➕ Nueva tarea</h2><input type="hidden" id="tId"><label class="campo" for="tTit">Título</label><input class="t" id="tTit" required maxlength="120" placeholder="Ej.: Misión 3 de ARJÉ">' +
+      '<form class="card" id="fTarea"><h2>➕ Nueva tarea</h2><input type="hidden" id="tId">' + sugerenciaTarea() + '<label class="campo" for="tTit">Título</label><input class="t" id="tTit" required maxlength="120" placeholder="Ej.: Misión 3 de ARJÉ">' +
       '<label class="campo" for="tIns">Instrucciones</label><textarea class="t" id="tIns" placeholder="Qué deben hacer, cómo y dónde lo entregan"></textarea>' +
       '<label class="campo" for="tEnt">Fecha de entrega</label><input class="t" type="date" id="tEnt">' +
       '<label class="campo" for="tEnl">App o enlace (opcional)</label><select class="t" id="tEnlS"><option value="">— Ninguno —</option>' + opts.map(function (r) { return '<option value="' + esc(r.url) + '">' + esc(r.nombre) + '</option>'; }).join("") + '<option value="otro">Otro enlace…</option></select><input class="t oculto" id="tEnl" placeholder="https://…" style="margin-top:6px">' +
       '<label class="rec" style="margin-top:10px"><input type="checkbox" id="tPub" checked><span><b>Mostrarla a ' + esc(V.grupo) + ' en el aula</b></span></label>' +
       '<div class="fila fin" style="margin-top:10px"><button type="button" class="btn b oculto" id="tBorrar">Borrar</button><button class="btn v">Guardar tarea</button></div></form></div>';
     $("#tEnlS").onchange = function (e) { $("#tEnl").classList.toggle("oculto", e.target.value !== "otro"); };
+    var su = $("#tSug"); if (su) su.onclick = function () {
+      var x = JSON.parse(su.dataset.s); $("#tTit").value = x.titulo; $("#tIns").value = x.ins;
+      var op = $$("#tEnlS option").filter(function (o) { return norm(o.textContent) === norm(x.app); })[0]; if (op) $("#tEnlS").value = op.value;
+    };
     $("#panel").onclick = function (e) {
       var r = e.target.closest("[data-rev]"), ed = e.target.closest("[data-edit]");
       if (r) { V.tarea = r.dataset.rev; pintar(); window.scrollTo(0, 0); }
@@ -758,10 +894,11 @@
      ⚙️ AJUSTES: horario, periodos, enlaces, datos
      ================================================================= */
   function ajustes() {
-    var a = S.ajustes, hor = (a.horario || []).slice(), per = (a.periodos || []).length ? a.periodos.slice() : [{ n: 1, desde: "", hasta: "" }, { n: 2, desde: "", hasta: "" }, { n: 3, desde: "", hasta: "" }];
+    var a = S.ajustes, rec = (a.recesos || []).slice(), hor = (a.horario || []).slice(), per = (a.periodos || []).length ? a.periodos.slice() : [{ n: 1, desde: "", hasta: "" }, { n: 2, desde: "", hasta: "" }, { n: 3, desde: "", hasta: "" }];
     hoja('<button class="btn b s cerrar" data-cerrar>✕</button><h2>⚙️ Ajustes del modo clase</h2>' +
       '<h3>🗓️ Mi horario</h3><p class="nota">Con tu horario, el modo clase abre solo el grupo de cada hora.</p><div id="hor"></div><button class="btn s" id="addH">+ Agregar clase</button>' +
       '<h3>📅 Fechas de los periodos</h3><p class="nota">Según el calendario de tu colegio. Sirven para contar inasistencias y para el resumen.</p>' + per.map(function (p, i) { return '<div class="fila" style="margin-bottom:6px"><b>P' + p.n + '</b><input class="t" type="date" data-pd="' + i + '" value="' + esc(p.desde) + '" style="width:auto"> a <input class="t" type="date" data-ph="' + i + '" value="' + esc(p.hasta) + '" style="width:auto"></div>'; }).join("") +
+      '<h3>🏖️ Semanas sin clase</h3><p class="nota">Recesos y semanas institucionales sin clase. Con ellas y las fechas de los periodos, cada semana del plan anual tiene su fecha. Pon solo las fechas del calendario 2027 que publique la Secretaría de Educación del Atlántico.</p><div id="rec"></div><button class="btn s" id="addR">+ Agregar semanas sin clase</button>' +
       '<h3>📄 App de actas de convivencia</h3><input class="t" id="ajActas" value="' + esc(a.actas || "") + '" placeholder="https://…">' +
       '<div class="fila fin" style="margin-top:12px"><button class="btn v" id="ajGuardar">Guardar ajustes</button></div>' +
       '<h3>☁️ Tu hoja de Google</h3><p class="nota">' + (!clave() ? "Por ahora todo queda en este celular. Para copiarlo en tu hoja, entra una vez como profe en el aula (Soy docente)." : S.servidor === "viejo" ? "Tu hoja aún no tiene el modo clase. Todo queda en este celular hasta que actualices el archivo Aula.gs (pasos en tu guía)." : "Lo que haces aquí se guarda también en tu hoja, en las pestañas «Clase – …».") + (S.ultimaSync ? " Última vez: " + esc(new Date(S.ultimaSync).toLocaleString("es-CO")) + "." : "") + '</p><div class="fila"><button class="btn s c" id="ajSync">🔄 Sincronizar ahora</button></div>' +
@@ -770,6 +907,11 @@
       $("#hor").innerHTML = hor.map(function (h, i) { return '<div class="fila" style="margin-bottom:6px"><select class="t" data-hd="' + i + '" style="width:auto">' + [1, 2, 3, 4, 5, 6].map(function (d) { return '<option value="' + d + '"' + (Number(h.dia) === d ? " selected" : "") + '>' + DIAS[d] + '</option>'; }).join("") + '</select><input class="t" type="time" data-hi="' + i + '" value="' + esc(h.ini) + '" style="width:auto"><input class="t" type="time" data-hf="' + i + '" value="' + esc(h.fin) + '" style="width:auto"><input class="t" data-hg="' + i + '" value="' + esc(h.grupo) + '" placeholder="10B" maxlength="4" style="width:70px;text-transform:uppercase"><input class="t" type="number" min="1" max="4" data-hh="' + i + '" value="' + esc(h.horas || 1) + '" title="horas" style="width:60px"><button class="btn s b" data-hx="' + i + '">✕</button></div>'; }).join("") || '<p class="nota">Sin clases todavía.</p>';
     }
     function leerH() { hor = hor.map(function (h, i) { return { dia: Number($('[data-hd="' + i + '"]').value), ini: $('[data-hi="' + i + '"]').value, fin: $('[data-hf="' + i + '"]').value, grupo: $('[data-hg="' + i + '"]').value.toUpperCase().replace(/[^0-9A-Z]/g, ""), horas: Number($('[data-hh="' + i + '"]').value) || 1 }; }); }
+    function pintarR() { $("#rec").innerHTML = rec.map(function (r, i) { return '<div class="fila" style="margin-bottom:6px"><input class="t" data-rn="' + i + '" value="' + esc(r.nombre || "") + '" placeholder="Ej.: Semana Santa" style="flex:1;min-width:120px"><input class="t" type="date" data-rd="' + i + '" value="' + esc(r.desde) + '" style="width:auto"> a <input class="t" type="date" data-rh="' + i + '" value="' + esc(r.hasta) + '" style="width:auto"><button class="btn s b" data-rx="' + i + '" aria-label="Quitar">✕</button></div>'; }).join(""); }
+    function leerR() { rec = rec.map(function (r, i) { return { nombre: $('[data-rn="' + i + '"]').value.trim().slice(0, 60), desde: $('[data-rd="' + i + '"]').value, hasta: $('[data-rh="' + i + '"]').value }; }); }
+    pintarR();
+    $("#addR").onclick = function () { leerR(); rec.push({ nombre: "", desde: "", hasta: "" }); pintarR(); };
+    $("#rec").addEventListener("click", function (e) { var x = e.target.closest("[data-rx]"); if (x) { leerR(); rec.splice(Number(x.dataset.rx), 1); pintarR(); } });
     pintarH();
     $("#addH").onclick = function () { leerH(); hor.push({ dia: new Date().getDay() || 1, ini: "07:00", fin: "08:00", grupo: V.grupo, horas: 1 }); pintarH(); };
     $("#hor").addEventListener("click", function (e) { var x = e.target.closest("[data-hx]"); if (x) { leerH(); hor.splice(Number(x.dataset.hx), 1); pintarH(); } });
@@ -779,7 +921,11 @@
       if (malos.length) { aviso("Revisa el horario: cada clase necesita grupo (ej. 10B) y una hora final mayor que la inicial."); return; }
       per = per.map(function (p, i) { return { n: p.n, desde: $('[data-pd="' + i + '"]').value, hasta: $('[data-ph="' + i + '"]').value }; });
       var actas = $("#ajActas").value.trim(); if (actas && !/^https:\/\//.test(actas)) { aviso("El enlace de actas debe empezar por https://"); return; }
-      S.ajustes = { horario: hor, periodos: per, actas: actas, grupoInicial: S.ajustes.grupoInicial || "" };
+      leerR(); rec = rec.filter(function (r) { return r.desde || r.hasta; });
+      if (rec.some(function (r) { return !r.desde || !r.hasta || r.hasta < r.desde; })) { aviso("Revisa las semanas sin clase: cada una necesita fecha de inicio y de fin."); return; }
+      var pm = per.filter(function (p) { return (p.desde && !p.hasta) || (!p.desde && p.hasta) || (p.desde && p.hasta < p.desde); });
+      if (pm.length) { aviso("Revisa las fechas del periodo " + pm[0].n + "."); return; }
+      S.ajustes = { horario: hor, periodos: per, recesos: rec, actas: actas, grupoInicial: S.ajustes.grupoInicial || "" };
       poner("ajus|1", "ajus", S.ajustes); cerrarHoja(); aviso("Ajustes guardados ✔"); pintar();
     };
     $("#ajSync").onclick = function () { aviso("Sincronizando…"); sincronizar().then(traer).then(function () { pintar(); aviso("Listo ✔"); }); };
