@@ -14,9 +14,21 @@
  *      "Aula – Aperturas"       → qué se abre y desde cuándo (curso, periodo, app, grupo, se abre).
  *      "Aula – Avisos"          → avisos que el aula muestra a cada curso.
  *      "Aula – Configuración"   → si las cuentas nuevas necesitan aprobación del profe.
+ *
+ * VERSIÓN 7 (21/12/2026) · MODO CLASE del profe (página aula/clase/, solo con la clave del profe):
+ *      "Clase – Listas"         → listas de cada grupo (cargadas de la planilla de Angela o escritas a mano).
+ *      "Clase – Asistencia"     → una fila por cada llamada a lista (presentes, ausentes, tarde, excusa).
+ *      "Clase – Plan del día"   → tema, propósito, pregunta y recursos de cada clase (y la bitácora de cierre).
+ *      "Clase – Tareas"         → tareas de cada grupo; las publicadas las ve el estudiante en el aula.
+ *      "Clase – Entregas"       → revisión de cada tarea por estudiante (entregó, nota, comentario).
+ *      "Clase – Participación"  → puntos de participación (apoyo para la nota actitudinal).
+ *      "Clase – Convivencia"    → anotaciones rápidas de convivencia (las actas formales van en la app de actas).
+ *      "Clase – Ajustes"        → horario, fechas de periodos y enlaces del modo clase.
+ * La última columna de cada pestaña "Clase – …" es técnica (está oculta): no la borre.
+ * Estas pestañas tienen datos de menores de edad: no comparta la hoja (Ley 1581 de 2012).
  */
 
-const AULA_VERSION = 6;
+const AULA_VERSION = 7;
 const AULA_EST = 'Aula – Estudiantes', AULA_AV = 'Aula – Avance', AULA_AP = 'Aula – Aperturas',
   AULA_AVI = 'Aula – Avisos', AULA_CONF = 'Aula – Configuración';
 const ENC_AULA_EST = ['usuario', 'nombres y apellidos', 'grado', 'grupo', 'código', 'apodo', 'estado',
@@ -34,6 +46,7 @@ function aula_(d) {
     if (a === 'aula_registro') return aulaRegistro_(d);
     if (a === 'aula_entrar') return aulaEntrar_(d);
     if (a === 'aula_sesion') return aulaSesion_(d);
+    if (a === 'aula_clase_estado' || a === 'aula_clase_sync') return clase_(d);
     return json_({ ok: false, error: 'Acción desconocida.' });
   } catch (err) {
     return json_({ ok: false, error: 'El aula tuvo un problema. Intenta de nuevo en un momento.' });
@@ -115,7 +128,8 @@ function aulaConfig_() {
   const avisos = leer(hAv, 5).filter(r => String(r[2]).trim() || String(r[3]).trim()).map(r => ({
     desde: aulaFecha_(r[0]), curso: String(r[1]).trim().toLowerCase(), titulo: String(r[2]).trim().slice(0, 120),
     texto: String(r[3]).trim().slice(0, 600), fecha: aulaFecha_(r[4]) }));
-  const out = { aperturas: aperturas, avisos: avisos, aprobar: aulaConfSi_(2), leido: new Date().toISOString() };
+  const pub = clasePublico_();
+  const out = { aperturas: aperturas, avisos: avisos, aprobar: aulaConfSi_(2), hoy: pub.hoy, tareas: pub.tareas, leido: new Date().toISOString() };
   cache.put('aula_conf', JSON.stringify(out), 120);
   return out;
 }
@@ -209,4 +223,135 @@ function aulaGuardarAvance_(p, apps) {
     if (r) h.getRange(r.fila, 1, 1, fila.length).setValues([fila]);
     else h.appendRow(fila);
   } finally { lock.releaseLock(); }
+}
+
+
+/* ============================================================================
+ * MODO CLASE (versión 7). Todo pide la clave del profe (CLAVE_MASTER de Code.gs).
+ * El celular del profe guarda primero en su memoria (sirve sin internet) y luego
+ * manda aquí los cambios. Cada registro tiene un id; si llega otra vez, se reemplaza.
+ * ========================================================================== */
+const CLASE_TIPOS = {
+  est:   { hoja: 'Clase – Listas', enc: ['grupo', 'N.º', 'matrícula', 'nombres y apellidos', 'usuario del aula', 'fuente'],
+           fila: d => [d.grupo, d.no, d.mat, d.nombre, d.usuario, d.fuente] },
+  asis:  { hoja: 'Clase – Asistencia', enc: ['fecha', 'grupo', 'bloque', 'horas', 'presentes', 'ausentes', 'llegaron tarde', 'ausentes con excusa', 'observaciones'],
+           fila: d => [d.fecha, d.grupo, d.bloque, d.horas, d.nP, (d.ausentes || []).join(', '), (d.tarde || []).join(', '), (d.excusa || []).join(', '), d.obs] },
+  plan:  { hoja: 'Clase – Plan del día', enc: ['fecha', 'grupo', 'periodo', 'tema', 'propósito', 'pregunta', 'momentos', 'recursos', 'publicado para estudiantes', 'cierre / bitácora'],
+           fila: d => [d.fecha, d.grupo, d.periodo, d.tema, d.proposito, d.pregunta, (d.momentos || []).map(m => m.nombre + ' (' + m.min + ' min): ' + m.texto).join(' | '),
+             (d.recursos || []).map(r => r.nombre).join(', '), d.publicado ? 'SÍ' : 'NO', d.cierre] },
+  tarea: { hoja: 'Clase – Tareas', enc: ['grupo', 'título', 'instrucciones', 'fecha de entrega', 'enlace', 'publicada para estudiantes', 'creada'],
+           fila: d => [d.grupo, d.titulo, d.instrucciones, d.entrega, d.enlace, d.publicada ? 'SÍ' : 'NO', d.creada] },
+  ent:   { hoja: 'Clase – Entregas', enc: ['grupo', 'tarea', 'estudiante', 'estado', 'nota', 'comentario', 'revisada'],
+           fila: d => [d.grupo, d.tarea, d.nombre, d.estado, d.nota, d.comentario, d.fecha] },
+  part:  { hoja: 'Clase – Participación', enc: ['fecha', 'grupo', 'estudiante', 'puntos', 'motivo'],
+           fila: d => [d.fecha, d.grupo, d.nombre, d.puntos, d.motivo] },
+  conv:  { hoja: 'Clase – Convivencia', enc: ['fecha', 'hora', 'grupo', 'estudiante', 'tipo', 'qué pasó', 'qué se hizo', 'necesita acta', 'acta hecha'],
+           fila: d => [d.fecha, d.hora, d.grupo, d.nombre, d.tipo, d.descripcion, d.accion, d.acta ? 'SÍ' : 'NO', d.actaHecha ? 'SÍ' : 'NO'] },
+  ajus:  { hoja: 'Clase – Ajustes', enc: ['ajuste', 'resumen'],
+           fila: d => ['ajustes del modo clase', 'Horario: ' + (d.horario || []).length + ' bloques · periodos: ' + (d.periodos || []).length] }
+};
+
+function clase_(d) {
+  const cache = CacheService.getScriptCache(), kf = 'clasef';
+  if ((Number(cache.get(kf)) || 0) >= 8) return aulaError_('Muchos intentos con clave equivocada. Espera 15 minutos.');
+  if (String(d.clave || '') !== CLAVE_MASTER) {
+    cache.put(kf, String((Number(cache.get(kf)) || 0) + 1), 900);
+    Utilities.sleep(600);
+    return json_({ ok: false, clave: false, error: 'Clave del profe incorrecta.' });
+  }
+  if (d.accion === 'aula_clase_estado') return json_(claseEstado_());
+  return json_(claseSync_(d.cambios));
+}
+
+function claseHoja_(t) {
+  const T = CLASE_TIPOS[t], nueva = !libro_().getSheetByName(T.hoja);
+  const h = hoja_(T.hoja, T.enc.concat(['id (no tocar)', 'datos (no tocar)']));
+  if (nueva) { h.hideColumns(T.enc.length + 1, 2); h.getRange(1, 1, 1000, T.enc.length).setNumberFormat('@'); }
+  return h;
+}
+function claseFilas_(h, n) { return h.getLastRow() < 2 ? [] : h.getRange(2, 1, h.getLastRow() - 1, n).getValues(); }
+function claseTexto_(v) {
+  if (v === null || v === undefined) return '';
+  if (typeof v === 'number') return isFinite(v) ? v : '';
+  return limpiar_(String(v).slice(0, 2000));
+}
+
+function claseSync_(cambios) {
+  if (!Array.isArray(cambios)) return { ok: false, error: 'No llegaron cambios.' };
+  if (cambios.length > 400) return { ok: false, error: 'Demasiados cambios de una vez.' };
+  const lock = LockService.getScriptLock(); lock.waitLock(28000);
+  let guardados = 0; const rechazados = [];
+  try {
+    const porTipo = {};
+    cambios.forEach(c => {
+      const id = String((c && c.id) || ''), t = String((c && c.tipo) || '');
+      if (!CLASE_TIPOS[t] || !/^[A-Za-z0-9|_.:\-]{3,120}$/.test(id)) { rechazados.push(id); return; }
+      const json = c.borrado ? '' : JSON.stringify(c.datos || {});
+      if (json.length > 45000) { rechazados.push(id); return; }
+      (porTipo[t] = porTipo[t] || []).push({ id: id, datos: c.datos || {}, borrado: !!c.borrado, json: json });
+    });
+    Object.keys(porTipo).forEach(t => {
+      const T = CLASE_TIPOS[t], h = claseHoja_(t), n = T.enc.length, idCol = n + 1;
+      const ids = claseFilas_(h, idCol).map(r => String(r[n]));
+      const borrar = [];
+      porTipo[t].forEach(c => {
+        const i = ids.indexOf(c.id);
+        if (c.borrado) { if (i >= 0) borrar.push(i + 2); guardados++; return; }
+        const fila = T.fila(c.datos).map(claseTexto_).concat([c.id, c.json]);
+        if (i >= 0) h.getRange(i + 2, 1, 1, fila.length).setValues([fila]);
+        else { h.appendRow(fila); ids.push(c.id); }
+        guardados++;
+      });
+      borrar.sort((a, b) => b - a).forEach(f => h.deleteRow(f));
+    });
+  } finally { lock.releaseLock(); }
+  CacheService.getScriptCache().remove('aula_conf');
+  return { ok: true, version: AULA_VERSION, guardados: guardados, rechazados: rechazados };
+}
+
+function claseEstado_() {
+  const registros = [];
+  Object.keys(CLASE_TIPOS).forEach(t => {
+    const T = CLASE_TIPOS[t], sh = libro_().getSheetByName(T.hoja);
+    if (!sh) return;
+    claseFilas_(sh, T.enc.length + 2).forEach(r => {
+      const id = String(r[T.enc.length]), j = String(r[T.enc.length + 1]);
+      if (!id || !j) return;
+      try { registros.push({ id: id, tipo: t, datos: JSON.parse(j) }); } catch (e) { }
+    });
+  });
+  const cuentas = [], hE = libro_().getSheetByName(AULA_EST);
+  if (hE) claseFilas_(hE, 7).forEach(r => { if (String(r[0]).trim()) cuentas.push({ usuario: String(r[0]), nombre: String(r[1]), grado: String(r[2]), grupo: String(r[3]).toUpperCase(), estado: String(r[6]) }); });
+  const avance = [], hA = libro_().getSheetByName(AULA_AV);
+  if (hA && hA.getLastRow() > 1) {
+    const enc = hA.getRange(1, 1, 1, hA.getLastColumn()).getValues()[0].map(String);
+    hA.getRange(2, 1, hA.getLastRow() - 1, enc.length).getValues().forEach(r => {
+      const apps = {}; for (let i = 10; i < enc.length; i++) if (String(r[i])) apps[enc[i]] = String(r[i]);
+      avance.push({ usuario: String(r[0]), nombre: String(r[1]), grupo: String(r[3]).toUpperCase(), xp: Number(r[5]) || 0, estaciones: Number(r[6]) || 0, apps: apps });
+    });
+  }
+  return { ok: true, version: AULA_VERSION, registros: registros, cuentas: cuentas, avance: avance, leido: new Date().toISOString() };
+}
+
+/** Lo que el aula muestra a los estudiantes: el plan de hoy y las tareas publicadas (sin datos personales). */
+function clasePublico_() {
+  const out = { hoy: [], tareas: [] };
+  try {
+    const hoy = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+    [['plan', 'hoy'], ['tarea', 'tareas']].forEach(par => {
+      const T = CLASE_TIPOS[par[0]], sh = libro_().getSheetByName(T.hoja);
+      if (!sh) return;
+      claseFilas_(sh, T.enc.length + 2).forEach(r => {
+        let d; try { d = JSON.parse(String(r[T.enc.length + 1])); } catch (e) { return; }
+        if (!d) return;
+        if (par[0] === 'plan' && d.publicado && d.fecha === hoy)
+          out.hoy.push({ grupo: String(d.grupo || ''), fecha: d.fecha, tema: String(d.tema || '').slice(0, 160), proposito: String(d.proposito || '').slice(0, 400),
+            pregunta: String(d.pregunta || '').slice(0, 400), recursos: (d.recursos || []).slice(0, 12).map(x => ({ nombre: String(x.nombre || '').slice(0, 80), url: /^https:\/\//.test(x.url || '') ? String(x.url) : '' })) });
+        if (par[0] === 'tarea' && d.publicada && (!d.entrega || d.entrega >= hoy))
+          out.tareas.push({ grupo: String(d.grupo || ''), titulo: String(d.titulo || '').slice(0, 160), instrucciones: String(d.instrucciones || '').slice(0, 1200),
+            entrega: String(d.entrega || ''), enlace: /^https:\/\//.test(d.enlace || '') ? String(d.enlace) : '' });
+      });
+    });
+  } catch (e) { }
+  return out;
 }

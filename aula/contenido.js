@@ -10,7 +10,7 @@ const P = "https://jorgevillanueva-sketch.github.io/PRESOCRATICOS/";
 const I = "https://jorgevillanueva-sketch.github.io/ceiba/";
 
 window.AULA = {
-  version: "2027.3",
+  version: "2027.4",
   // Dirección del registro del profe (Apps Script). Es la misma que usan las apps de la serie.
   registro: "https://script.google.com/macros/s/AKfycbztmd3rnNhapeJqKe3Pj_JeeRHqg7rQR3MrSxHpG4IwFG8lpSwZEViNtR2CsylwcTUz4Q/exec",
   // Enlaces de Classroom (se llenan cuando crees las clases). Vacío = no se muestra.
