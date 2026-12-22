@@ -408,15 +408,11 @@
   var PL = window.PLAN2027 || null;
   function lunesISO(iso) { var p = iso.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return hoyISO(d); }
   function semanasEntre(a, b) { var pa = lunesISO(a).split("-"), pb = lunesISO(b).split("-"); return Math.round((new Date(+pb[0], +pb[1] - 1, +pb[2]) - new Date(+pa[0], +pa[1] - 1, +pa[2])) / 6048e5); }
-  /* { n, fuente: "calendario" | "anterior" | "sin" } o null si el calendario dice que no hay clase */
+  /* { n, fuente } o null si ese día no hay clase según el calendario 2027 (Resolución 5140 de 2026) */
   function semanaDe(grupo, fecha) {
     if (!PL || !grupo) return null;
     var n = PL.semanaDe(fecha, S.ajustes, grupo);
-    if (n) return { n: n, fuente: "calendario" };
-    if (PL.calendarioListo(S.ajustes)) return null;
-    var ant = regs("plan", function (d) { return d.grupo === grupo && d.fecha < fecha && d.semana; }).sort(function (a, b) { return a.d.fecha < b.d.fecha ? 1 : -1; })[0];
-    if (ant) return { n: Math.max(1, Math.min(40, Number(ant.d.semana) + semanasEntre(ant.d.fecha, fecha))), fuente: "anterior" };
-    return { n: 1, fuente: "sin" };
+    return n ? { n: n, fuente: PL.calendarioListo(S.ajustes) ? "calendario" : "oficial" } : null;
   }
   /* Qué sesiones de la semana (1, 2, 3) son las de esta clase, según tu horario o según las clases ya planeadas esta semana. */
   function sesionesDe(grupo, fecha, bloque) {
@@ -453,7 +449,7 @@
     if (m) { m.fuenteSemana = sem.fuente; return m; }
     return { grupo: V.grupo, fecha: V.fecha, periodo: periodoDe(V.fecha) || 1, tema: "", proposito: "", pregunta: "", momentos: [{ nombre: "Inicio", min: 10, texto: "" }, { nombre: "Desarrollo", min: 30, texto: "" }, { nombre: "Cierre", min: 10, texto: "" }], recursos: [], publicado: false, cierre: "" };
   }
-  var FUENTE = { calendario: "según las fechas de tu calendario", anterior: "calculada desde tu clase anterior: confírmala", sin: "aún no hay fechas del calendario 2027: elige la semana", mano: "elegida por ti" };
+  var FUENTE = { calendario: "según las fechas de tus periodos y el calendario 2027", oficial: "según el calendario 2027 (Resolución 5140 de 2026)", mano: "elegida por ti" };
   function cajaMalla(p) {
     if (!PL || !V.grupo) return "";
     var g = gradoDe(V.grupo), sem = p.semana || (semanaDe(V.grupo, V.fecha) || {}).n, u = sem ? PL.unidad(g, sem) : null;
@@ -461,7 +457,7 @@
     var ses = p.sesiones || sesionesDe(V.grupo, V.fecha, V.bloque), sesTxt = ses.join("-");
     var opS = ["1", "2", "3", "1-2", "2-3"]; if (opS.indexOf(sesTxt) < 0) opS.push(sesTxt);
     return '<div class="malla"><div class="fila" style="justify-content:space-between"><b>📅 Plan anual 2027</b>' + (p.malla ? '<span class="chip P">Tomado de la malla</span>' : (p.semana ? '<span class="chip">Ajustado por ti</span>' : "")) + '</div>' +
-      (fuera ? '<p class="nota">Según tu calendario, este día no cae en una semana de clase. Puedes elegir la semana a mano.</p>' : "") +
+      (fuera ? '<p class="nota">📌 ' + esc(PL.estadoFecha(V.fecha, S.ajustes).texto) + '. Si vas a preparar una clase, elige la semana a mano.</p>' : "") +
       '<div class="fila"><label class="nota">Semana <select class="t mini" id="pSem">' + (fuera ? '<option value="">—</option>' : "") + Array.apply(null, Array(40)).map(function (x, i) { return '<option' + (sem === i + 1 && !fuera ? " selected" : "") + '>' + (i + 1) + '</option>'; }).join("") + '</select> de 40</label>' +
       '<label class="nota">Sesión <select class="t mini" id="pSes">' + opS.map(function (o) { return '<option' + (o === sesTxt ? " selected" : "") + '>' + o + '</option>'; }).join("") + '</select> de 3</label></div>' +
       (u ? '<p style="margin:6px 0 2px"><b>Unidad ' + u.u + ':</b> ' + esc(u.titulo) + (u.app ? ' · <span class="chip">📱 ' + esc(u.app) + (u.casilla ? " → " + esc(u.casilla) : "") + '</span>' : (u.casilla ? ' · <span class="chip">' + esc(u.casilla) + '</span>' : "")) + '</p>' +
@@ -496,17 +492,18 @@
     if (!PL) { $("#panel").innerHTML = '<div class="card"><p>No se pudo cargar el plan anual.</p></div>'; return; }
     var g = gradoDe(V.grupo), G = PL.grado(g);
     if (!G) { $("#panel").innerHTML = '<div class="card"><h2>🗓️ Mi año</h2><p class="nota">El plan anual es de Filosofía 10.º y 11.º. Elige un grupo de 10 u 11 arriba.</p></div>'; return; }
-    var cal = PL.calendarioListo(S.ajustes), act = semanaDe(V.grupo, hoyISO()), actN = act && act.fuente === "calendario" ? act.n : 0;
+    var cal = PL.calendarioListo(S.ajustes), act = semanaDe(V.grupo, hoyISO()), actN = act ? act.n : 0;
     var dadas = {}; regs("plan", function (d) { return d.grupo === V.grupo && d.semana; }).forEach(function (r) { dadas[r.d.semana] = (dadas[r.d.semana] || 0) + 1; });
     var tareas = regs("tarea", function (d) { return d.grupo === V.grupo && d.entrega; });
     var html = '<div class="card"><div class="fila" style="justify-content:space-between"><h2 style="margin:0">🗓️ Mi año con ' + esc(V.grupo) + '</h2><span class="nota">' + esc(G.titulo) + '</span></div>' +
-      (cal ? '<p class="nota">Las fechas salen de los periodos y las semanas sin clase que pusiste en ⚙️ Ajustes.</p>' : '<div class="alerta">📌 Fechas por confirmar. Cuando la Secretaría de Educación del Atlántico publique el calendario escolar 2027, pon en ⚙️ Ajustes las fechas de cada periodo y las semanas sin clase: cada semana tendrá su fecha y el plan del día saldrá solo.</div>') +
+      '<p class="nota">📅 Fechas del calendario académico 2027 (Resolución 5140 de 2026 de la Secretaría de Educación del Atlántico): 40 semanas de clase del 1 de febrero al 5 de diciembre, sin clase en Semana Santa (22 al 28 de marzo), del 28 de junio al 11 de julio y del 11 al 17 de octubre.</p>' +
+      (cal ? '<p class="nota">Las semanas cuentan desde las fechas de tus periodos en ⚙️ Ajustes.</p>' : '<div class="alerta">📌 La resolución fija semestres, no los 3 periodos del SIEE. Cuando el colegio fije las fechas de los periodos, ponlas en ⚙️ Ajustes. Mientras tanto, las semanas siguen el calendario oficial y los periodos son los de la malla (semanas 1-13, 14-26 y 27-40).</div>') +
       '<p class="nota">Fuente: ' + esc(PL.fuente) + '. Las actividades de cada momento y los retos de lectura son una propuesta para ajustar.</p></div>';
     G.periodos.forEach(function (per) {
       html += '<div class="card periodo"><h2>Periodo ' + per.n + ' · ' + esc(per.titulo) + '</h2><p class="nota">❓ ' + esc(per.pregunta) + ' · semanas ' + per.desde + '-' + per.hasta + '</p>' +
         '<a class="btn s b" target="_blank" rel="noopener" href="plan-clase.html?g=' + g + '&p=' + per.n + '">🖨️ Planes de clase del periodo</a><ol class="semanas">';
       for (var w = per.desde; w <= per.hasta; w++) {
-        var u = PL.unidad(g, w), lun = cal ? PL.lunesDeSemana(w, S.ajustes, g) : "", primera = u && u.s[0] === w;
+        var u = PL.unidad(g, w), lun = PL.lunesDeSemana(w, S.ajustes, g), primera = u && u.s[0] === w;
         var tw = lun ? tareas.filter(function (t) { return t.d.entrega >= lun && t.d.entrega <= hoyISO(new Date(new Date(lun + "T12:00").getTime() + 6 * 864e5)); }) : [];
         html += (primera ? '<li class="unidad"><b>Unidad ' + u.u + ': ' + esc(u.titulo) + '</b>' + (u.app ? ' <span class="chip">📱 ' + esc(u.app) + '</span>' : "") + (u.casilla ? ' <span class="chip N">' + esc(u.casilla) + '</span>' : "") + '<br><span class="nota">' + esc(u.pregunta) + ' · Evidencia: ' + esc(u.evidencia) + '</span> <a target="_blank" rel="noopener" href="plan-clase.html?g=' + g + '&u=' + u.u + '">🖨️ plan</a></li>' : "") +
           '<li class="sem' + (w === actN ? " ahora" : "") + '" data-sem="' + w + '"><div class="fila" style="justify-content:space-between"><b>Semana ' + w + (lun ? ' · <span class="nota">' + esc(fechaLarga(lun)) + '</span>' : "") + '</b>' +
@@ -897,8 +894,8 @@
     var a = S.ajustes, rec = (a.recesos || []).slice(), hor = (a.horario || []).slice(), per = (a.periodos || []).length ? a.periodos.slice() : [{ n: 1, desde: "", hasta: "" }, { n: 2, desde: "", hasta: "" }, { n: 3, desde: "", hasta: "" }];
     hoja('<button class="btn b s cerrar" data-cerrar>✕</button><h2>⚙️ Ajustes del modo clase</h2>' +
       '<h3>🗓️ Mi horario</h3><p class="nota">Con tu horario, el modo clase abre solo el grupo de cada hora.</p><div id="hor"></div><button class="btn s" id="addH">+ Agregar clase</button>' +
-      '<h3>📅 Fechas de los periodos</h3><p class="nota">Según el calendario de tu colegio. Sirven para contar inasistencias y para el resumen.</p>' + per.map(function (p, i) { return '<div class="fila" style="margin-bottom:6px"><b>P' + p.n + '</b><input class="t" type="date" data-pd="' + i + '" value="' + esc(p.desde) + '" style="width:auto"> a <input class="t" type="date" data-ph="' + i + '" value="' + esc(p.hasta) + '" style="width:auto"></div>'; }).join("") +
-      '<h3>🏖️ Semanas sin clase</h3><p class="nota">Recesos y semanas institucionales sin clase. Con ellas y las fechas de los periodos, cada semana del plan anual tiene su fecha. Pon solo las fechas del calendario 2027 que publique la Secretaría de Educación del Atlántico.</p><div id="rec"></div><button class="btn s" id="addR">+ Agregar semanas sin clase</button>' +
+      '<h3>📅 Fechas de los periodos</h3><p class="nota">Las de los 3 periodos del SIEE, cuando el colegio las fije (la Resolución 5140 de 2026 solo fija semestres). Sirven para contar inasistencias, para el resumen y para ajustar las semanas del plan anual.</p>' + per.map(function (p, i) { return '<div class="fila" style="margin-bottom:6px"><b>P' + p.n + '</b><input class="t" type="date" data-pd="' + i + '" value="' + esc(p.desde) + '" style="width:auto"> a <input class="t" type="date" data-ph="' + i + '" value="' + esc(p.hasta) + '" style="width:auto"></div>'; }).join("") +
+      '<h3>🏖️ Otras semanas sin clase</h3><p class="nota">Los recesos del calendario 2027 (Resolución 5140 de 2026) ya están incluidos: Semana Santa, 28 de junio al 11 de julio y 11 al 17 de octubre. Agrega aquí solo otra semana completa sin clase que fije el colegio.</p><div id="rec"></div><button class="btn s" id="addR">+ Agregar semanas sin clase</button>' +
       '<h3>📄 App de actas de convivencia</h3><input class="t" id="ajActas" value="' + esc(a.actas || "") + '" placeholder="https://…">' +
       '<div class="fila fin" style="margin-top:12px"><button class="btn v" id="ajGuardar">Guardar ajustes</button></div>' +
       '<h3>☁️ Tu hoja de Google</h3><p class="nota">' + (!clave() ? "Por ahora todo queda en este celular. Para copiarlo en tu hoja, entra una vez como profe en el aula (Soy docente)." : S.servidor === "viejo" ? "Tu hoja aún no tiene el modo clase. Todo queda en este celular hasta que actualices el archivo Aula.gs (pasos en tu guía)." : "Lo que haces aquí se guarda también en tu hoja, en las pestañas «Clase – …».") + (S.ultimaSync ? " Última vez: " + esc(new Date(S.ultimaSync).toLocaleString("es-CO")) + "." : "") + '</p><div class="fila"><button class="btn s c" id="ajSync">🔄 Sincronizar ahora</button></div>' +

@@ -11,12 +11,26 @@
                      + margen de 15 min (repaso, nivelación o lo que falte).
    - Lo que está en «foco» y «reto» de cada semana es una PROPUESTA de
      reparto de los contenidos de la malla: el docente la ajusta.
-   - Las semanas se vuelven fechas cuando el docente pone en Ajustes el
-     calendario 2027 de la Secretaría de Educación del Atlántico.
+   - Las semanas se vuelven fechas con el calendario académico 2027 de la
+     Secretaría de Educación del Atlántico (Resolución 5140 de 2026): 40 semanas
+     lectivas entre el 1 de febrero y el 5 de diciembre de 2027. Las fechas de los
+     3 periodos del SIEE no están en esa resolución: las pone el docente en Ajustes.
    Sin datos de estudiantes.
    ===================================================================== */
 window.PLAN2027 = {
   fuente: "Ecosistema docente de Filosofía 2027 (malla aceptada el 15-12-2026)",
+  /* Resolución 5140 del 17 de diciembre de 2026, Secretaría de Educación del Atlántico
+     (modifica la Resolución 4377 de 2026), artículos 3.º, 4.º y 5.º. Copia en docs/calendario/. */
+  calendario: {
+    fuente: "Resolución 5140 de 2026 de la Secretaría de Educación del Atlántico",
+    inicio: "2027-02-01", fin: "2027-12-05",
+    semestres: [{ n: 1, desde: "2027-02-01", hasta: "2027-06-27" }, { n: 2, desde: "2027-07-12", hasta: "2027-12-05" }],
+    recesos: [
+      { nombre: "Semana Santa (receso estudiantil y desarrollo institucional)", desde: "2027-03-22", hasta: "2027-03-28" },
+      { nombre: "Receso estudiantil y vacaciones de mitad de año", desde: "2027-06-28", hasta: "2027-07-11" },
+      { nombre: "Receso estudiantil de octubre y desarrollo institucional", desde: "2027-10-11", hasta: "2027-10-17" }
+    ]
+  },
   /* Formato 6.1: Exploración 20, Estructuración 50, Práctica 60 (incluye el
      Reto de lectura de 20 min) y Evaluación 20 = 150 min. Tres sesiones de
      60 min con 5 de descanso dan 165: quedan 15 min de margen en la sesión 3. */
@@ -287,25 +301,50 @@ window.PLAN2027 = {
     var c = cod.filter(function (x) { return COMP[x]; }).map(function (x) { return COMP[x]; });
     return "Documento 14 MEN (2010): núcleo " + (n.join(" y ") || "—") + "; competencia" + (c.length > 1 ? "s " : " ") + (c.join(" y ") || "—");
   };
-  P.calendarioListo = function (aj) { var ps = (aj && aj.periodos) || []; return ps.length >= 3 && ps.every(function (p) { return p.desde && p.hasta; }); };
-  /* Semana del plan (1-40) para una fecha, o null si cae fuera de los periodos o en una semana sin clase. */
+  function recesosDe(aj) { return P.calendario.recesos.concat((aj && aj.recesos) || []); }
+  /* ¿Puso el docente las fechas de los 3 periodos del SIEE? */
+  P.calendarioListo = function (aj) { var ps = (aj && aj.periodos) || []; return ps.filter(function (p) { return p.desde && p.hasta; }).length >= 3; };
+  /* Semana del plan (1-40) para una fecha, o null si no hay clase ese día (vacaciones o receso).
+     Con las fechas de los periodos del colegio, cuenta desde el inicio de cada periodo;
+     sin ellas, cuenta las semanas lectivas de la Resolución 5140 de 2026. */
   P.semanaDe = function (fecha, aj, g) {
-    var G = P.grado(g || "10"); if (!G || !aj) return null;
-    var ps = (aj.periodos || []).filter(function (p) { return p.desde && p.hasta && fecha >= p.desde && fecha <= p.hasta; })[0];
-    if (!ps) return null;
-    var def = G.periodos.filter(function (x) { return x.n === Number(ps.n); })[0]; if (!def) return null;
-    var d = lunes(f(fecha)); if (enReceso(d, aj.recesos)) return null;
-    var cuenta = 0, w = lunes(f(ps.desde));
-    while (w < d) { if (!enReceso(w, aj.recesos)) cuenta++; w = sumar(w, 7); }
-    return Math.min(def.desde + cuenta, def.hasta);
+    var G = P.grado(g || "10"); if (!G) return null;
+    var rec = recesosDe(aj), d = lunes(f(fecha)), cuenta = 0, w;
+    if (P.calendarioListo(aj)) {
+      var ps = aj.periodos.filter(function (p) { return p.desde && p.hasta && fecha >= p.desde && fecha <= p.hasta; })[0];
+      if (!ps) return null;
+      var def = G.periodos.filter(function (x) { return x.n === Number(ps.n); })[0]; if (!def) return null;
+      if (enReceso(d, rec)) return null;
+      w = lunes(f(ps.desde));
+      while (w < d) { if (!enReceso(w, rec)) cuenta++; w = sumar(w, 7); }
+      return Math.min(def.desde + cuenta, def.hasta);
+    }
+    var C = P.calendario; if (fecha < C.inicio || fecha > C.fin || enReceso(d, rec)) return null;
+    w = lunes(f(C.inicio));
+    while (w < d) { if (!enReceso(w, rec)) cuenta++; w = sumar(w, 7); }
+    return Math.min(cuenta + 1, 40);
   };
-  /* Fecha del lunes de una semana del plan, o "" si faltan fechas. */
+  /* Por qué un día no tiene semana: antes de clases, receso (con su nombre) o fin de año. */
+  P.estadoFecha = function (fecha, aj) {
+    var C = P.calendario;
+    if (fecha < C.inicio) return { tipo: "antes", texto: "Las clases de 2027 empiezan el lunes 1 de febrero" };
+    if (fecha > C.fin) return { tipo: "despues", texto: "Las clases de 2027 terminaron el 5 de diciembre" };
+    var a = iso(lunes(f(fecha))), r = recesosDe(aj).filter(function (x) { return x.desde <= fecha && x.hasta >= fecha || x.desde <= a && x.hasta >= a; })[0];
+    var MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+    var larga = function (x) { var q = String(x).split("-"); return Number(q[2]) + " de " + MES[Number(q[1]) - 1]; };
+    if (r) return { tipo: "receso", texto: (r.nombre || "Semana sin clase") + ", del " + larga(r.desde) + " al " + larga(r.hasta) };
+    return { tipo: "fuera", texto: "Este día no cae en un periodo de tu calendario" };
+  };
+  /* Fecha del lunes de una semana del plan. */
   P.lunesDeSemana = function (semana, aj, g) {
-    var G = P.grado(g || "10"); if (!G || !P.calendarioListo(aj)) return "";
-    var def = P.periodoDeSemana(g || "10", semana); if (!def) return "";
-    var ps = aj.periodos.filter(function (p) { return Number(p.n) === def.n; })[0]; if (!ps) return "";
-    var w = lunes(f(ps.desde)), falta = semana - def.desde, guard = 0;
-    while (guard++ < 80) { if (!enReceso(w, aj.recesos)) { if (falta === 0) return iso(w) > ps.hasta ? "" : iso(w); falta--; } w = sumar(w, 7); }
+    var G = P.grado(g || "10"); if (!G) return "";
+    var rec = recesosDe(aj), w, falta, hasta, guard = 0;
+    if (P.calendarioListo(aj)) {
+      var def = P.periodoDeSemana(g || "10", semana); if (!def) return "";
+      var ps = aj.periodos.filter(function (p) { return Number(p.n) === def.n; })[0]; if (!ps || !ps.desde) return "";
+      w = lunes(f(ps.desde)); falta = semana - def.desde; hasta = ps.hasta;
+    } else { w = lunes(f(P.calendario.inicio)); falta = semana - 1; hasta = P.calendario.fin; }
+    while (guard++ < 80) { if (!enReceso(w, rec)) { if (falta === 0) return iso(w) > hasta ? "" : iso(w); falta--; } w = sumar(w, 7); }
     return "";
   };
   /* Plan del día que propone la malla: sesiones = [1], [2], [3] o [1,2]… */

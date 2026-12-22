@@ -242,8 +242,8 @@ body.sin-sesion #cursos,body.sin-sesion #buscar,body.sin-sesion #profe,body.sin-
   /* Lo que el profe publica desde el modo clase: el plan de hoy y las tareas de cada grupo (sin datos personales). */
   const confAula = () => { try { return JSON.parse(localStorage.getItem("aula-config") || "null") || {}; } catch(e) { return {}; } };
   function estaSemana(cid, g, c) {
-    const P = window.PLAN2027; if (!P || !P.grado(cid) || !c.calendario) return "";
-    const n = P.semanaDe(hoy(), c.calendario, cid); if (!n) return "";
+    const P = window.PLAN2027; if (!P || !P.grado(cid)) return "";
+    const n = P.semanaDe(hoy(), c.calendario || {}, cid); if (!n) return "";
     const per = P.periodoDeSemana(cid, n), u = P.unidad(cid, n); if (!per || !u) return "";
     if (!K.estado(cid, per.n, "", g).abierto) return "";
     const cur = A.cursos.find(x => x.id === cid), app = u.app && cur ? cur.periodos.flatMap(x => x.recursos).find(r => K.slug(r.nombre) === K.slug(u.app)) : null;
@@ -351,8 +351,7 @@ body.sin-sesion #cursos,body.sin-sesion #buscar,body.sin-sesion #profe,body.sin-
     const P = window.PLAN2027, gr = b ? String(b.grupo).slice(0, 2) : "10", aj = (c && c.ajustes) || {};
     const n = P && P.semanaDe(hoy(), aj, gr), u = n && P.unidad(gr, n);
     const plan = !P ? "" : u ? `<a class="semana-profe" href="clase/#hoy">📅 Semana ${n} de 40 · ${esc(gr)}.º: ${esc(u.titulo)}<small>${esc(u.focos[n] || "")}</small></a>`
-      : P.calendarioListo(aj) ? `<a class="semana-profe" href="clase/#ano">📅 Hoy no hay semana de clase según tu calendario · Ver mi año</a>`
-      : `<a class="semana-profe" href="clase/#ano">🗓️ Tu plan anual 2027 está listo (40 semanas)<small>Pon las fechas de los periodos en el modo clase cuando salga el calendario 2027</small></a>`;
+      : `<a class="semana-profe" href="clase/#ano">🗓️ Tu plan anual 2027 (40 semanas)<small>${esc(P.estadoFecha(hoy(), aj).texto)}. Toca para ver tu año.</small></a>`;
     return `<a class="modoclase" href="clase/#lista">🎌 ${titulo}<small>Toca para llamar a lista y tener tu clase a la mano</small></a>${plan}
       <div class="atajos"><a href="clase/#lista">📋 Lista</a><a href="clase/#ano">🗓️ Mi año</a><a href="clase/#hoy">📚 Plan de hoy</a><a href="clase/#tareas">✅ Tareas</a><a href="clase/#conv">🤝 Convivencia</a><a href="clase/#herr">🎲 Herramientas</a><a href="clase/#angela">📤 Angela</a></div>`;
   }
