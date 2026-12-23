@@ -124,6 +124,17 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:30px}
 .entrada .ayuda{font-size:.85rem;color:var(--suave);margin-top:4px}
 .yo{display:flex;align-items:center;gap:10px;margin-top:12px;background:rgba(0,0,0,.25);border:3px solid var(--tinta);border-radius:16px;padding:8px 12px;font-weight:600}
 .yo .av{font-size:1.6rem}.yo b{color:var(--amarillo)}.yo .sal{margin-left:auto;color:var(--cian);font-size:.9rem}
+.modoclase{display:block;text-decoration:none;margin-top:12px;background:linear-gradient(110deg,#ff5fb7,#a46bff 60%,#35f0ff);color:var(--tinta);border:3px solid var(--tinta);border-radius:16px;padding:12px 14px;font-weight:700;font-size:1.15rem;box-shadow:4px 4px 0 var(--tinta)}
+.modoclase small{display:block;font-weight:600;font-size:.85rem}
+.atajos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.atajos a{text-align:center;text-decoration:none;background:#fff;color:var(--tinta);border:3px solid var(--tinta);border-radius:14px;padding:8px 4px;font-weight:700;font-size:.9rem;box-shadow:3px 3px 0 var(--tinta)}
+.atajos a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--tinta)}
+.semana-profe{display:block;margin:8px 0 0;padding:10px 14px;border:3px solid var(--tinta);border-radius:16px;background:#fff5c2;color:#1b1035;font-weight:800;text-decoration:none}
+.semana-profe small{display:block;font-weight:600;opacity:.8}
+.semana{border-color:var(--tinta);background:linear-gradient(160deg,#0f5b6b,#123a6b)}
+.hoyclase{border-color:var(--tinta);background:linear-gradient(160deg,#4a1d8f,#2a1260)}
+.ir-hoy{display:inline-block;margin:6px 6px 0 0;background:var(--amarillo);color:var(--tinta);border:2px solid var(--tinta);border-radius:12px;padding:4px 10px;font-weight:700;text-decoration:none;box-shadow:2px 2px 0 var(--tinta)}
+.tarea-al{border-top:2px dashed rgba(255,255,255,.2);padding:8px 0}.tarea-al:first-of-type{border-top:0}
 body.sin-sesion #cursos,body.sin-sesion #buscar,body.sin-sesion #profe,body.sin-sesion #migrupo,body.sin-sesion #classroom,body.sin-sesion #contenido{display:none}
 </style>
 </head>
@@ -167,6 +178,7 @@ body.sin-sesion #cursos,body.sin-sesion #buscar,body.sin-sesion #profe,body.sin-
 <footer>Aula de Filosofía · Prof. Jorge Villanueva Ángel<br>Tu nombre, tu grado, tu grupo y tu avance llegan solo a tu profe. Tu clave no se guarda en ningún lado.</footer>
 </main>
 <script src="contenido.js"></script>
+<script src="clase/plan2027.js"></script>
 <script src="aperturas.js"></script>
 <script src="candado.js"></script>
 <script src="cuenta.js"></script>
@@ -227,6 +239,34 @@ body.sin-sesion #cursos,body.sin-sesion #buscar,body.sin-sesion #profe,body.sin-
       <div>${esc(v.texto)}</div>${v.desde ? `<small>${esc(K.fechaLarga(v.desde))}</small>` : ""}</div>`).join("");
   }
 
+  /* Lo que el profe publica desde el modo clase: el plan de hoy y las tareas de cada grupo (sin datos personales). */
+  const confAula = () => { try { return JSON.parse(localStorage.getItem("aula-config") || "null") || {}; } catch(e) { return {}; } };
+  function estaSemana(cid, g, c) {
+    const P = window.PLAN2027; if (!P || !P.grado(cid)) return "";
+    const n = P.semanaDe(hoy(), c.calendario || {}, cid); if (!n) return "";
+    const per = P.periodoDeSemana(cid, n), u = P.unidad(cid, n); if (!per || !u) return "";
+    if (!K.estado(cid, per.n, "", g).abierto) return "";
+    const cur = A.cursos.find(x => x.id === cid), app = u.app && cur ? cur.periodos.flatMap(x => x.recursos).find(r => K.slug(r.nombre) === K.slug(u.app)) : null;
+    const appAbierta = app && app.url && K.estado(cid, per.n, K.slug(app.nombre), g).abierto;
+    return `<div class="card semana"><span class="chip">📅 Semana ${n} de 40 · Periodo ${per.n}</span><h2>${esc(u.titulo.replace(/^App [^.]+\.\s*/, ""))}</h2>
+      <div class="burbuja" style="margin:8px 0 6px">❓ ${esc(u.pregunta)}</div>
+      <p class="sub">🧭 Esta semana: ${esc(u.focos[n] || "")}</p>
+      ${u.retos[n] ? `<p class="sub">📖 Reto de lectura: ${esc(u.retos[n])}</p>` : ""}
+      <p class="sub">🎯 Vas a lograr: ${esc(u.desempeno)}. Lo muestras con: ${esc(u.evidencia)}.</p>
+      ${appAbierta ? `<a class="ir-hoy" href="${esc(app.url)}">📱 Abrir ${esc(app.nombre)}</a>` : ""}</div>`;
+  }
+  function claseHoy(cid) {
+    const g = grupo(); if (!g || g.slice(0, 2) !== cid || vistaProfe()) return "";
+    const c = confAula(), h = hoy(), out = [];
+    const sem = estaSemana(cid, g, c); if (sem) out.push(sem);
+    (c.hoy || []).filter(x => x.grupo === g && x.fecha === h).forEach(x => out.push(`<div class="card hoyclase"><span class="chip">🎌 Hoy en clase</span><h2>${esc(x.tema || "Clase de filosofía")}</h2>
+      ${x.pregunta ? `<div class="burbuja" style="margin:8px 0 6px">❓ ${esc(x.pregunta)}</div>` : ""}${x.proposito ? `<p class="sub">🎯 ${esc(x.proposito)}</p>` : ""}
+      ${(x.recursos || []).length ? `<div class="fila" style="flex-wrap:wrap;justify-content:flex-start">${x.recursos.map(r => r.url ? `<a class="ir-hoy" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.nombre)} ↗</a>` : `<span class="ir-hoy">${esc(r.nombre)}</span>`).join("")}</div>` : ""}</div>`));
+    const ts = (c.tareas || []).filter(x => x.grupo === g && (!x.entrega || x.entrega >= h)).sort((a, b) => String(a.entrega || "9").localeCompare(String(b.entrega || "9")));
+    if (ts.length) out.push(`<div class="card"><b>📝 Tareas de ${esc(g)}</b>${ts.slice(0, 5).map(t => `<div class="tarea-al"><b>${esc(t.titulo)}</b>${t.entrega ? ` · <small>entrega ${esc(K.fechaLarga(t.entrega))} (${enDias(t.entrega)})</small>` : ""}${t.instrucciones ? `<div class="sub">${esc(t.instrucciones)}</div>` : ""}${t.enlace ? `<a class="ir-hoy" href="${esc(t.enlace)}" target="_blank" rel="noopener">Abrir ↗</a>` : ""}</div>`).join("")}</div>`);
+    return out.join("");
+  }
+
   /* Próximas fechas: aperturas programadas, entregas y avisos con fecha (como el calendario de Moodle). */
   function agenda(cid) {
     const g = grupo(), F = [], h = hoy(), c = A.cursos.find(x => x.id === cid);
@@ -239,6 +279,7 @@ body.sin-sesion #cursos,body.sin-sesion #buscar,body.sin-sesion #profe,body.sin-
     }));
     if (c) c.periodos.forEach(p => p.recursos.forEach(r => { if (r.entrega && r.entrega >= h) F.push([r.entrega, "📝 Entrega: " + r.nombre]); }));
     todosAvisos().forEach(v => { if (v.fecha && v.fecha >= h && (v.curso === "todos" || String(v.curso) === cid)) F.push([v.fecha, "📌 " + v.titulo]); });
+    (confAula().tareas || []).forEach(t => { if (t.entrega && t.entrega >= h && g && t.grupo === g && g.slice(0, 2) === cid) F.push([t.entrega, "📝 Entrega: " + t.titulo]); });
     if (!F.length) return "";
     F.sort((a, b) => a[0].localeCompare(b[0]));
     return `<div class="card agenda"><b>📅 Próximas fechas</b><ul>${F.slice(0, 4).map(([f, t]) => `<li><b>${esc(K.fechaLarga(f))}</b> (${enDias(f)}): ${esc(t)}</li>`).join("")}</ul></div>`;
@@ -300,12 +341,27 @@ body.sin-sesion #cursos,body.sin-sesion #buscar,body.sin-sesion #profe,body.sin-
       <span class="ir">${ir}</span></${url?"a":"div"}>`;
   }
 
+  /* El profe llega al salón: su clase de ahora (según el horario del modo clase) a un toque. */
+  function miClase() {
+    let c = null; try { c = JSON.parse(localStorage.getItem("clase_v1") || "null"); } catch(e) {}
+    const hor = (c && c.ajustes && c.ajustes.horario) || [], d = new Date(), dia = d.getDay(), h = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+    const hoyB = hor.filter(b => Number(b.dia) === dia && b.grupo && b.ini).sort((a, b) => a.ini < b.ini ? -1 : 1);
+    const ya = hoyB.find(b => h >= b.ini && h < b.fin), luego = hoyB.find(b => b.ini > h), b = ya || luego;
+    const titulo = b ? (ya ? `Ahora: ${esc(b.grupo)} · ${esc(b.ini)}–${esc(b.fin)}` : `Próxima: ${esc(b.grupo)} a las ${esc(b.ini)}`) : "Dar clase";
+    const P = window.PLAN2027, gr = b ? String(b.grupo).slice(0, 2) : "10", aj = (c && c.ajustes) || {};
+    const n = P && P.semanaDe(hoy(), aj, gr), u = n && P.unidad(gr, n);
+    const plan = !P ? "" : u ? `<a class="semana-profe" href="clase/#hoy">📅 Semana ${n} de 40 · ${esc(gr)}.º: ${esc(u.titulo)}<small>${esc(u.focos[n] || "")}</small></a>`
+      : `<a class="semana-profe" href="clase/#ano">🗓️ Tu plan anual 2027 (40 semanas)<small>${esc(P.estadoFecha(hoy(), aj).texto)}. Toca para ver tu año.</small></a>`;
+    return `<a class="modoclase" href="clase/#lista">🎌 ${titulo}<small>Toca para llamar a lista y tener tu clase a la mano</small></a>${plan}
+      <div class="atajos"><a href="clase/#lista">📋 Lista</a><a href="clase/#ano">🗓️ Mi año</a><a href="clase/#hoy">📚 Plan de hoy</a><a href="clase/#tareas">✅ Tareas</a><a href="clase/#conv">🤝 Convivencia</a><a href="clase/#herr">🎲 Herramientas</a><a href="clase/#angela">📤 Angela</a></div>`;
+  }
+
   function cabecera() {
     if (K.esProfe()) {
       const est = sessionStorage.getItem("aula-vista") === "estudiante", vg = vistaGrado();
       $("#profe").innerHTML = est
         ? `<div class="profe">👀 Estás viendo el aula como un estudiante de <a href="#" data-grado="10">${vg === "10" ? "<b>10.º</b>" : "10.º"}</a> · <a href="#" data-grado="11">${vg === "11" ? "<b>11.º</b>" : "11.º"}</a>${grupo() ? " del grupo " + esc(grupo()) : ""}. <a href="#" data-vista="profe">Volver a la vista del profe</a></div>`
-        : `<div class="profe">🧑‍🏫 Vista del profe: ves todo. Cada periodo dice si está abierto o cerrado para los estudiantes. Lo abres en la pestaña «Aula – Aperturas» de tu hoja. <a href="#" data-vista="estudiante">Ver como estudiante</a> · <a href="#" data-salir="profe">Cerrar sesión</a></div>`;
+        : `${miClase()}<div class="profe">🧑‍🏫 Vista del profe: ves todo. Cada periodo dice si está abierto o cerrado para los estudiantes. Lo abres en la pestaña «Aula – Aperturas» de tu hoja. <a href="#" data-vista="estudiante">Ver como estudiante</a> · <a href="#" data-salir="profe">Cerrar sesión</a></div>`;
       $("#migrupo").innerHTML = est && hayGrupos ? `<label class="migrupo">Grupo de prueba <input id="grupo" maxlength="4" placeholder="10B" value="${esc(grupo())}"></label>` : "";
     } else {
       $("#profe").innerHTML = "";
@@ -324,7 +380,7 @@ body.sin-sesion #cursos,body.sin-sesion #buscar,body.sin-sesion #profe,body.sin-
     const cursos = q ? cursosVisibles() : A.cursos.filter(c => c.id === actual);
     const cr = A.classroom[actual], profe = vistaProfe(), g = grupo();
     $("#classroom").innerHTML = (!q && cr) ? `<a class="classroom" href="${esc(cr)}" target="_blank" rel="noopener">🟩 Ir a mi clase en Google Classroom (tareas y anuncios)</a>` : "";
-    let html = q ? "" : avisos(actual) + agenda(actual), total = 0;
+    let html = q ? "" : claseHoy(actual) + avisos(actual) + agenda(actual), total = 0;
     cursos.forEach(c => c.periodos.forEach(p => {
       const items = p.recursos.map(r => { const e = K.estado(c.id, p.n, K.slug(r.nombre), g); return { r, e, ok: profe || e.abierto }; });
       const ep = K.estado(c.id, p.n, null, g), algunoAbierto = items.some(x => x.e.abierto) || (!items.length && ep.abierto);
