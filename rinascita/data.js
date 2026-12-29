@@ -217,7 +217,7 @@ const PARADAS = [
     ideas: [
       "Heliocentrismo: el Sol en el centro; la Tierra es un planeta más que gira.",
       "Revolución copernicana: la expresión hoy significa un cambio radical de punto de vista (Kant la usará para su filosofía).",
-      "Simplicidad: Copérnico buscaba un modelo más armonioso, aunque su sistema todavía usaba órbitas circulares (Kepler descubrirá que son elipses).",
+      "Simplicidad: Copérnico buscaba un modelo más armonioso, aunque su sistema todavía usaba órbitas circulares y círculos pequeños de ajuste (Kepler descubrirá que son elipses).",
       "¿Hipótesis o realidad? El prólogo de Osiander abrió un gran debate: ¿la ciencia describe la realidad o solo ofrece modelos útiles?"
     ],
     frases: [
