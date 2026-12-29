@@ -334,7 +334,7 @@ function vistaParada(id, paso) {
   const p = P(id); if (!p) return ir("#/ruta");
   const s = est(id), c = color(p), pasos = pasosDe(p);
   const visto = { chat: s.chat, historias: s.ficha, original: s.original, video: s.video, reto: s.intentos > 0 };
-  pinta(`<div class="portada" style="--c:${c}"><div class="deco"></div>${caraPortada(p)}<div class="sec-n">${esc(SECCIONES[p.seccion].nombre)}</div><h1 style="margin:.1em 0">${esc(p.nombre)}</h1><div class="gr"><span class="l-${p.l || ""}">${esc(p.orig || "")}</span>${p.orig ? " · " : ""}${esc(p.fechas)}</div><div class="lema">${esc(p.lema)}</div></div>
+  pinta(`<div class="portada" data-paso="${paso}" style="--c:${c}"><div class="deco"></div>${caraPortada(p)}<div class="sec-n">${esc(SECCIONES[p.seccion].nombre)}</div><h1 style="margin:.1em 0">${esc(p.nombre)}</h1><div class="gr"><span class="l-${p.l || ""}">${esc(p.orig || "")}</span>${p.orig ? " · " : ""}${esc(p.fechas)}</div><div class="lema">${esc(p.lema)}</div></div>
   <div class="pasos" style="grid-template-columns:repeat(${pasos.length},minmax(0,1fr))">${pasos.map(([k, e, n]) => `<button class="${k === paso ? "activo" : ""} ${visto[k] ? "visto" : ""}" onclick="ir('#/f/${id}/${k}')"><span>${visto[k] && k !== paso ? "✅" : e}</span>${n}</button>`).join("")}</div><div id="zona"></div>`);
   const z = $("#zona");
   const fn = { chat, historias, original: originalVista, video: videoVista, reto: retoTimer }[paso] || chat; fn(z, p);
