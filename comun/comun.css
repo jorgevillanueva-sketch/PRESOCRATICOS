@@ -135,3 +135,9 @@ html .estreno b{font-family:var(--tit,inherit);font-size:1.4rem;line-height:1.1;
 .reto-cab .chip,.hud .chip{overflow-wrap:anywhere}
 html .opcion,html .pregunta,html .hud{overflow-wrap:anywhere}
 html .avatares button{padding:0}
+/* panel del profe: las barras no empujan la pantalla y «Salir» queda junto al título */
+html .barras .b>*{min-width:0}
+html .barras:has(>.b>.t){display:block;height:auto}
+html .barras .b>span:first-child{width:46%}
+.fila:has(>h1){flex-wrap:nowrap}.fila:has(>h1)>h1{min-width:0;flex:1}.fila:has(>h1)>.btn{flex:none}
+html .barras:has(>.b>.t){--ok:#2ea865;--mal:#e04848}.fila:has(>h1)+.fila{margin-top:10px}

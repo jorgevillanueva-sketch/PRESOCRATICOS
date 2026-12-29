@@ -193,3 +193,4 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--rosa);outline-of
 .portadilla{box-shadow:inset 0 0 0 999px rgba(255,253,248,.28)}
 .portada .sec-n{display:table;margin:6px auto}
 html .tile[class*=" t-"]:not(.t-decons) h3,html .tile[class*=" t-"]:not(.t-decons) .muted{color:#1d1d1b;opacity:1}
+html .kpi b{color:#c4006f}

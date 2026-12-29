@@ -26,6 +26,7 @@ App hermana de ARJÉ, en `https://jorgevillanueva-sketch.github.io/PRESOCRATICOS
 ### Herramientas
 
 - `node herramientas/robot.js todas 390 completo`: juega las apps y avisa de fallas. No envía nada a la hoja de notas.
+- `node herramientas/profe.js`: entra como docente en las 17 con datos inventados y revisa el panel.
 - `node herramientas/choques.mjs`: mide si los personajes atraviesan algo. Debe dar 0.
 - `node herramientas/fotos.js carteles x -1`: rehace los carteles.
 - `python3 herramientas/voces.py CARPETA_DEL_MODELO app…`: graba solo las frases que cambiaron (Kokoro-82M, licencia Apache 2.0).
