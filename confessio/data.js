@@ -130,7 +130,7 @@ const PARADAS = [
     id: "alejandria", seccion: "oriente", quien: "Clemente de Alejandría", nombre: "Clemente y Orígenes", orig: "παιδαγωγός", l: "grc", emoji: "📚",
     fechas: "c. 150 – c. 254", lema: "La filosofía, maestra que conduce",
     bio: [
-      "Alejandría, en Egipto, era la gran ciudad del saber: allí estaba la Biblioteca, allí había trabajado Hipatia más tarde, allí convivían griegos, judíos y egipcios. Hacia el año 200 tenía también una escuela cristiana famosa.",
+      "Alejandría, en Egipto, era la gran ciudad del saber: allí estaba la Biblioteca, allí enseñaría Hipatia casi dos siglos después, allí convivían griegos, judíos y egipcios. Hacia el año 200 tenía también una escuela cristiana famosa.",
       "Clemente de Alejandría (c. 150 – c. 215) conocía de memoria a los poetas y filósofos griegos. En sus Stromata («tapices» o «retazos») defiende que la filosofía fue un regalo para preparar a los griegos, como la Ley de Moisés preparó a los judíos.",
       "Su sucesor, Orígenes (c. 185 – c. 254), fue uno de los sabios más productivos de la Antigüedad. Según Porfirio, oyó en Alejandría a Amonio Saco, el mismo maestro de Plotino. Leía la Biblia buscando varios sentidos (literal, moral, espiritual). Fue torturado en la persecución del emperador Decio y murió poco después en Tiro."
     ],
@@ -360,7 +360,7 @@ const PARADAS = [
       { o: "pax hominum ordinata concordia", l: "la", es: "La paz entre los seres humanos es la concordia ordenada.", ref: "Agustín, La ciudad de Dios XIX 13", nota: "Para Agustín, la paz no es solo ausencia de guerra, sino acuerdo justo y ordenado.", autor: "Agustín de Hipona" }
     ],
     videos: [],
-    curiosidad: "La definición de paz de Agustín, «tranquillitas ordinis», sigue apareciendo en documentos internacionales y en el pensamiento político sobre la paz. En Colombia, donde se ha discutido tanto qué es construir paz, la pregunta de Agustín sigue viva: ¿basta con que no haya guerra, o hace falta un orden justo?",
+    curiosidad: "La definición de paz de Agustín, «tranquillitas ordinis», sigue viva en el pensamiento político y la recoge, por ejemplo, el Catecismo de la Iglesia católica (n. 2304). En Colombia, donde se ha discutido tanto qué es construir paz, la pregunta de Agustín sigue viva: ¿basta con que no haya guerra, o hace falta un orden justo?",
     reflexion: "Agustín dice que una comunidad se define por lo que ama. Si miras lo que tu colegio, tu barrio o tu país más valoran, ¿qué «ciudad» ves? ¿Qué te gustaría que amara más?",
     quiz: [
       { p: "¿Qué hecho histórico llevó a Agustín a escribir La ciudad de Dios?", o: ["El saqueo de Roma por Alarico en el 410", "La muerte de Sócrates", "La caída de Constantinopla", "El descubrimiento de América"], r: 0, e: "Los paganos culpaban al cristianismo; Agustín responde con 22 libros." },
