@@ -43,7 +43,7 @@ const PARADAS = [
       { o: "Alles Interesse meiner Vernunft (das spekulative sowohl, als das praktische) vereinigt sich in folgenden drei Fragen:", l: "de", es: "Todo el interés de mi razón (tanto el especulativo como el práctico) se reúne en las tres preguntas siguientes:", ref: "Kant, Crítica de la razón pura, «Canon de la razón pura», sección 2 (A 804 / B 832)", nota: "Cotejado con Projekt Gutenberg-DE (2.ª edición, ortografía modernizada). Las preguntas son: ¿qué puedo saber?, ¿qué debo hacer?, ¿qué me cabe esperar?", autor: "Crítica de la razón pura" },
       { o: "Was kann ich wissen? Was soll ich tun? Was darf ich hoffen?", l: "de", es: "¿Qué puedo saber? ¿Qué debo hacer? ¿Qué me cabe esperar?", ref: "Kant, Crítica de la razón pura (A 805 / B 833)", nota: "Cotejado con la misma fuente. En sus lecciones de Lógica (1800) Kant añade una cuarta: «¿Qué es el ser humano?».", autor: "Crítica de la razón pura" }
     ],
-    videos: [{ id: "HK6bbWxXUQQ", t: "Filosofía de Kant (español)", canal: "Lluna Pineda" }],
+    videos: [{ id: "HK6bbWxXUQQ", titulo: "Filosofía de Kant (español)", canal: "Lluna Pineda", idioma: "Español" }],
     curiosidad: "Se cuenta que los vecinos de Königsberg ponían en hora sus relojes cuando veían pasar a Kant en su paseo de la tarde. Es una leyenda muy repetida (la hizo famosa el poeta Heinrich Heine en 1834), pero su puntualidad sí era real. Según su amigo Wasianski, sus últimas palabras fueron «Es ist gut»: «Está bien».",
     reflexion: "Kant casi no viajó, pero pensó sobre el mundo entero. ¿Se puede conocer mucho del mundo sin moverse de casa? ¿Qué ganarías y qué perderías si vivieras toda tu vida en tu ciudad?",
     quiz: [
@@ -281,7 +281,7 @@ const PARADAS = [
       { o: "handle nur nach derjenigen Maxime, durch die du zugleich wollen kannst, daß sie ein allgemeines Gesetz werde.", l: "de", es: "Obra solo según aquella máxima por la cual puedas querer al mismo tiempo que se convierta en ley universal.", ref: "Kant, Fundamentación…, sección II (AA IV 421)", nota: "Cotejado con el PDF de la Hochschule für Philosophie de Múnich (con «daß», ortografía de la época).", autor: "Fundamentación" },
       { o: "Handle so, daß die Maxime deines Willens jederzeit zugleich als Prinzip einer allgemeinen Gesetzgebung gelten könne.", l: "de", es: "Obra de tal modo que la máxima de tu voluntad pueda valer siempre, al mismo tiempo, como principio de una legislación universal.", ref: "Kant, Crítica de la razón práctica, § 7 (1788)", nota: "Cotejado con una edición escolar en PDF (lernhelfer.de). Es la «ley fundamental de la razón pura práctica».", autor: "Crítica de la razón práctica" }
     ],
-    videos: [{ id: "9HR75xPTW8g", t: "El imperativo categórico y la ética kantiana (explicado fácil)", canal: "KANIK TIME" }],
+    videos: [{ id: "9HR75xPTW8g", titulo: "El imperativo categórico y la ética kantiana (explicado fácil)", canal: "KANIK TIME", idioma: "Español" }],
     curiosidad: "El imperativo categórico no es la «regla de oro» («no hagas a otro lo que no quieres que te hagan»). Kant mismo lo aclara en una nota de la Fundamentación: la regla de oro depende de lo que cada uno desee, mientras que el imperativo pide una ley que valga para todos.",
     reflexion: "Aplica la prueba a algo de tu vida diaria: copiar en un examen, colarse en una fila, no pagar el pasaje. ¿Qué pasaría si todos lo hicieran? ¿Podrías quererlo sin contradecirte?",
     quiz: [
@@ -310,7 +310,7 @@ const PARADAS = [
       { o: "Handle so, daß du die Menschheit sowohl in deiner Person, als in der Person eines jeden andern", l: "de", es: "Obra de tal modo que trates a la humanidad, tanto en tu persona como en la de cualquier otro, siempre al mismo tiempo como fin y nunca solo como medio.", ref: "Kant, Fundamentación…, sección II (AA IV 429)", nota: "Cotejado el comienzo de la fórmula con el PDF de la Hochschule für Philosophie de Múnich; el final («…jederzeit zugleich als Zweck, niemals bloß als Mittel brauchest») se da en traducción.", autor: "Fundamentación" },
       { o: "Grundlegung, AA IV 434", l: "es", es: "En el reino de los fines todo tiene o un precio o una dignidad. Lo que tiene precio puede ser sustituido por algo equivalente; lo que está por encima de todo precio, y no admite equivalente, tiene dignidad.", ref: "Kant, Fundamentación…, sección II (AA IV 434) (resumen)", nota: "Paráfrasis fiel del pasaje. No lo cotejamos aquí con el texto alemán." }
     ],
-    videos: [{ id: "9HR75xPTW8g", t: "El imperativo categórico y la ética kantiana (explicado fácil)", canal: "KANIK TIME" }],
+    videos: [{ id: "9HR75xPTW8g", titulo: "El imperativo categórico y la ética kantiana (explicado fácil)", canal: "KANIK TIME", idioma: "Español" }],
     curiosidad: "La Declaración Universal de los Derechos Humanos (1948) empieza hablando de la «dignidad intrínseca» de todos los miembros de la familia humana. No cita a Kant, pero muchos estudiosos ven en esa idea un eco de su filosofía.",
     reflexion: "¿Alguna vez te has sentido usado solo como un medio (por un amigo, una empresa, una red social)? ¿Qué hubiera significado que te trataran también como un fin?",
     quiz: [

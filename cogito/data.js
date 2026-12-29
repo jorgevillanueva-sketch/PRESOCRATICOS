@@ -40,7 +40,7 @@ const PARADAS = [
       { o: "Le bon sens est la chose du monde la mieux partagée ; car chacun pense en être si bien pourvu", l: "fr", es: "El buen sentido es la cosa mejor repartida del mundo, pues cada cual piensa estar tan bien provisto de él…", ref: "Descartes, Discurso del método, primera parte", nota: "Cotejado con la edición bilingüe de la Universidad de Duke. Hay ironía: todos creen tener suficiente… Lo importante, dice, no es tener buena mente, sino aplicarla bien.", autor: "Descartes" },
       { o: "Le premier étoit de ne recevoir jamais aucune chose pour vraie que je ne la connusse évidemment être telle", l: "fr", es: "La primera (regla) era no aceptar nunca nada como verdadero sin conocer con evidencia que lo era.", ref: "Descartes, Discurso del método, segunda parte", nota: "Primera de las cuatro reglas del método. «Étoit» es la ortografía del siglo XVII (hoy «était»).", autor: "Descartes" }
     ],
-    videos: [{ id: "BUJJkB6MYrg", t: "René Descartes para principiantes: «Pienso, luego existo»", canal: "Filo News" }],
+    videos: [{ id: "BUJJkB6MYrg", titulo: "René Descartes para principiantes: «Pienso, luego existo»", canal: "Filo News", idioma: "Español" }],
     curiosidad: "De niño, Descartes tenía salud frágil y los jesuitas de La Flèche le permitían quedarse en la cama por las mañanas. Conservó la costumbre toda su vida: pensaba acostado hasta tarde. Irónicamente, murió en Suecia después de dar clases a la reina Cristina… a las cinco de la mañana, en pleno invierno.",
     reflexion: "Descartes dice que lo importante no es ser inteligente, sino usar bien la inteligencia. Elige un problema real (una tarea, una pelea, una decisión) y aplícale las cuatro reglas del método. ¿Te ayudó?",
     quiz: [
@@ -98,7 +98,7 @@ const PARADAS = [
       { o: "cette vérité, je pense, donc je suis, étoit si ferme et si assurée", l: "fr", es: "…esta verdad: pienso, luego existo, era tan firme y tan segura…", ref: "Descartes, Discurso del método, cuarta parte", nota: "Cotejado con la edición bilingüe de la Universidad de Duke.", autor: "Descartes" },
       { o: "que toutes les plus extravagantes suppositions des sceptiques n'étoient pas capables de l'ébranler", l: "fr", es: "…que todas las suposiciones más extravagantes de los escépticos no eran capaces de hacerla tambalear…", ref: "Descartes, Discurso del método, cuarta parte", nota: "Y concluye: «juzgué que podía aceptarla sin escrúpulo como el primer principio de la filosofía que buscaba».", autor: "Descartes" }
     ],
-    videos: [{ id: "BUJJkB6MYrg", t: "René Descartes para principiantes: «Pienso, luego existo»", canal: "Filo News" }],
+    videos: [{ id: "BUJJkB6MYrg", titulo: "René Descartes para principiantes: «Pienso, luego existo»", canal: "Filo News", idioma: "Español" }],
     curiosidad: "En los billetes y monedas, en camisetas y memes, «pienso, luego existo» es quizá la frase filosófica más famosa del mundo. Pero muchas veces se malinterpreta como «si piensas mucho, existes más». Descartes quería decir algo más simple y más profundo: no puedo dudar de que existo mientras pienso.",
     reflexion: "Descartes encontró una sola certeza: existo mientras pienso. ¿Cuál es la cosa de la que estás más seguro en tu vida? ¿Resiste la prueba del «genio maligno»?",
     quiz: [
@@ -249,7 +249,7 @@ const PARADAS = [
       { o: "æternum namque illud et infinitum Ens quod Deum seu Naturam appellamus, eadem qua existit necessitate agit.", l: "la", es: "Pues ese Ser eterno e infinito, al que llamamos Dios o la Naturaleza, actúa con la misma necesidad con que existe.", ref: "Spinoza, Ética IV, prefacio", nota: "Cotejado con el texto latino de sacred-texts.com. La fórmula «Deus seu Natura» (Dios o la Naturaleza) resume toda su filosofía.", autor: "Spinoza" },
       { o: "Caute", l: "la", es: "Con cautela.", ref: "Lema del sello de Spinoza", nota: "Bajo una rosa con espinas. En una época de persecuciones, pensar libremente exigía prudencia." }
     ],
-    videos: [{ id: "PgZ2vv5ARMQ", t: "¿Qué es el Dios de Spinoza?", canal: "Dios y la Filosofía" }],
+    videos: [{ id: "PgZ2vv5ARMQ", titulo: "¿Qué es el Dios de Spinoza?", canal: "Dios y la Filosofía", idioma: "Español" }],
     curiosidad: "Spinoza murió a los 44 años, probablemente por una enfermedad pulmonar agravada por el polvo de vidrio que respiraba al pulir lentes. Sus amigos publicaron sus obras póstumas en 1677 sin poner su nombre completo en la portada: solo las iniciales «B. d. S.».",
     reflexion: "Para Spinoza, Dios y la Naturaleza son lo mismo. ¿Te parece una forma de creer en Dios o de no creer? ¿Por qué crees que tanto religiosos como ateos han admirado a Spinoza?",
     quiz: [

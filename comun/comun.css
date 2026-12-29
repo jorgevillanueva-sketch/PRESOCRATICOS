@@ -1,0 +1,69 @@
+/* Estilos de lo COMÚN a las 17 apps (comun.js). Se carga antes del tema de cada app
+   y usa sus variables; los segundos valores son para ARJÉ y PAIDEÍA. */
+html.letra-g,html.letra-g body{font-size:20px}
+.retrato{display:block;border-radius:50%;flex-shrink:0;margin:0 auto}
+.mini .retrato{width:100%;height:100%}
+.mini:has(.retrato){background:none!important;overflow:hidden;box-shadow:none}
+.chat-top .mini:has(.retrato){width:56px;height:56px}
+.ico.con-cara{position:relative;width:104px;margin:0 auto 4px}
+.ico.con-cara .retrato{width:104px;height:104px;box-shadow:0 0 0 4px rgba(255,255,255,.55),0 8px 20px rgba(0,0,0,.28)}
+.ico.con-cara>span{position:absolute;right:-10px;bottom:-4px;font-size:1.9rem;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.retrato .ojos{transform-box:fill-box;transform-origin:center;animation:parpadeo 5.2s infinite}
+.retrato .boca{transform-box:fill-box;transform-origin:center}
+.habla .retrato .boca{animation:hablar .22s ease-in-out infinite alternate}
+@keyframes parpadeo{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.08)}}
+@keyframes hablar{from{transform:scaleY(.7)}to{transform:scale(1.1,1.9)}}
+.nodo .bola{position:relative}
+.nodo .bola .cara{position:absolute;right:-12px;bottom:-8px;width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 3px var(--bg)}
+.nodo .bola .cara .retrato{width:40px;height:40px}
+.nodo .bola .cara .retrato .ojos{animation:none}
+/* reto y quiz */
+.ritmo,.eleg{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.eleg{justify-content:flex-start}
+.ritmo button,.eleg button,.arranques button{border:2px solid var(--linea);background:transparent;color:inherit;border-radius:999px;padding:10px 16px;font:600 .95rem var(--f);cursor:pointer;min-height:44px}
+.ritmo button.on,.eleg button.on{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.ritmo button[disabled]{opacity:.4}
+.compe{font-size:.8rem;font-weight:700;opacity:.85;margin-top:6px}
+.revision summary{font-weight:700;cursor:pointer;min-height:32px}
+.revision .err{border-top:1px solid var(--linea);padding:10px 0}
+.revision .err b{display:block;margin-top:4px;color:inherit;border-left:4px solid var(--ok);padding-left:10px}
+.progreso.grueso{height:16px;border-radius:16px}
+.previa .opcion{box-shadow:none}
+.eco{border-left:4px solid var(--acento,var(--amarillo,var(--oro)));padding-left:10px;font-size:.95rem}
+.arranques{display:flex;gap:6px;overflow-x:auto;padding:6px 0;scrollbar-width:none}
+.arranques button{white-space:nowrap;font-size:.85rem;padding:8px 12px}
+.cuenta{display:block}
+textarea{line-height:1.5}
+/* lectura crítica */
+.lectura{background:#fffdf7;color:#26211b;border-radius:14px;padding:18px 18px 12px;margin:12px 0;font-size:1.05rem;line-height:1.65;border:1px solid rgba(0,0,0,.12)}
+.lectura p{margin:0 0 .8em}
+.lectura .fuente{font-size:.85rem;color:#5d5344;border-top:1px solid #0002;padding-top:8px}
+.obra-orig{font-weight:700;opacity:.85;margin:4px 0;font-size:1rem}
+.pergamino.resumen blockquote{font-size:1.12rem}
+/* plan */
+.semana{display:flex;gap:6px;margin-bottom:8px}
+.semana span{flex:1;max-width:44px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;border:2px solid var(--linea)}
+.semana .si{background:var(--ok);border-color:var(--ok);color:#06251a}
+.semana .hoy:not(.si){border-style:dashed;border-color:currentColor}
+.codigo{font-size:2.6rem;font-weight:800;letter-spacing:.3em;margin:8px 0 14px;padding-left:.3em}
+.pausa{position:fixed;left:12px;right:12px;bottom:88px;z-index:40;max-width:520px;margin:0 auto;background:#fffdf7;color:#26211b;border-radius:18px;padding:14px 16px;display:grid;gap:8px;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+label.btn{cursor:pointer}
+/* computador: dos columnas en el inicio y los juegos */
+@media (min-width:960px){
+ main{max-width:980px}
+ body[data-vista="f"] main,body[data-vista="lectura"] main,body[data-vista="plan"] main,body[data-vista="duelo"] main,body[data-vista="repaso"] main{max-width:760px}
+ .grid2{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+ .grid2:has(>div>label){grid-template-columns:1fr 1fr}
+ .juegos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.juegos .card{margin:0}
+}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.retrato .ojos,.habla .retrato .boca,.portada .ico{animation:none!important}}
+/* después del chat, la portada se encoge para dejar sitio al contenido */
+.portada:not([data-paso="chat"]){padding:12px 14px;display:grid;grid-template-columns:auto 1fr;column-gap:16px;text-align:left;align-items:center}
+.portada:not([data-paso="chat"])>*{grid-column:2;margin:0}
+.portada:not([data-paso="chat"])>.ico{grid-column:1;grid-row:1/span 5;align-self:center}
+.portada:not([data-paso="chat"]) .con-cara,.portada:not([data-paso="chat"]) .con-cara .retrato{width:72px;height:72px}
+.portada:not([data-paso="chat"]) .con-cara>span{font-size:1.4rem}
+.portada:not([data-paso="chat"]) h1{font-size:1.3rem}
+.portada:not([data-paso="chat"]) .lema,.portada:not([data-paso="chat"]) .deco,.portada:not([data-paso="chat"]) .meandro{display:none}
+.portada:not([data-paso="chat"]) .gr{font-size:.92rem}

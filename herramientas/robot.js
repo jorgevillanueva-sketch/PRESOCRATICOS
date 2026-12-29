@@ -1,0 +1,68 @@
+/* Robot de prueba: recorre una o varias apps como un estudiante, falla a propósito parte de las
+   preguntas y avisa de errores, desbordes y textos vacíos. NUNCA envía datos a la hoja del docente.
+   Uso: node herramientas/robot.js [apps|todas] [ancho] [corto|completo] [carpeta-de-capturas]
+   Necesita Playwright. Las apps se prueban en paralelo, de a cuatro. */
+const http = require("http"), fs = require("fs"), path = require("path"), { chromium } = require("playwright");
+const R = path.resolve(__dirname, ".."), [, , cual = "todas", ancho = "390", modo = "corto", caps = ""] = process.argv;
+const TODAS = "arje clasicos ataraxia confessio summa rinascita cogito tabularasa luces sapereaude geist sospecha utilidad existencia lenguaje critica abyayala".split(" ");
+const T = { html: "text/html", js: "text/javascript", css: "text/css", webmanifest: "application/manifest+json", png: "image/png", svg: "image/svg+xml", woff2: "font/woff2", mp3: "audio/mpeg" };
+const srv = http.createServer((q, s) => { let f = path.join(R, decodeURIComponent(q.url.split("?")[0]).replace(/^\/PRESOCRATICOS/, "")); if (f.endsWith(path.sep)) f += "index.html"; fs.readFile(f, (e, b) => { if (e) { s.writeHead(404); return s.end(); } s.writeHead(200, { "content-type": T[f.split(".").pop()] || "application/octet-stream" }); s.end(b); }); });
+const fallas = [];
+async function probar(b, app, base) {
+  const id = app === "clasicos" ? "paideia" : app, dir = app === "arje" ? "" : app + "/";
+  const ctx = await b.newContext({ viewport: { width: +ancho, height: +ancho > 800 ? 768 : 760 }, serviceWorkers: "block", reducedMotion: "reduce" });
+  await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort());
+  await ctx.addInitScript(id => { sessionStorage.setItem("arje_clave", "robot"); if (!localStorage.getItem(id + "_estado_v1")) localStorage.setItem(id + "_estado_v1", JSON.stringify({ perfil: { id: "robot", nombre: "Robot De Prueba", apodo: "Tuerca", avatar: "🦉", grado: "10", grupo: "10A", codigo: "" }, ajustes: { sfx: false, musica: false } })); const st = window.setTimeout; window.setTimeout = (f, t, ...a) => st(f, Math.min(t || 0, 5), ...a); }, id);
+  const p = await ctx.newPage(), mal = (t) => fallas.push(`${id} · ${t}`);
+  p.on("pageerror", e => mal("ERROR " + e.message)); p.on("dialog", d => d.dismiss());
+  p.on("response", r => { if (r.status() === 404 && !/favicon/.test(r.url())) mal("404 " + r.url()); });
+  await p.goto(base + dir); await p.waitForSelector("#app *");
+  const cap = async (n) => { if (caps) { await p.waitForTimeout(150); await p.screenshot({ path: path.join(caps, `${id}-${ancho}-${n}.png`) }); } };
+  const revisar = async (n) => {
+    const x = await p.evaluate(() => { const o = [], w = document.documentElement.clientWidth; if (document.documentElement.scrollWidth > w + 1) o.push("desborde " + document.documentElement.scrollWidth); const t = document.querySelector("#app").innerText; if (/undefined|\[object|NaN/.test(t)) o.push("texto raro: " + t.match(/.{0,30}(undefined|\[object|NaN).{0,20}/)[0]); if (t.trim().length < 15) o.push("vacía"); return o; });
+    x.forEach(e => mal(`${n}: ${e}`));
+  };
+  const ve = async (h, n) => { await p.evaluate(h => { if (location.hash === h) render(); else location.hash = h; }, h); await p.waitForTimeout(40); await revisar(n || h); };
+  /* contesta el quiz abierto; falla 1 de cada 4 */
+  const contestar = async (n) => {
+    for (let k = 0; k < 80; k++) {
+      if (!(await p.$("#zona .opcion:not([disabled]), #zq .opcion:not([disabled])"))) break;
+      const r = await p.evaluate((k) => { const z = document.querySelector("#zona"), t = z.querySelector(".pregunta").innerText.trim(), ops = [...z.querySelectorAll(".opcion")], todas = [...ESTS().flatMap(p => p.quiz), ...LEC().flatMap(l => l.q)], q = todas.find(q => q.p.trim().replace(/\s+/g, " ") === t.replace(/\s+/g, " ")); const bien = q ? ops.findIndex(o => o.innerText.trim() === q.o[q.r].trim()) : 0; if (q && bien < 0) return "no veo la correcta: " + t; const cual = k % 4 === 3 ? (bien + 1) % ops.length : Math.max(0, bien); ops[cual].click(); return ""; }, k);
+      if (r) mal(`${n}: ${r}`);
+      await revisar(n);
+      await p.evaluate(() => document.querySelector("#sigQ").click()); await p.waitForTimeout(8);
+    }
+    await revisar(n + " (final)");
+  };
+  await revisar("inicio"); await cap("inicio");
+  for (const h of ["ruta", "juegos", "logros", "perfil", "mapa", "diario", "fuentes", "repaso", "lecturas", "plan", "duelo", "ranking", "glosario", "griego", "editar"]) { if (h === "editar") continue; await ve("#/" + h); if (/ruta|juegos|lecturas|plan|logros|glosario|ranking|perfil/.test(h)) await cap(h); }
+  const ids = await p.evaluate(() => ESTACIONES), pasos = app === "arje" ? ["historias", "fragmentos"] : app === "clasicos" ? ["historias", "griego", "video"] : ["historias", "original", "video"];
+  for (const [i, e] of ids.entries()) {
+    if (modo === "corto" && i % 5 !== 1) continue;
+    await ve(`#/f/${e}/chat`); if (i === 1) await cap("previa");
+    const pr = await p.$(".previa .opcion"); if (pr) await pr.click(); else mal(e + ": sin «¿Tú qué crees?»");
+    for (let k = 0; k < 400 && !(await p.$("#chatFin .btn")); k++) { const o = await p.$(".opciones button"); if (o) await o.click().catch(() => { }); await p.waitForTimeout(12); }
+    if (!(await p.$("#chatFin .btn"))) mal(e + ": el chat no termina"); await revisar(e + " chat"); if (i === 1) { await p.evaluate(() => scrollTo(0, 0)); await cap("chat"); }
+    for (const s of pasos) { await ve(`#/f/${e}/${s}`); if (i === 1) await cap(s); for (const x of await p.$$("[data-i].oscuro")) await x.click().catch(() => { }); }
+    await ve(`#/f/${e}/reto`); if (i === 1) await cap("reto0"); await p.click("#go"); if (i === 1) await cap("reto1"); await contestar(e + " reto");
+    if (i === 1) { await p.evaluate(() => scrollTo(0, 0)); await cap("reto2"); }
+    const guardo = await p.evaluate((e) => { const c = document.querySelector("#refl"); if (!c) return false; c.value = `Pienso que la idea de ${e} importa porque me ayuda a mirar mi vida con más cuidado y calma.`; guardarReflexion(e); return E.reflexiones.some(r => r.fid === e); }, e); if (!guardo) mal(e + ": no guarda la reflexión");
+  }
+  const nl = await p.evaluate(() => LEC().length); if (!nl) mal("sin lecturas críticas");
+  for (let i = 0; i < nl; i++) { await ve(`#/lectura/${i}`); if (!i) await cap("lectura"); await p.click("#go"); await contestar("lectura " + i); }
+  await p.evaluate(() => { for (const k in E.repaso) E.repaso[k].f = 0; guardar(); }); await ve("#/repaso"); if (await p.$("#go")) { await p.click("#go"); await contestar("repaso"); } else mal("repaso sin preguntas");
+  await ve("#/duelo/ABCD"); await contestar("duelo");
+  for (const j of await p.evaluate(() => JUEGOS.map(j => j.id))) { await ve("#/j/" + j); if (modo !== "corto") await cap("j-" + j); }
+  const ex = await p.evaluate(() => JUEGOS.at(-1).id); await ve("#/j/" + ex); await p.click("#emp"); await contestar("examen");
+  await ve("#/"); await cap("inicio2");
+  const av = await p.evaluate(() => ({ xp: E.xp, h: ESTACIONES.filter(i => E.estaciones[i]?.hecha).length, cola: E.cola.length, r: Object.keys(E.repaso).length }));
+  console.log(id.padEnd(11), `XP ${av.xp} · estaciones ${av.h} · registros en cola ${av.cola} · en repaso ${av.r}`);
+  await ctx.close();
+}
+srv.listen(0, async () => {
+  const base = `http://localhost:${srv.address().port}/PRESOCRATICOS/`, b = await chromium.launch(), cola = cual === "todas" ? TODAS.slice() : cual.split(",");
+  if (caps) fs.mkdirSync(caps, { recursive: true });
+  await Promise.all(Array.from({ length: 4 }, async () => { while (cola.length) { const a = cola.shift(); try { await probar(b, a, base); } catch (e) { fallas.push(`${a} · SE DETUVO: ${e.message.split("\n")[0]}`); } } }));
+  await b.close(); srv.close();
+  console.log(fallas.length ? `\n${fallas.length} fallas:\n` + [...new Set(fallas)].join("\n") : "\nSin fallas."); process.exit(fallas.length ? 1 : 0);
+});

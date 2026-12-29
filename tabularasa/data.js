@@ -190,7 +190,7 @@ const PARADAS = [
       { o: "being all equal and independent, no one ought to harm another in his life, health, liberty, or possessions", l: "en", es: "…siendo todos iguales e independientes, nadie debe dañar a otro en su vida, salud, libertad o posesiones.", ref: "Locke, Segundo tratado sobre el gobierno civil, cap. II, § 6", nota: "Cotejado con el texto publicado en marxists.org.", autor: "Locke" },
       { o: "A Letter concerning Toleration", l: "es", es: "El cuidado de las almas no corresponde al magistrado civil, porque la verdadera religión consiste en la persuasión interior de la mente, y la mente no puede ser obligada por la fuerza.", ref: "Locke, Carta sobre la tolerancia (1689) (resumen)", nota: "Resumen fiel del argumento central. No cotejamos aquí el texto." }
     ],
-    videos: [{ id: "DU-h3MRy7Bw", t: "Locke · La aventura del pensamiento (cap. 6)", canal: "Canal Filosofía" }],
+    videos: [{ id: "DU-h3MRy7Bw", titulo: "Locke · La aventura del pensamiento (cap. 6)", canal: "Canal Filosofía", idioma: "Español" }],
     curiosidad: "Locke escribió los Dos tratados en tiempos peligrosos y los publicó sin su nombre. Pasó varios años exiliado en los Países Bajos (1683-1689), donde a veces usó nombres falsos. Solo reconoció ser el autor en su testamento.",
     reflexion: "Locke dice que si un gobierno viola los derechos que debía proteger, el pueblo puede resistirse. ¿Qué formas de resistencia son legítimas hoy en un Estado social de derecho? Piensa en la tutela, la protesta pacífica y el voto.",
     quiz: [
@@ -222,7 +222,7 @@ const PARADAS = [
       { o: "To this I answer, in one word, from EXPERIENCE", l: "en", es: "A esto respondo en una palabra: de la EXPERIENCIA.", ref: "Locke, Ensayo II, cap. 1, § 2", nota: "Responde a la pregunta: ¿de dónde saca la mente todos los materiales de la razón y el conocimiento? Mayúsculas del original.", autor: "Locke" },
       { o: "In that all our knowledge is founded; and from that it ultimately derives itself.", l: "en", es: "En ella se funda todo nuestro conocimiento, y de ella se deriva en último término.", ref: "Locke, Ensayo II, cap. 1, § 2", nota: "Cotejado con la misma fuente.", autor: "Locke" }
     ],
-    videos: [{ id: "DU-h3MRy7Bw", t: "Locke · La aventura del pensamiento (cap. 6)", canal: "Canal Filosofía" }],
+    videos: [{ id: "DU-h3MRy7Bw", titulo: "Locke · La aventura del pensamiento (cap. 6)", canal: "Canal Filosofía", idioma: "Español" }],
     curiosidad: "La imagen de la tablilla en blanco es antigua: Aristóteles comparó el intelecto con una tablilla en la que no hay nada escrito (Sobre el alma III 4), y los escolásticos hablaban de «tabula rasa». Locke la hizo famosa con otra metáfora: el papel en blanco.",
     reflexion: "Si la mente es un papel en blanco, ¿quién escribió lo que hoy piensas? Haz una lista de tres ideas tuyas importantes y anota de qué experiencia vino cada una (familia, colegio, redes, amigos…).",
     quiz: [
@@ -340,7 +340,7 @@ const PARADAS = [
       { o: "all our ideas or more feeble perceptions are copies of our impressions or more lively ones", l: "en", es: "…todas nuestras ideas, o percepciones más débiles, son copias de nuestras impresiones, o percepciones más vivas.", ref: "Hume, Investigación sobre el entendimiento humano, E 2.5", nota: "Cotejado con Hume Texts Online (davidhume.org).", autor: "Hume" },
       { o: "All the objects of human reason or enquiry may naturally be divided into two kinds", l: "en", es: "Todos los objetos de la razón o investigación humana pueden dividirse naturalmente en dos clases…", ref: "Hume, Investigación, E 4.1", nota: "Cotejado con la misma fuente. Las dos clases: relaciones de ideas y cuestiones de hecho. Es la llamada «horquilla de Hume».", autor: "Hume" }
     ],
-    videos: [{ id: "wnpGmg8a760", t: "David Hume: aproximación a su teoría del conocimiento", canal: "Educatina" }],
+    videos: [{ id: "wnpGmg8a760", titulo: "David Hume: aproximación a su teoría del conocimiento", canal: "Educatina", idioma: "Español" }],
     curiosidad: "Hume propone un desafío: imagina una persona que ha visto todos los tonos de azul menos uno. Si le muestras la escala con un hueco, ¿podría imaginar el tono que falta sin haberlo visto nunca? Hume admite que probablemente sí… y que sería una excepción a su propia regla. Un filósofo honesto también muestra los puntos débiles de su teoría.",
     reflexion: "Hume diría: ¿de qué impresión viene la idea de «alma», de «suerte» o de «destino»? Elige una de esas palabras y busca la impresión de la que vendría. ¿La encontraste?",
     quiz: [
@@ -370,7 +370,7 @@ const PARADAS = [
       { o: "Custom, then, is the great guide of human life.", l: "en", es: "La costumbre es, pues, la gran guía de la vida humana.", ref: "Hume, Investigación, E 5.6", nota: "Cotejado con la misma fuente.", autor: "Hume" },
       { o: "It is that principle alone, which renders our experience useful to us, and makes us expect, for the future,", l: "en", es: "Es el único principio que hace útil nuestra experiencia y nos hace esperar, para el futuro…", ref: "Hume, Investigación, E 5.6", nota: "Continúa: «…una serie de acontecimientos semejantes a los que han aparecido en el pasado».", autor: "Hume" }
     ],
-    videos: [{ id: "wnpGmg8a760", t: "David Hume: aproximación a su teoría del conocimiento", canal: "Educatina" }],
+    videos: [{ id: "wnpGmg8a760", titulo: "David Hume: aproximación a su teoría del conocimiento", canal: "Educatina", idioma: "Español" }],
     curiosidad: "El filósofo Bertrand Russell ilustró el problema de Hume con un pollo: cada mañana el granjero le da de comer, y el pollo, por inducción, espera lo mismo para mañana… hasta el día en que el granjero viene a sacrificarlo. ¡Cuidado con generalizar a partir de la experiencia!",
     reflexion: "Hume dice que esperamos que el futuro sea como el pasado por costumbre. Busca un ejemplo en tu vida en que esa costumbre te falló. ¿Qué aprendiste? ¿Qué tiene que ver con los estereotipos?",
     quiz: [

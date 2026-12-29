@@ -97,6 +97,6 @@ const TEMA = {
    <div class="card click tile t-torre" onclick="ir('#/j/torre')"><div class="emo">👁️</div><h3>La torre del panóptico</h3><div class="muted">Foucault</div></div>
    <div class="card click tile t-lentes" onclick="ir('#/j/lentes')"><div class="emo">👓</div><h3>Ponte los lentes</h3><div class="muted">Conceptos en tu vida</div></div>
    <div class="card click tile t-decons" onclick="ir('#/j/deconstruir')"><div class="emo">🧩</div><h3>Deconstruye</h3><div class="muted">Derrida</div></div>
-   <div class="card click tile t-rank" onclick="ir('#/ranking')"><div class="emo">🏆</div><h3>Ranking</h3><div class="muted">Tu grupo ${esc(E.perfil.grupo)}</div></div>
+   <div class="card click tile t-rank" onclick="ir('#/ranking')"><div class="emo">🤝</div><h3>Mi equipo</h3><div class="muted">Tu grupo ${esc(E.perfil.grupo)}</div></div>
   </div>`
 };

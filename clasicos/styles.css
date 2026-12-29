@@ -340,3 +340,5 @@ body.sin-scroll{overflow:hidden}
 @media (max-width:380px){.izq{transform:translateX(-40px)} .der{transform:translateX(40px)} .avatares{grid-template-columns:repeat(6,minmax(0,1fr))} .causas-guia{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.barra,.tabbar,#polvo,.no-print{display:none!important} body{background:#fff;padding:0}}
+.btn.prim{background:var(--terracota);color:#2a0f04;box-shadow:0 5px 0 #9c3f1d}
+.btn.sec3{background:var(--azul);color:#0a1330;box-shadow:0 5px 0 #2f4fb0}

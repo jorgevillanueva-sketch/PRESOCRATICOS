@@ -90,6 +90,6 @@ const TEMA = {
    <div class="card click tile t-zorro" onclick="ir('#/j/zorro')"><div class="emo">🦊</div><h3>¿Zorro o león?</h3><div class="muted">Piensa como Maquiavelo</div></div>
    <div class="card click tile t-valla" onclick="ir('#/j/valladolid')"><div class="emo">🗣️</div><h3>Valladolid</h3><div class="muted">¿Las Casas o Sepúlveda?</div></div>
    <div class="card click tile t-tele" onclick="ir('#/j/telescopio')"><div class="emo">🔭</div><h3>Telescopio</h3><div class="muted">Mira con Galileo</div></div>
-   <div class="card click tile t-rank" onclick="ir('#/ranking')"><div class="emo">🏆</div><h3>Ranking</h3><div class="muted">Tu grupo ${esc(E.perfil.grupo)}</div></div>
+   <div class="card click tile t-rank" onclick="ir('#/ranking')"><div class="emo">🤝</div><h3>Mi equipo</h3><div class="muted">Tu grupo ${esc(E.perfil.grupo)}</div></div>
   </div>`
 };

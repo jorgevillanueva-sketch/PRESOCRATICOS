@@ -132,6 +132,6 @@ const TEMA = {
    <div class="card click tile t-tranvia" onclick="ir('#/j/tranvia')"><div class="emo">🚋</div><h3>El dilema del tranvía</h3><div class="muted">Seis dilemas</div></div>
    <div class="card click tile t-dano" onclick="ir('#/j/dano')"><div class="emo">🗽</div><h3>¿Se puede prohibir?</h3><div class="muted">Mill</div></div>
    <div class="card click tile t-estados" onclick="ir('#/j/estados')"><div class="emo">🔭</div><h3>Los tres estados</h3><div class="muted">Comte</div></div>
-   <div class="card click tile t-rank" onclick="ir('#/ranking')"><div class="emo">🏆</div><h3>Ranking</h3><div class="muted">Tu grupo ${esc(E.perfil.grupo)}</div></div>
+   <div class="card click tile t-rank" onclick="ir('#/ranking')"><div class="emo">🤝</div><h3>Mi equipo</h3><div class="muted">Tu grupo ${esc(E.perfil.grupo)}</div></div>
   </div>`
 };

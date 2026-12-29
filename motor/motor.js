@@ -100,12 +100,12 @@ async function enviar() {
   enviando = true;
   const lote = E.cola.slice(0, 150), cuerpo = JSON.stringify({ app: APP, eventos: lote });
   try {
-    await fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: cuerpo, keepalive: cuerpo.length < 60000 });
+    if (!(await enviarLote(url, cuerpo))) throw new Error("la hoja no confirmó");
     const ids = new Set(lote.map(e => e.id));
     E.cola = E.cola.filter(e => !ids.has(e.id));
     localStorage.setItem(`${APP}_ultimo_envio`, new Date().toISOString());
     guardar();
-  } catch (e) { /* sin conexión: se reintenta luego */ }
+  } catch (e) { /* sin conexión o sin confirmación: se reintenta luego */ }
   enviando = false;
   if (E.cola.length) programarEnvio(20000);
 }
@@ -120,12 +120,6 @@ function cerrarTiempo() {
 }
 document.addEventListener("visibilitychange", () => { if (document.hidden) { cerrarTiempo(); musica(false); } else { marca = Date.now(); if (E.ajustes.musica) musica(true); } });
 
-function racha() {
-  const d = hoy(); if (E.racha.ultimo === d) return;
-  const ayer = new Date(Date.now() - 864e5).toLocaleDateString("en-CA");
-  E.racha.dias = E.racha.ultimo === ayer ? E.racha.dias + 1 : 1; E.racha.ultimo = d; guardar();
-  registrar("ingreso", "app", `racha ${E.racha.dias} días`, null, E.racha.dias);
-}
 
 /* ------------------------------ sonido -------------------------------- */
 let ac = null;
@@ -219,7 +213,7 @@ function leer(texto, lang = "es") {
   if (v) u.voice = v; else if (lang !== "es") toast(`Tu teléfono no tiene voz para ${L.n}; puede sonar raro`);
   speechSynthesis.speak(u);
 }
-const botonOir = (texto, lang, rotulo) => `<button class="btn peq sec2" onclick='leer(${JSON.stringify(texto)},"${lang}")'>🔊 ${rotulo || (lang === "es" ? "Español" : LENGUA(lang).corto || LENGUA(lang).n)}</button>`;
+const botonOir = (texto, lang, rotulo) => `<button class="btn peq sec2" onclick="leer(${paraOnclick(texto)},"${lang}")">🔊 ${rotulo || (lang === "es" ? "Español" : LENGUA(lang).corto || LENGUA(lang).n)}</button>`;
 
 /* ------------------------------- router ------------------------------- */
 function ir(r) { if (location.hash === r) render(); else location.hash = r; }
@@ -240,7 +234,7 @@ function render() {
   document.body.dataset.vista = r || "inicio";
   pintarBarra();
   if (!E.perfil && r !== "master") { $("#app").innerHTML = vistaRegistro(); armarAvatares(); return; }
-  const vistas = { "": vistaInicio, ruta: vistaRuta, f: () => vistaParada(partes[1], partes[2] || "chat"), juegos: vistaJuegos, j: () => vistaJuego(partes[1]), logros: vistaLogros, perfil: vistaPerfil, mapa: vistaMapa, diario: vistaDiario, fuentes: vistaFuentes, certificado: vistaCertificado, master: vistaMaster, ranking: vistaRanking, glosario: vistaGlosario, serie: vistaSerie, ...(TEMA.vistas || {}) };
+  const vistas = { "": vistaInicio, ruta: vistaRuta, f: () => vistaParada(partes[1], partes[2] || "chat"), juegos: vistaJuegos, j: () => vistaJuego(partes[1]), logros: vistaLogros, perfil: vistaPerfil, mapa: vistaMapa, diario: vistaDiario, fuentes: vistaFuentes, certificado: vistaCertificado, master: vistaMaster, ranking: vistaRanking, ...VISTAS_COMUN, glosario: vistaGlosario, serie: vistaSerie, ...(TEMA.vistas || {}) };
   (vistas[r] || vistaInicio)(partes);
   window.scrollTo(0, 0);
 }
@@ -264,12 +258,12 @@ function vistaRegistro(editar = false, pre = null) {
   <div class="card"><h2>${editar ? "Editar mi perfil" : "Crea tu personaje"}</h2>
   <form onsubmit="crearPerfil(event, ${editar})">
   <label>Elige tu emblema</label><div class="avatares" id="avatares"></div>
-  <label>Tu apodo (lo verán tus compañeros en el ranking)</label><input id="rApodo" required minlength="3" maxlength="14" placeholder="${esc(TEMA.placeholderApodo || "Ej.: Pensador")}" value="${esc(p.apodo || "")}">
+  <label>Tu apodo (aparece en tus logros)</label><input id="rApodo" required minlength="3" maxlength="14" placeholder="${esc(TEMA.placeholderApodo || "Ej.: Pensador")}" value="${esc(p.apodo || "")}">
   <label>Nombres y apellidos (solo los ve tu profe)</label><input id="rNombre" required minlength="3" maxlength="80" autocomplete="name" placeholder="Ej.: Ana María Pérez" value="${esc(p.nombre || "")}">
   <div class="grid2"><div><label>Grado</label><select id="rGrado" required><option value="">Elige</option>${["10", "11", "Otro"].map(g => `<option ${p.grado === g ? "selected" : ""}>${g}</option>`).join("")}</select></div>
   <div><label>Grupo</label><input id="rGrupo" maxlength="10" placeholder="Ej.: 11A" required value="${esc(p.grupo || "")}"></div></div>
   <label>Código o documento (si tu profe lo pide)</label><input id="rCodigo" maxlength="20" value="${esc(p.codigo || "")}">
-  <p class="aviso">🔒 Tu nombre y tu avance llegan solo a tu profe, para acompañar tu aprendizaje. En el ranking, tus compañeros ven solo tu apodo y tu XP. No uses tu nombre real como apodo.</p>
+  <p class="aviso">🔒 Tu nombre y tu avance llegan solo a tu profe, para acompañar tu aprendizaje. No uses tu nombre real como apodo.</p>
   <button class="btn prim full" style="margin-top:8px">${editar ? "Guardar cambios" : esc(TEMA.botonEntrar || "¡Entrar!")}</button></form></div>
   ${editar ? "" : `<p class="muted" style="text-align:center"><a href="#/master">Soy docente: panel del profe</a>${VER_SERIE ? ` · <a href="#/serie">Otras apps de la serie</a>` : ""}</p>`}`;
 }
@@ -302,10 +296,11 @@ function vistaInicio() {
   racha();
   const sig = siguienteEstacion(), p = sig ? P(sig) : null;
   const hechas = ESTACIONES.filter(id => E.estaciones[id]?.hecha).length, fd = fraseDelDia();
-  pinta(`<div class="hero">${TEMA.heroArte ? TEMA.heroArte() : ""}<p class="muted">🔥 Racha: <b>${E.racha.dias} día(s)</b> · ${hechas}/${ESTACIONES.length} estaciones</p><h1 class="titulo peq">${esc(NIVELES[nivel()].nombre)}</h1></div>
+  pinta(`<div class="hero">${TEMA.heroArte ? TEMA.heroArte() : ""}<p class="muted">${textoDias()} · ${hechas}/${ESTACIONES.length} estaciones</p><h1 class="titulo peq">${esc(NIVELES[nivel()].nombre)}</h1></div>
   ${p ? `<div class="card click continuar" style="--c:${color(p)}" onclick="ir('#/f/${p.id}')"><span class="chip osc">▶ Sigue tu camino</span>
   <div class="fila" style="margin-top:8px"><span class="emo">${p.emoji}</span><div><div class="sec-n">${esc(SECCIONES[p.seccion].nombre)}</div><h2 style="margin:0">${esc(p.nombre)}</h2><div class="muted">${esc(p.lema)}</div></div></div></div>`
       : `<div class="card click continuar" onclick="ir('#/j/${TEMA.examen.id}')"><span class="chip osc">¡Ruta completa!</span><h2>${esc(TEMA.examen.n)} ${TEMA.examen.e}</h2></div>`}
+  ${inicioComun()}
   <div class="card frase-dia"><span class="chip">${esc(TEMA.fraseDia || "Frase del día")}</span><div class="original l-${fd.l}" lang="${fd.l}">${esc(fd.o)}</div>${fd.t ? `<div class="translit">${esc(fd.t)}</div>` : ""}<q>«${esc(fd.es)}»</q><div class="muted">— ${esc(fd.ref)}</div>
   <div class="fila" style="margin-top:8px">${botonOir(fd.o, fd.l)}${botonOir(fd.es, "es")}</div></div>
   ${TEMA.tiles ? TEMA.tiles() : ""}
@@ -327,7 +322,7 @@ function vistaRuta() {
       html += `<div class="camino">`;
     }
     const s = E.estaciones[p.id] || {}, lado = ["", "izq", "", "der"][k++ % 4];
-    html += `<button class="nodo ${lado} ${s.hecha ? "hecha" : ""} ${p.id === sig ? "siguiente" : ""}" onclick="ir('#/f/${p.id}')" style="--c:${color(p)}"><span class="bola">${p.emoji}</span><span class="nn">${esc(p.nombre)}</span><span class="estr">${s.intentos ? estrellas(s.quiz) : p.id === sig ? "¡Aquí!" : ""}</span></button>`;
+    html += `<button class="nodo ${lado} ${s.hecha ? "hecha" : ""} ${p.id === sig ? "siguiente" : ""}" onclick="ir('#/f/${p.id}')" style="--c:${color(p)}"><span class="bola">${p.emoji}${caraNodo(p)}</span><span class="nn">${esc(p.nombre)}</span><span class="estr">${s.intentos ? estrellas(s.quiz) : p.id === sig ? "¡Aquí!" : ""}</span></button>`;
   });
   pinta(html + `</div>`);
 }
@@ -339,7 +334,7 @@ function vistaParada(id, paso) {
   const p = P(id); if (!p) return ir("#/ruta");
   const s = est(id), c = color(p), pasos = pasosDe(p);
   const visto = { chat: s.chat, historias: s.ficha, original: s.original, video: s.video, reto: s.intentos > 0 };
-  pinta(`<div class="portada" style="--c:${c}"><div class="deco"></div><div class="ico">${p.emoji}</div><div class="sec-n">${esc(SECCIONES[p.seccion].nombre)}</div><h1 style="margin:.1em 0">${esc(p.nombre)}</h1><div class="gr"><span class="l-${p.l || ""}">${esc(p.orig || "")}</span>${p.orig ? " · " : ""}${esc(p.fechas)}</div><div class="lema">${esc(p.lema)}</div></div>
+  pinta(`<div class="portada" data-paso="${paso}" style="--c:${c}"><div class="deco"></div>${caraPortada(p)}<div class="sec-n">${esc(SECCIONES[p.seccion].nombre)}</div><h1 style="margin:.1em 0">${esc(p.nombre)}</h1><div class="gr"><span class="l-${p.l || ""}">${esc(p.orig || "")}</span>${p.orig ? " · " : ""}${esc(p.fechas)}</div><div class="lema">${esc(p.lema)}</div></div>
   <div class="pasos" style="grid-template-columns:repeat(${pasos.length},minmax(0,1fr))">${pasos.map(([k, e, n]) => `<button class="${k === paso ? "activo" : ""} ${visto[k] ? "visto" : ""}" onclick="ir('#/f/${id}/${k}')"><span>${visto[k] && k !== paso ? "✅" : e}</span>${n}</button>`).join("")}</div><div id="zona"></div>`);
   const z = $("#zona");
   const fn = { chat, historias, original: originalVista, video: videoVista, reto: retoTimer }[paso] || chat; fn(z, p);
@@ -347,18 +342,20 @@ function vistaParada(id, paso) {
 function siguientePaso(p, actual) { const ps = pasosDe(p).map(x => x[0]); return ps[ps.indexOf(actual) + 1] || "reto"; }
 const NOMBRE_PASO = (k) => ({ historias: "Ver sus historias 📖", original: PASO_ORIG().ir, video: "Ver el video 🎬", reto: "¡Al reto! ⚔️" })[k];
 function chat(z, p) {
+  if (previa(z, p, chat)) return;
   const guion = (CHATS[p.id] || []).slice(), q = QUIEN[p.id] || { n: p.quien, e: p.emoji };
-  z.innerHTML = `<div class="chat-top"><span class="mini" style="--c:${color(p)}">${q.e}</span><div><b>${esc(q.n)}</b><div class="muted en-linea">${esc(q.linea || TEMA.enLinea || "en línea")}</div></div></div><div class="chat" id="chat"></div><div id="chatFin"></div>`;
+  z.innerHTML = `<div class="chat-top"><span class="mini" style="--c:${color(p)}">${retratoDe(p.id, 56) || q.e}</span><div><b>${esc(q.n)}</b><div class="muted en-linea">${esc(q.linea || TEMA.enLinea || "en línea")}</div></div></div><div class="chat" id="chat"></div><div id="chatFin"></div>`;
   const cont = $("#chat"); let i = 0;
+  const cabeza = (on) => z.querySelector(".chat-top")?.classList.toggle("habla", on);
   const bajar = (el) => { try { el.scrollIntoView({ behavior: "smooth", block: "end" }); } catch { } };
-  const burbuja = (t, quien) => { const d = document.createElement("div"); if (quien === "f") { d.className = "quien"; d.innerHTML = `<span class="mini" style="--c:${color(p)}">${q.e}</span><div class="burbuja f">${esc(t)}</div>`; } else { d.className = "burbuja yo"; d.textContent = t; } cont.appendChild(d); bajar(d); };
+  const burbuja = (t, quien) => { const d = document.createElement("div"); if (quien === "f") { d.className = "quien"; d.innerHTML = `<span class="mini" style="--c:${color(p)}">${retratoDe(p.id, 56) || q.e}</span><div class="burbuja f">${esc(t)}</div>`; } else { d.className = "burbuja yo"; d.textContent = t; } cont.appendChild(d); bajar(d); };
   const sigue = () => {
     if (!document.body.contains(cont)) return;
     if (i >= guion.length) return fin();
     const g = guion[i++];
     if (g.f) {
-      const tip = document.createElement("div"); tip.className = "escribiendo"; tip.innerHTML = "<i></i><i></i><i></i>"; cont.appendChild(tip); bajar(tip);
-      setTimeout(() => { tip.remove(); burbuja(g.f, "f"); sfx("msg"); setTimeout(sigue, 450); }, Math.min(1500, 450 + g.f.length * 14));
+      const tip = document.createElement("div"); tip.className = "escribiendo"; tip.innerHTML = "<i></i><i></i><i></i>"; cont.appendChild(tip); bajar(tip); cabeza(true);
+      setTimeout(() => { tip.remove(); cabeza(false); burbuja(g.f, "f"); sfx("msg"); setTimeout(sigue, 450); }, Math.min(1500, 450 + g.f.length * 14));
     } else if (g.yo) {
       const op = document.createElement("div"); op.className = "opciones";
       op.innerHTML = g.yo.map((o, k) => `<button data-k="${k}">${esc(o.t)}</button>`).join(""); cont.appendChild(op); bajar(op);
@@ -381,7 +378,7 @@ function historias(z, p) {
   const fondos = TEMA.fondosHistoria ? TEMA.fondosHistoria(color(p)) : [`linear-gradient(160deg,${color(p)},#111)`];
   z.innerHTML = `<div class="historias" id="hist">${tarjetas.map((t, i) => `<div class="historia h${i % 4}" style="background:${fondos[i % fondos.length]}"><span class="num">${i + 1}/${tarjetas.length} · ${esc(t.tit)}</span><span class="grande">${t.e}</span><div>${esc(t.t)}</div></div>`).join("")}</div>
   <div class="puntos" id="pts">${tarjetas.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>
-  <div class="fila" style="justify-content:space-between;margin-top:12px"><button class="btn sec peq" id="ant" aria-label="Anterior">◀</button><button class="btn peq sec" onclick='leer(${JSON.stringify(tarjetas.map(t => t.t).join(". "))})'>🔊 Escuchar todo</button><button class="btn peq" id="sig" aria-label="Siguiente">▶</button></div><div id="histFin"></div>`;
+  <div class="fila" style="justify-content:space-between;margin-top:12px"><button class="btn sec peq" id="ant" aria-label="Anterior">◀</button><button class="btn peq sec" onclick="leer(${paraOnclick(tarjetas.map(t => t.t).join(". "))})">🔊 Escuchar todo</button><button class="btn peq" id="sig" aria-label="Siguiente">▶</button></div><div id="histFin"></div>`;
   const h = $("#hist"), pts = [...$("#pts").children]; let actual = 0;
   const mover = (k) => { k = Math.max(0, Math.min(tarjetas.length - 1, k)); h.scrollTo({ left: h.children[k].offsetLeft - h.offsetLeft - (h.clientWidth - h.children[k].offsetWidth) / 2, behavior: "smooth" }); };
   $("#ant").onclick = () => mover(actual - 1); $("#sig").onclick = () => mover(actual + 1);
@@ -397,12 +394,15 @@ function historias(z, p) {
   }, { passive: true });
   if (est(p.id).ficha) terminado();
 }
+/* Cuando no se pudo cotejar el original, «o» es solo el nombre de la obra y el texto va en «es». */
+const RESUMEN = (fr) => !ORIGINAL(fr.l) && !fr.autor && !!fr.es && fr.es !== fr.o;
 function originalVista(z, p) {
   const vistas = new Set();
   z.innerHTML = `<p class="aviso">${TEMA.avisoOriginal || "📜 Frases auténticas en su lengua original. Toca «Descifrar» para ver cómo se lee y qué significa."}</p>
-  ${p.frases.map((fr, i) => `<div class="pergamino l-${fr.l}" id="pap${i}"><div class="ref">${esc(fr.ref)}${ORIGINAL(fr.l) ? ` <span class="lengua">${esc(LENGUA(fr.l).n)}</span>` : ""}</div><div class="original l-${fr.l}" lang="${fr.l}">${esc(fr.o)}</div>
-  <div class="oculto">${fr.t ? `<div class="translit">${esc(fr.t)}</div>` : ""}${ORIGINAL(fr.l) ? `<blockquote>«${esc(fr.es)}»</blockquote>` : ""}${fr.nota ? `<div class="nota">${esc(fr.nota)}</div>` : ""}</div>
-  <div class="fila"><button class="btn peq oscuro" data-i="${i}">🔓 ${ORIGINAL(fr.l) ? "Descifrar" : "Comentario"}</button>${botonOir(fr.o.replace(/\[…\]/g, ""), fr.l)}${ORIGINAL(fr.l) ? botonOir(fr.es, "es") : ""}</div></div>`).join("")}
+  ${p.frases.map((fr, i) => { const R0 = RESUMEN(fr), dos = ORIGINAL(fr.l) || (fr.es && fr.es !== fr.o); return `<div class="pergamino l-${fr.l} ${R0 ? "resumen" : ""}" id="pap${i}"><div class="ref">${esc(fr.ref)}${ORIGINAL(fr.l) ? ` <span class="lengua">${esc(LENGUA(fr.l).n)}</span>` : ""}</div>
+  ${R0 ? `<div class="obra-orig">${esc(fr.o)}${fr.t ? ` · <i>${esc(fr.t)}</i>` : ""}</div><blockquote>${esc(fr.es)}</blockquote>` : `<div class="original l-${fr.l}" lang="${fr.l}">${esc(fr.o)}</div>`}
+  <div class="oculto">${fr.t && !R0 ? `<div class="translit">${esc(fr.t)}</div>` : ""}${dos && !R0 ? `${ORIGINAL(fr.l) ? "" : `<small class="muted">En español de hoy:</small>`}<blockquote>«${esc(fr.es)}»</blockquote>` : ""}${fr.nota ? `<div class="nota">${esc(fr.nota)}</div>` : ""}</div>
+  <div class="fila"><button class="btn peq oscuro" data-i="${i}">🔓 ${ORIGINAL(fr.l) ? "Descifrar" : "Comentario"}</button>${botonOir(R0 ? fr.es : fr.o.replace(/\[…\]/g, ""), fr.l)}${ORIGINAL(fr.l) ? botonOir(fr.es, "es") : ""}</div></div>`; }).join("")}
   <p class="muted" style="font-size:.82rem">${TEMA.notaVoz || ""} <a href="#/glosario">Ver glosario</a></p>
   <div id="grFin"></div>`;
   const fin = () => {
@@ -432,10 +432,7 @@ function videoVista(z, p) {
   });
   if (est(p.id).video) fin();
 }
-function retoTimer(z, p) {
-  z.innerHTML = `<div class="card" style="text-align:center"><div style="font-size:3rem">⚔️</div><h2>Reto: ${esc(p.nombre)}</h2><p class="muted">${p.quiz.length} preguntas · 20 segundos cada una · responde rápido y haz combos 🔥</p><button class="btn prim full" id="go">¡Empezar!</button></div>`;
-  $("#go").onclick = () => quiz(z, p.quiz, { titulo: p.quien, item: p.id, tiempo: 20, alTerminar: (ac, tot, pts) => terminarEstacion(p, ac, tot, pts) });
-}
+function retoTimer(z, p) { entradaReto(z, p, p.nombre); }
 function terminarEstacion(p, ac, tot, pts) {
   const s = est(p.id), pct = Math.round(ac / tot * 100);
   const mejora = Math.max(0, ac - s.aciertos);
@@ -447,61 +444,11 @@ function terminarEstacion(p, ac, tot, pts) {
   revisarInsignias();
   const sig = ESTACIONES[ESTACIONES.indexOf(p.id) + 1];
   return `<div class="card" style="text-align:center"><div style="font-size:3.4rem">${pct >= 60 ? "🏅" : "💪"}</div><h2>${ac} de ${tot} · ${pts} puntos</h2><div class="estrellas-gr">${estrellas(pct)}</div>
-  <p>${pct >= 60 ? "¡Estación superada! 🎉" : "Casi. Necesitas 60 %. Repasa las historias y vuelve 💪"}</p></div>
-  <div class="card"><h3>🖋️ Para tu diario (+15 XP)</h3><p>${esc(p.reflexion)}</p><textarea id="refl" rows="4" placeholder="Escribe lo que piensas y por qué (mínimo 20 letras)…"></textarea>
-  <button class="btn sec3 full" style="margin-top:8px" onclick="guardarReflexion('${p.id}')">Guardar reflexión</button></div>
+  <p>${pct >= 60 ? "¡Estación superada! 🎉" : "Necesitas 60 %. Mira abajo lo que conviene repasar, vuelve a las historias e inténtalo otra vez 💪"}</p></div>
+  ${cuadroDiario(p.id, p.reflexion)}
   <div class="fila"><button class="btn sec" onclick="ir('#/f/${p.id}/reto')">🔁 Repetir</button>${sig && pct >= 60 ? `<button class="btn" style="flex:1" onclick="ir('#/f/${sig}')">Siguiente: ${P(sig).emoji} ${esc(P(sig).nombre)} ➜</button>` : `<button class="btn" onclick="ir('#/f/${p.id}/historias')">Repasar</button>`}</div>`;
 }
-function guardarReflexion(pid, campo = "#refl", pregunta) {
-  const t = $(campo).value.trim();
-  if (t.length < 20) return toast("Escribe un poquito más (mínimo 20 letras) ✍️");
-  const norma = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9ñ]+/g, " ").trim();
-  if (E.reflexiones.some(r => norma(r.texto) === norma(t))) return toast("Esa reflexión ya está en tu diario. Escribe una idea nueva: las repetidas no cuentan ✍️");
-  const p = P(pid);
-  E.reflexiones.push({ id: uuid(), fid: pid, pregunta: pregunta || p?.reflexion || "", texto: t, fecha: new Date().toISOString() }); guardar();
-  registrar("reflexion", pid, `${pregunta || p?.reflexion || ""} ⟶ ${t}`);
-  sumarXP(15, "Reflexión guardada"); revisarInsignias();
-  $(campo).closest(".card").innerHTML = `<h3>✅ ¡Guardada en tu diario!</h3><p class="muted">${esc(t)}</p>`;
-}
 
-/* --------------------------- motor de quiz ---------------------------- */
-function quiz(zona, preguntas, { titulo, item, alTerminar, n, tiempo = 0, vidas = 0 }) {
-  const preparar = (lista) => lista.map(q => ({ ...q, ops: barajar(q.o.map((t, k) => ({ t, ok: k === q.r }))) }));
-  let ps = preparar(barajar(preguntas).slice(0, n || preguntas.length));
-  let i = 0, ac = 0, combo = 0, pts = 0, vida = vidas, reloj = null;
-  const [vLlena, vVacia] = TEMA.vidas || ["❤️", "🖤"];
-  const paso = () => {
-    clearInterval(reloj);
-    if (i >= ps.length || (vidas && vida <= 0)) { zona.innerHTML = alTerminar(ac, i, pts); return; }
-    if (vidas && i === ps.length - 1) ps = ps.concat(preparar(barajar(preguntas)));
-    const q = ps[i];
-    zona.innerHTML = `<div class="card"><div class="hud"><span class="chip">${esc(titulo)}</span><span class="combo ${combo >= 3 ? "fuego" : ""}">${combo >= 2 ? `🔥 x${Math.min(combo, 5)}` : ""}</span><span>${vidas ? `<span class="vidas">${vLlena.repeat(vida)}${vVacia.repeat(vidas - vida)}</span>` : `${i + 1}/${ps.length}`}</span></div>
-    ${tiempo ? `<div class="reloj"><i id="rl" style="width:100%"></i></div>` : `<div class="progreso"><i style="width:${i / ps.length * 100}%"></i></div>`}
-    <div class="muted" style="text-align:right;font-weight:700">⭐ ${pts} pts</div><div class="pregunta">${q.html ? q.p : esc(q.p)}</div>
-    ${q.ops.map((o, k) => `<button class="opcion" data-k="${k}">${esc(o.t)}</button>`).join("")}<div id="expl"></div></div>`;
-    const t0 = Date.now();
-    let hecho = false;
-    const responder = (k) => {
-      if (hecho) return; hecho = true; clearInterval(reloj);
-      const ok = k >= 0 && q.ops[k].ok, seg = (Date.now() - t0) / 1000;
-      zona.querySelectorAll(".opcion").forEach((x, j) => { x.disabled = true; if (q.ops[j].ok) x.classList.add("ok"); });
-      if (k >= 0 && !ok) zona.querySelectorAll(".opcion")[k].classList.add("mal");
-      if (ok) { ac++; combo++; const bonus = tiempo ? Math.max(0, Math.round((tiempo - seg) * 5)) : 0; pts += (100 + bonus) * Math.min(combo, 5); sfx(combo >= 3 ? "combo" : "ok"); vibrar(30); }
-      else { combo = 0; if (vidas) vida--; sfx("mal"); vibrar([80, 40, 80]); }
-      registrar("respuesta", item, q.txt || q.p, ok, Math.round(seg));
-      const ultimo = vidas ? vida <= 0 : i + 1 >= ps.length;
-      $("#expl", zona).innerHTML = `<div class="explica">${k < 0 ? "⏰ ¡Se acabó el tiempo! " : ok ? (combo >= 3 ? `🔥 ¡Combo x${Math.min(combo, 5)}! ` : "✅ ¡Correcto! ") : "❌ Casi. "}${esc(q.e || "")}</div><button class="btn full" style="margin-top:10px" id="sigQ">${ultimo ? "Ver resultado" : "Siguiente"} ➜</button>`;
-      $("#sigQ", zona).onclick = () => { i++; paso(); };
-    };
-    zona.querySelectorAll(".opcion").forEach(b => b.onclick = () => responder(+b.dataset.k));
-    if (tiempo) reloj = setInterval(() => {
-      const rl = $("#rl"); if (!rl || !document.body.contains(rl)) return clearInterval(reloj);
-      const r = 1 - (Date.now() - t0) / (tiempo * 1000); rl.style.width = Math.max(0, r * 100) + "%";
-      if (r <= 0) responder(-1); else if (r < .25 && Math.round(r * 40) % 2 === 0) sfx("tic");
-    }, 100);
-  };
-  paso();
-}
 
 /* ------------------------------- juegos ------------------------------- */
 /* Motor de clasificación: cada carta va a una de varias cajas. */
@@ -553,9 +500,9 @@ function ordenar(z, items, { id, intro, insignia, cierre = "" }) {
 const JB = TEMA.juegosBase || {};
 const JUEGOS = [
   ...JUEGOS_APP,
-  { id: "arena", e: JB.arena?.e || "⚡", n: JB.arena?.n || "Relámpago", d: "Preguntas sin fin, 3 vidas y 15 segundos.", fn: jArena },
+  { id: "arena", e: JB.arena?.e || "⚡", n: JB.arena?.n || "Relámpago", d: "Preguntas sin fin, 3 vidas y el reloj corriendo.", fn: jArena },
   { id: "quien", e: JB.quien?.e || "🗣️", n: JB.quien?.n || "¿Quién lo dijo?", d: JB.quien?.d || "Lee la frase original y adivina su autor.", fn: jQuien },
-  { id: "vocab", e: TEMA.glosario.icono, n: "Reto de vocabulario", d: "10 palabras clave, 25 segundos cada una.", fn: jVocab },
+  { id: "vocab", e: TEMA.glosario.icono, n: "Reto de vocabulario", d: "10 palabras clave con el reloj corriendo.", fn: jVocab },
   { id: "cronos", e: "⏳", n: "Línea del tiempo", d: "Ordena los grandes momentos de la época.", fn: jCronos },
   { id: TEMA.examen.id, e: TEMA.examen.e, n: TEMA.examen.n, d: "15 preguntas. Con 80 % ganas tu certificado.", fn: jExamen }
 ];
@@ -579,7 +526,7 @@ function vistaJuego(id) {
 }
 const todasPreguntas = () => PARADAS.flatMap(p => p.quiz.map(q => ({ ...q, e: `${q.e} (${p.quien})` })));
 function jArena(z) {
-  z.innerHTML = `<div class="card" style="text-align:center"><div style="font-size:3rem">${(TEMA.vidas || ["❤️"])[0].repeat(3)}</div><p>Preguntas de <b>todas</b> las estaciones, una tras otra. Tienes <b>3 vidas</b> y <b>15 segundos</b> por pregunta. Los combos multiplican tus puntos 🔥</p><button class="btn prim full" id="go">¡Empezar!</button></div>`;
+  z.innerHTML = `<div class="card" style="text-align:center"><div style="font-size:3rem">${(TEMA.vidas || ["❤️"])[0].repeat(3)}</div><p>Preguntas de <b>todas</b> las estaciones, una tras otra. Tienes <b>3 vidas</b> y un <b>reloj</b> por pregunta. Los combos multiplican tus puntos 🔥</p><button class="btn prim full" id="go">¡Empezar!</button></div>`;
   $("#go").onclick = () => quiz(z, todasPreguntas(), { titulo: JUEGOS.find(j => j.id === "arena").n, item: "arena", tiempo: 15, vidas: 3, alTerminar: (ac, t, pts) => resultadoJuego("arena", pts, `<p>Respondiste bien ${ac} preguntas.</p>`, true) });
 }
 JUEGOS.find(j => j.id === "arena").puntos = true;
@@ -621,33 +568,12 @@ function jCronos(z) {
   pintar();
 }
 
-/* ------------------------------ ranking ------------------------------- */
-let rkGrupo = null;
-async function vistaRanking() {
-  if (rkGrupo === null) rkGrupo = E.perfil.grupo;
-  pinta(`<h1 class="titulo peq">🏆 Ranking</h1><div class="pasos" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="${rkGrupo ? "activo" : ""}" onclick="rkGrupo=E.perfil.grupo;vistaRanking()"><span>👥</span>Mi grupo ${esc(E.perfil.grupo)}</button><button class="${rkGrupo ? "" : "activo"}" onclick="rkGrupo='';vistaRanking()"><span>🌎</span>Todo el colegio</button></div><div id="rk"><div class="card muted" style="text-align:center">Cargando ranking… ⏳</div></div>
-  <p class="aviso">Solo se muestran apodos y XP de ${esc(TEMA.nombre)}. El ranking se actualiza cada pocos minutos.</p>`);
-  const z = $("#rk"), url = urlRegistro();
-  enviar();
-  if (!url || !navigator.onLine) { z.innerHTML = `<div class="card muted" style="text-align:center">📡 Necesitas internet para ver el ranking.</div>`; return; }
-  if (!(await revisarCartero())) { z.innerHTML = `<div class="card muted" style="text-align:center">⏳ El ranking se activará cuando tu profe conecte ${esc(TEMA.nombre)} a su hoja de registro. Tu progreso está guardado en tu teléfono y se enviará solo.</div>`; return; }
-  try {
-    const r = await (await fetch(`${url}?accion=ranking&app=${APP}&grupo=${encodeURIComponent(rkGrupo)}`)).json();
-    const L = r.ranking || [];
-    if (!document.body.contains(z)) return;
-    if (!L.length) { z.innerHTML = `<div class="card muted" style="text-align:center">Todavía no hay nadie. ¡Sé el primero! 🚀</div>`; return; }
-    const mio = (x) => x.apodo === E.perfil.apodo && x.grupo === E.perfil.grupo;
-    const p = [L[1], L[0], L[2]];
-    z.innerHTML = `<div class="podio">${p.map((x, k) => x ? `<div class="p${[2, 1, 3][k]}"><span class="e">${["🥈", "🥇", "🥉"][k]}</span>${esc(x.apodo)}<br><small>${esc(x.xp)} XP</small></div>` : "<div></div>").join("")}</div>
-    ${L.map((x, i) => `<div class="rk ${mio(x) ? "yo2" : ""}"><span class="pos">${i + 1}</span><b>${esc(x.apodo)}</b>${rkGrupo ? "" : `<span class="muted">${esc(x.grupo)}</span>`}<span class="xp">${esc(x.xp)} XP</span></div>`).join("")}`;
-  } catch { if (document.body.contains(z)) z.innerHTML = `<div class="card muted" style="text-align:center">No se pudo cargar el ranking. Intenta más tarde.</div>`; }
-}
 
 /* ------------------------------ logros -------------------------------- */
 function vistaLogros() {
   const n = nivel();
   pinta(`<h1 class="titulo peq">🏅 Logros</h1><div class="card"><h3>Nivel ${n + 1}: ${esc(NIVELES[n].nombre)}</h3><p class="muted">${E.xp} XP${NIVELES[n + 1] ? ` · te faltan ${NIVELES[n + 1].xp - E.xp} XP para «${esc(NIVELES[n + 1].nombre)}»` : " · ¡Nivel máximo!"}</p>
-  <div class="kpis"><div class="kpi"><b>${ESTACIONES.filter(id => E.estaciones[id]?.hecha).length}/${ESTACIONES.length}</b>estaciones</div><div class="kpi"><b>${Object.keys(E.insignias).length}/${INSIGNIAS.length}</b>insignias</div><div class="kpi"><b>${E.reflexiones.length}</b>reflexiones</div><div class="kpi"><b>${E.racha.dias}🔥</b>racha</div></div></div>
+  <div class="kpis"><div class="kpi"><b>${ESTACIONES.filter(id => E.estaciones[id]?.hecha).length}/${ESTACIONES.length}</b>estaciones</div><div class="kpi"><b>${Object.keys(E.insignias).length}/${INSIGNIAS.length}</b>insignias</div><div class="kpi"><b>${E.reflexiones.length}</b>reflexiones</div><div class="kpi"><b>${E.racha.dias}</b>días de estudio</div></div></div>
   <h2>Insignias</h2><div class="insignias">${INSIGNIAS.map(b => `<div class="insignia click ${E.insignias[b.id] ? "si" : ""}" onclick="toast('${esc(b.desc).replace(/'/g, "\\'")}')"><b>${b.emoji}</b>${esc(b.nombre)}</div>`).join("")}</div>
   <h2 style="margin-top:20px">Niveles</h2><div class="card">${NIVELES.map((l, i) => `<div class="fila" style="margin:5px 0;${i > n ? "opacity:.45" : ""}"><span class="num">${i + 1}</span>${esc(l.nombre)} <span class="muted">(${l.xp} XP)</span></div>`).join("")}</div>
   ${E.certificado ? `<a class="btn full" href="#/certificado">📜 Ver mi certificado</a>` : ""}`);
@@ -667,11 +593,11 @@ function vistaDiario() {
   const pendientes = PARADAS.filter(p => !E.reflexiones.some(r => r.fid === p.id));
   pinta(`<h1 class="titulo peq">🖋️ Diario filosófico</h1><p class="muted">${TEMA.introDiario || "Tu profe lee tus reflexiones. Di qué piensas y <b>por qué</b>."}</p>
   <div class="card"><label>Elige una pregunta</label><select id="dSel">${pendientes.concat(PARADAS.filter(p => !pendientes.includes(p))).map(p => `<option value="${p.id}">${p.emoji} ${esc(p.nombre)}</option>`).join("")}</select>
-  <p id="dPreg" style="font-size:1.05rem;font-weight:600"></p><textarea id="dTxt" rows="4" placeholder="Tu reflexión…"></textarea><button class="btn sec3 full" style="margin-top:8px" id="dBtn">Guardar (+15 XP)</button></div>
+  <p id="dPreg" style="font-size:1.05rem;font-weight:600"></p><textarea id="dTxt" rows="5" placeholder="Di qué piensas y por qué…" oninput="contarPalabras(this)"></textarea>${ayudaDiario("#dTxt")}<button class="btn sec3 full" style="margin-top:8px" id="dBtn">Guardar (+15 XP)</button></div>
   ${E.reflexiones.slice().reverse().map(r => `<div class="card"><span class="chip">${esc(P(r.fid)?.nombre || r.fid)}</span> <span class="muted">${new Date(r.fecha).toLocaleDateString("es-CO")}</span><p class="muted"><i>${esc(r.pregunta)}</i></p><p>${esc(r.texto)}</p></div>`).join("") || `<p class="muted" style="text-align:center">Aún no tienes reflexiones.</p>`}`);
   const act = () => $("#dPreg").textContent = P($("#dSel").value).reflexion;
   $("#dSel").onchange = act; act();
-  $("#dBtn").onclick = () => { if ($("#dTxt").value.trim().length < 20) return toast("Escribe un poquito más (mínimo 20 letras) ✍️"); guardarReflexion($("#dSel").value, "#dTxt"); setTimeout(() => render(), 1300); };
+  $("#dBtn").onclick = () => { if (guardarReflexion($("#dSel").value, "#dTxt")) setTimeout(() => render(), 1300); };
 }
 
 /* ------------------------------ glosario ------------------------------ */
@@ -707,7 +633,7 @@ function abrirPalabra(i) {
   let hz = $("#hoja"); if (!hz) { hz = document.createElement("div"); hz.id = "hoja"; document.body.appendChild(hz); }
   hz.innerHTML = `<div class="velo" onclick="cerrarPalabra()"></div><div class="hoja" role="dialog" aria-modal="true" aria-label="${esc(w.t)}" style="--c:${qc}">
   <div class="hoja-top"><button class="cerrar" onclick="cerrarPalabra()" aria-label="Cerrar">✕</button><span class="chip osc">${esc(qn)} · ${esc(LENGUA(w.l).n)}</span>
-  <div class="original grande l-${w.l}" lang="${w.l}">${esc(w.o)}</div><div class="translit">${esc(w.t)}</div><button class="btn peq oscuro" onclick='leer(${JSON.stringify(w.o.split(" · ")[0])},"${w.l}")'>🔊 Oír en ${esc(LENGUA(w.l).n)}</button></div>
+  <div class="original grande l-${w.l}" lang="${w.l}">${esc(w.o)}</div><div class="translit">${esc(w.t)}</div><button class="btn peq oscuro" onclick="leer(${paraOnclick(w.o.split(" · ")[0])},"${w.l}")">🔊 Oír en ${esc(LENGUA(w.l).n)}</button></div>
   <div class="hoja-cuerpo">
    <div class="bloque"><span class="ic">🗣️</span><div><h4>Se lee más o menos así</h4><div class="silabas">${silabas}</div><small class="muted">La sílaba resaltada lleva el acento.</small></div></div>
    <div class="bloque"><span class="ic">📖</span><div><h4>Significa literalmente</h4><p class="lit">${esc(w.lit)}</p></div></div>
@@ -771,6 +697,7 @@ function vistaPerfil() {
   <div class="card"><h3>☁️ Mi progreso llega solo a mi profe</h3><p class="muted">${E.cola.length ? `Pendientes por enviar: ${E.cola.length} (se envían solos cuando hay internet${cartero.ok ? "" : ` y tu profe active el registro de ${esc(TEMA.nombre)}`}).` : "✅ Todo enviado."}${ult ? ` Último envío: ${new Date(ult).toLocaleString("es-CO")}` : ""}</p>
   <button class="btn peq" onclick="enviar().then(()=>{toast('☁️ Sincronizado');render()})">Enviar ahora</button></div>
   <div class="card"><h3>🔊 Sonido</h3><div class="fila"><button class="btn peq ${E.ajustes.sfx ? "" : "sec"}" onclick="alternar('sfx');render()">Efectos: ${E.ajustes.sfx ? "sí" : "no"}</button><button class="btn peq ${E.ajustes.musica ? "" : "sec"}" onclick="alternar('musica');render()">${esc(TEMA.musica?.nombre || "Música")}: ${E.ajustes.musica ? "sí" : "no"}</button></div></div>
+  ${perfilComun()}
   <div class="card"><h3>📲 Instalar en tu teléfono</h3><p class="muted">Android (Chrome): menú ⋮ → <b>Instalar aplicación</b>. iPhone (Safari): botón Compartir → <b>Agregar a inicio</b>. Funciona sin internet.</p>${instalable ? `<button class="btn peq" onclick="instalar()">Instalar ${esc(TEMA.nombre)}</button>` : ""}</div>
   <div class="card"><p class="muted">${esc(TEMA.nombre)} v${esc(CFG.VERSION || "")} · <a href="#/fuentes">Fuentes</a> · <a href="#/diario">Diario</a> · <a href="#/glosario">Glosario</a>${VER_SERIE ? ` · <a href="#/serie">La serie</a>` : ""} · <a href="#/master">Panel del profe</a></p></div>`);
 }
@@ -826,7 +753,7 @@ function lista() {
   const o = { grupo: (a, c) => (a.grupo + a.nombre).localeCompare(c.grupo + c.nombre), xp: (a, c) => c.xp - a.xp, aciertos: (a, c) => (a.resp ? a.ok / a.resp : 0) - (c.resp ? c.ok / c.resp : 0), ultimo: (a, c) => String(c.ultimo).localeCompare(String(a.ultimo)) };
   return L.sort(o[M.orden]);
 }
-const NOMBRE_ITEM = (id) => P(id)?.nombre || JUEGOS.find(j => j.id === id)?.n || id;
+const NOMBRE_ITEM = (id) => ({ repaso: "Repaso", lectura: "Lectura crítica", duelo_pares: "Duelo entre compañeros" })[id] || P(id)?.nombre || JUEGOS.find(j => j.id === id)?.n || id;
 function dibujarPanel() {
   const D = M.datos, T = D.estudiantes, R = lista();
   const grupos = [...new Set(T.map(s => s.grupo))].sort(), grados = [...new Set(T.map(s => s.grado))].sort();
@@ -860,7 +787,7 @@ async function verEstudiante(id) {
   try {
     const j = await (await fetch(`${urlRegistro()}?accion=estudiante&app=${APP}&id=${encodeURIComponent(id)}&clave=${encodeURIComponent(claveProfe())}`)).json();
     const ev = (j.eventos || []).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
-    const et = { glosario: "📖 Glosario", registro: "📝 Registro", chat: "💬 Chat", ficha: "📖 Historias", original: "📜 Textos originales", video: "🎬 Video", respuesta: "❓ Respuesta", reto: "⚔️ Reto", juego: "🎲 Juego", reflexion: "🖋️ Reflexión", insignia: "🏅 Insignia", nivel: "⬆️ Nivel", tiempo: "⏱️ Tiempo", ingreso: "🔥 Ingreso", mapa: "🗺️ Mapa", perfil: "✏️ Perfil" };
+    const et = { glosario: "📖 Glosario", registro: "📝 Registro", chat: "💬 Chat", ficha: "📖 Historias", original: "📜 Textos originales", video: "🎬 Video", respuesta: "❓ Respuesta", reto: "⚔️ Reto", juego: "🎲 Juego", reflexion: "🖋️ Reflexión", insignia: "🏅 Insignia", nivel: "⬆️ Nivel", tiempo: "⏱️ Tiempo", ingreso: "🗓️ Ingreso", mapa: "🗺️ Mapa", perfil: "✏️ Perfil", lectura: "📖 Lectura crítica", previa: "🤔 Antes de empezar", plan: "🧭 Plan" };
     const z = $("#det"); if (!z) return;
     z.innerHTML = `<div class="card"><h3>🖋️ Reflexiones</h3>${ev.filter(e => e.tipo === "reflexion").map(e => `<div style="margin:10px 0;border-left:3px solid var(--acento);padding-left:10px"><span class="muted">${new Date(e.fecha).toLocaleString("es-CO")} · ${esc(NOMBRE_ITEM(e.item))}</span><p>${esc(e.detalle)}</p></div>`).join("") || `<p class="muted">Sin reflexiones.</p>`}</div>
     <div class="card"><h3>🧾 Trazabilidad (últimos ${ev.length} registros)</h3><div class="scroll-x"><table class="tabla"><tr><th>Fecha</th><th>Acción</th><th>Detalle</th><th></th></tr>

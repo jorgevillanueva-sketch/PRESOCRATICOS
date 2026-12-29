@@ -78,6 +78,6 @@ const TEMA = {
    <div class="card click tile t-disputa" onclick="ir('#/j/disputatio')"><div class="emo">⚔️</div><h3>Disputatio</h3><div class="muted">Arma un artículo de Tomás</div></div>
    <div class="card click tile t-ley" onclick="ir('#/j/ley')"><div class="emo">⚖️</div><h3>¿Ley o violencia?</h3><div class="muted">Juzga con Tomás</div></div>
    <div class="card click tile t-navaja" onclick="ir('#/j/navaja')"><div class="emo">🪒</div><h3>La navaja de Ockham</h3><div class="muted">Corta lo que sobra</div></div>
-   <div class="card click tile t-rank" onclick="ir('#/ranking')"><div class="emo">🏆</div><h3>Ranking</h3><div class="muted">Tu grupo ${esc(E.perfil.grupo)}</div></div>
+   <div class="card click tile t-rank" onclick="ir('#/ranking')"><div class="emo">🤝</div><h3>Mi equipo</h3><div class="muted">Tu grupo ${esc(E.perfil.grupo)}</div></div>
   </div>`
 };

@@ -299,7 +299,7 @@ body.sin-sesion #cursos,body.sin-sesion #buscar,body.sin-sesion #profe,body.sin-
       ["🧭", "Explorador", "Abriste todo lo de un periodo", abiertosTodos],
       ["🏅", "App conquistada", "Superaste todas las estaciones de una app", term >= 1],
       ["✍️", "Pluma filosófica", "Escribiste 10 reflexiones", sum("reflexiones") >= 10],
-      ["🔥", "Constancia", "5 días seguidos de estudio", racha >= 5],
+      ["🔥", "Constancia", "5 días de estudio", racha >= 5],
       ["🏛️", "Periodo 1 superado", "Terminaste todas las apps del periodo 1", periodoListo("10", 1) || periodoListo("11", 1)],
       ["⛪", "Periodo 2 superado", "Terminaste todas las apps del periodo 2", periodoListo("10", 2) || periodoListo("11", 2)],
       ["💡", "Periodo 3 superado", "Terminaste todas las apps del periodo 3", periodoListo("10", 3) || periodoListo("11", 3)],
@@ -436,7 +436,7 @@ body.sin-sesion #cursos,body.sin-sesion #buscar,body.sin-sesion #profe,body.sin-
       <label for="cNombre">Nombres y apellidos</label><input id="cNombre" required minlength="5" maxlength="80" autocomplete="name" placeholder="Ej.: Pérez Gómez Ana María">
       <div class="dos"><div><label for="cGrado">Grado</label><select id="cGrado" required><option value="">Elige</option><option>10</option><option>11</option></select></div>
       <div><label for="cGrupo">Grupo</label><input id="cGrupo" required maxlength="4" placeholder="10B"></div></div>
-      <label for="cApodo">Apodo para el ranking</label><input id="cApodo" required minlength="3" maxlength="14" placeholder="Ej.: Lechuza Sabia"><p class="ayuda">Tus compañeros verán solo tu apodo. No pongas tu nombre real.</p>
+      <label for="cApodo">Tu apodo</label><input id="cApodo" required minlength="3" maxlength="14" placeholder="Ej.: Lechuza Sabia"><p class="ayuda">Es el nombre que ves en tus apps. No pongas tu nombre real.</p>
       <label for="cCodigo">Código o documento (solo si tu profe lo pide)</label><input id="cCodigo" maxlength="20">
       <label for="cUsuario">Inventa tu usuario</label><input id="cUsuario" required minlength="4" maxlength="24" autocapitalize="none" autocomplete="username" placeholder="Ej.: ana.perez"><p class="ayuda">De 4 a 24 letras o números, sin espacios ni tildes. Puedes usar punto.</p>
       <div class="dos"><div><label for="cClave">Crea tu clave</label><input id="cClave" type="password" required minlength="6" maxlength="40" autocomplete="new-password"></div>

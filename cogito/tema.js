@@ -91,6 +91,6 @@ const TEMA = {
    <div class="card click tile t-genio" onclick="ir('#/j/genio')"><div class="emo">😈</div><h3>¿Puedo dudar?</h3><div class="muted">Contra el genio maligno</div></div>
    <div class="card click tile t-bin" onclick="ir('#/j/binario')"><div class="emo">🧮</div><h3>Binario</h3><div class="muted">Calcula como Leibniz</div></div>
    <div class="card click tile t-plano" onclick="ir('#/j/plano')"><div class="emo">📍</div><h3>Plano cartesiano</h3><div class="muted">Puntos y filósofos</div></div>
-   <div class="card click tile t-rank" onclick="ir('#/ranking')"><div class="emo">🏆</div><h3>Ranking</h3><div class="muted">Tu grupo ${esc(E.perfil.grupo)}</div></div>
+   <div class="card click tile t-rank" onclick="ir('#/ranking')"><div class="emo">🤝</div><h3>Mi equipo</h3><div class="muted">Tu grupo ${esc(E.perfil.grupo)}</div></div>
   </div>`
 };

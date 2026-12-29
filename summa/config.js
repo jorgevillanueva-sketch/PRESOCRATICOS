@@ -7,5 +7,5 @@ window.APP_CONFIG = {
   /* true = los estudiantes ven el enlace «Otras apps de la serie»; false = solo ven esta app. */
   MOSTRAR_SERIE: false,
   NOMBRE_COLEGIO: "",
-  VERSION: "1.0.1"
+  VERSION: "2.0.0"
 };

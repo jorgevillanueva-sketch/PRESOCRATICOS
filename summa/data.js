@@ -78,7 +78,7 @@ const PARADAS = [
       { o: "Existit ergo procul dubio aliquid quo maius cogitari non valet, et in intellectu et in re.", l: "la", es: "Existe, pues, sin duda alguna algo mayor que lo cual nada puede pensarse, tanto en el entendimiento como en la realidad.", ref: "Anselmo, Proslogion 2", nota: "La conclusión del argumento. «In re» significa «en la cosa», es decir, en la realidad.", autor: "Anselmo de Canterbury" },
       { o: "Neque enim quaero intelligere ut credam, sed credo ut intelligam.", l: "la", es: "No busco entender para creer, sino que creo para entender.", ref: "Anselmo, Proslogion 1", nota: "Frase muy citada, según la edición de F. S. Schmitt; no pudimos cotejarla en línea con la edición crítica, así que la damos como lectura estándar.", autor: "Anselmo de Canterbury" }
     ],
-    videos: [{ id: "a_MmXpSo_Fc", t: "San Anselmo de Canterbury y el argumento ontológico bien explicado", canal: "POLIZONYNAUFRAGO" }],
+    videos: [{ id: "a_MmXpSo_Fc", titulo: "San Anselmo de Canterbury y el argumento ontológico bien explicado", canal: "POLIZONYNAUFRAGO", idioma: "Español" }],
     curiosidad: "Anselmo cuenta que la idea del argumento lo obsesionaba tanto que no lo dejaba comer ni dormir, y que incluso le distraía en la oración. Cuando por fin la encontró, la escribió en tablillas de cera… que se rompieron o se perdieron dos veces antes de pasarlas a pergamino, según su biógrafo Eadmero.",
     reflexion: "¿Te convence el argumento de Anselmo? Piensa en la «isla perfecta» de Gaunilón: ¿por qué no basta imaginar algo perfecto para que exista? ¿O sí hay algo especial en la idea de Dios?",
     quiz: [
@@ -198,7 +198,7 @@ const PARADAS = [
       { o: "ابن رشد", t: "Ibn Rushd", l: "es", es: "Puesto que la religión es verdadera y llama al estudio que conduce a la verdad, sabemos que la demostración no lleva a contradecirla: la verdad no se opone a la verdad, sino que concuerda con ella y da testimonio a su favor.", ref: "Averroes, Tratado decisivo (Faṣl al-maqāl) (resumen)", nota: "Escrito en árabe hacia 1179-1180. Damos un resumen fiel del pasaje más famoso, no una cita literal." },
       { o: "ابن رشد", t: "Ibn Rushd", l: "es", es: "En nuestras sociedades no se conocen las capacidades de las mujeres, porque solo se las toma para tener hijos y criarlos; por eso viven como plantas, son una carga para los hombres, y esa es una de las causas de la pobreza de las ciudades.", ref: "Averroes, Exposición de la República de Platón (resumen)", nota: "Pasaje muy estudiado (ediciones de E. I. J. Rosenthal y de M. Cruz Hernández). Es una crítica a su propia sociedad, aunque la comparación con las plantas hoy se discute. Resumen, no cita literal." }
     ],
-    videos: [{ id: "9rqUx_UwrpM", t: "Averroes, el «comentador»", canal: "SER Podcast" }],
+    videos: [{ id: "9rqUx_UwrpM", titulo: "Averroes, el «comentador»", canal: "SER Podcast", idioma: "Español" }],
     curiosidad: "En el fresco «La escuela de Atenas» de Rafael (1509-1511), entre Platón, Aristóteles, Pitágoras y Euclides, aparece un hombre con turbante que la tradición identifica con Averroes. Y Dante lo puso en el Limbo, junto a los grandes sabios antiguos, como «el que hizo el gran comentario».",
     reflexion: "Averroes era juez y filósofo. ¿Crees que un juez necesita filosofía? ¿Para qué? Piensa en cómo decide un juez cuando la ley parece decir dos cosas distintas.",
     quiz: [
@@ -316,7 +316,7 @@ const PARADAS = [
       { o: "Prima autem et manifestior via est, quae sumitur ex parte motus.", l: "la", es: "La primera y más clara vía es la que se toma del movimiento.", ref: "Tomás de Aquino, ST I, q. 2, a. 3", nota: "«Movimiento» (motus) en sentido aristotélico: cualquier cambio, el paso de la potencia al acto.", autor: "Tomás de Aquino" },
       { o: "et hoc omnes intelligunt Deum.", l: "la", es: "Y a esto todos lo llaman Dios.", ref: "Tomás de Aquino, ST I, q. 2, a. 3 (final de la primera vía)", nota: "Cada vía termina con una fórmula parecida: llegamos a un primer motor, «y a esto todos lo entienden como Dios».", autor: "Tomás de Aquino" }
     ],
-    videos: [{ id: "Rnq0r4YhGQ0", t: "Las 5 vías de Tomás de Aquino, explicación fácil", canal: "Explainerstv" }],
+    videos: [{ id: "Rnq0r4YhGQ0", titulo: "Las 5 vías de Tomás de Aquino, explicación fácil", canal: "Explainerstv", idioma: "Español" }],
     curiosidad: "Tomás escribió que la existencia de Dios no es evidente para nosotros (contra Anselmo) y que por eso necesitamos argumentos. Pero también dijo que la mayoría de las personas llega a Dios por la fe, porque no todos tienen tiempo ni preparación para la filosofía. ¡Muy realista!",
     reflexion: "La quinta vía dice que las cosas sin inteligencia actúan hacia un fin, como una flecha lanzada por un arquero. ¿Te convence? ¿Cómo respondería alguien que conoce la teoría de la evolución?",
     quiz: [
@@ -438,7 +438,7 @@ const PARADAS = [
       { o: "Non sunt multiplicanda entia sine necessitate.", l: "la", es: "No hay que multiplicar los entes sin necesidad.", ref: "John Punch (Poncius), comentario a Duns Escoto, ed. Wadding, Lyon/Lovaina 1639", nota: "¡Sorpresa! La famosa «navaja de Ockham» en esta forma no aparece en las obras de Ockham. La escribió el franciscano irlandés John Punch en 1639, como un «axioma común». Ockham expresó la misma idea con otras palabras." },
       { o: "novacula Occami", l: "es", es: "No se debe suponer una pluralidad sin necesidad.", ref: "Guillermo de Ockham, idea que repite en varias obras, como su Comentario a las Sentencias (resumen)", nota: "Es el principio que Ockham usa una y otra vez. No lo cotejamos con la edición crítica (Opera philosophica et theologica, Universidad de San Buenaventura, Nueva York), así que lo damos como resumen." }
     ],
-    videos: [{ id: "FD0ZCBRl4L0", t: "La navaja de Ockham, o cómo un monje de la Edad Media cortó las barbas al mismísimo Platón", canal: "infoLibre" }],
+    videos: [{ id: "FD0ZCBRl4L0", titulo: "La navaja de Ockham, o cómo un monje de la Edad Media cortó las barbas al mismísimo Platón", canal: "infoLibre", idioma: "Español" }],
     curiosidad: "Según una leyenda muy repetida, Ockham le dijo al emperador Luis de Baviera: «Defiéndeme con la espada y yo te defenderé con la pluma». No hay pruebas de que lo dijera, pero resume bien su alianza. Y el protagonista de «El nombre de la rosa», de Umberto Eco, se llama Guillermo de Baskerville en homenaje a él.",
     reflexion: "Aplica la navaja de Ockham a un rumor o a una teoría de conspiración que hayas oído. ¿Cuál es la explicación más sencilla que funciona? ¿Por qué a veces preferimos las explicaciones complicadas?",
     quiz: [

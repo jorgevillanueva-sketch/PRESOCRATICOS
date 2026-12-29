@@ -155,7 +155,7 @@
     else if (est.motivo === "grado") { titulo = nom + " es de " + est.curso + ".º"; cuando = "Tu aula es la de " + gradoActual() + ".º. Allí están las apps que te corresponden."; boton = "Ir a mi aula"; }
     else { titulo = nom + " todavía está cerrada"; cuando = est.falta || (est.desde ? "Se abre el " + fechaLarga(est.desde) + "." : (AP.mensaje || "Tu profe la abrirá cuando llegue su momento.")); }
     d.innerHTML = '<div style="max-width:420px"><div style="font-size:64px;line-height:1">🔒</div>' +
-      '<h2 style="margin:14px 0 8px;font-size:1.5rem">' + titulo + '</h2>' +
+      '<h2 style="margin:14px 0 8px;font-size:1.5rem;color:#fff7ff;font-family:inherit">' + titulo + '</h2>' +
       '<p style="margin:0 0 20px;color:#c9b8f0;font-size:1.05rem">' + cuando.replace(/[<>&]/g, "") + '</p>' +
       '<a href="' + base + '" style="display:inline-block;background:#ffd23f;color:#2a0f5c;font-weight:700;text-decoration:none;border-radius:16px;padding:14px 22px;box-shadow:0 4px 0 #c49a00">' + boton + '</a>' +
       '<p style="margin-top:26px;font-size:.85rem"><a href="#/master" style="color:#c9b8f0">Soy docente</a></p></div>';

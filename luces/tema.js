@@ -108,6 +108,6 @@ const TEMA = {
    <div class="card click tile t-poder" onclick="ir('#/j/poderes')"><div class="emo">🏛️</div><h3>¿Qué poder es?</h3><div class="muted">Montesquieu en Colombia</div></div>
    <div class="card click tile t-citas" onclick="ir('#/j/citas')"><div class="emo">🕵️</div><h3>¿Cita real o falsa?</h3><div class="muted">Caza frases atribuidas</div></div>
    <div class="card click tile t-juicio" onclick="ir('#/j/juicio')"><div class="emo">⛓️</div><h3>Juicio ilustrado</h3><div class="muted">Juzga como Beccaria</div></div>
-   <div class="card click tile t-rank" onclick="ir('#/ranking')"><div class="emo">🏆</div><h3>Ranking</h3><div class="muted">Tu grupo ${esc(E.perfil.grupo)}</div></div>
+   <div class="card click tile t-rank" onclick="ir('#/ranking')"><div class="emo">🤝</div><h3>Mi equipo</h3><div class="muted">Tu grupo ${esc(E.perfil.grupo)}</div></div>
   </div>`
 };

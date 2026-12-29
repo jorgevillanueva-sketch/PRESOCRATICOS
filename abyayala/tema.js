@@ -133,6 +133,6 @@ const TEMA = {
    <div class="card click tile t-tejido" onclick="ir('#/j/tejido')"><div class="emo">🧶</div><h3>Teje la mochila</h3><div class="muted">Responde y teje</div></div>
    <div class="card click tile t-calco" onclick="ir('#/j/inventamos')"><div class="emo">💡</div><h3>¿Calco o creación?</h3><div class="muted">Simón Rodríguez</div></div>
    <div class="card click tile t-rio" onclick="ir('#/j/naturaleza')"><div class="emo">🌊</div><h3>La naturaleza en el tribunal</h3><div class="muted">Ríos con derechos</div></div>
-   <div class="card click tile t-rank" onclick="ir('#/ranking')"><div class="emo">🏆</div><h3>Ranking</h3><div class="muted">Tu grupo ${esc(E.perfil.grupo)}</div></div>
+   <div class="card click tile t-rank" onclick="ir('#/ranking')"><div class="emo">🤝</div><h3>Mi equipo</h3><div class="muted">Tu grupo ${esc(E.perfil.grupo)}</div></div>
   </div>`
 };
