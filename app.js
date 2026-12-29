@@ -199,13 +199,13 @@ function pinta(html) { $("#app").innerHTML = html; }
 let avatarSel = AVATARES[0];
 function vistaRegistro(editar = false) {
   const p = (editar && E.perfil) || {};
-  return `${editar ? "" : `<div class="hero"><div class="big">🏛️</div><h1>¡Bienvenid@ a ARJÉ!</h1>
+  return `${editar ? "" : `<div class="hero"><div class="big">🏛️</div><h1>¡Te damos la bienvenida a ARJÉ!</h1>
   <p class="muted">Viaja 2600 años atrás, chatea con los primeros filósofos y descubre de qué está hecho TODO.</p></div>`}
   <div class="card"><h2>${editar ? "Editar mi perfil" : "Crea tu personaje"}</h2>
   <form onsubmit="crearPerfil(event, ${editar})">
   <label>Elige tu avatar</label><div class="avatares" id="avatares"></div>
   <label>Tu apodo (aparece en tus logros)</label><input id="rApodo" required minlength="3" maxlength="14" placeholder="Ej.: LaReinaDelLogos" value="${esc(p.apodo || "")}">
-  <label>Nombres y apellidos (solo los ve tu profe)</label><input id="rNombre" required minlength="3" maxlength="80" autocomplete="name" placeholder="Ej.: Ana María Pérez" value="${esc(p.nombre || "")}">
+  <label>Apellidos y nombres, como en la lista (solo los ve tu profe)</label><input id="rNombre" required minlength="3" maxlength="80" autocomplete="off" placeholder="Ej.: Pérez Gómez Ana María" value="${esc(p.nombre || "")}">
   <div class="grid2"><div><label>Grado</label><select id="rGrado" required><option value="">Elige</option>${["10", "11", "Otro"].map(g => `<option ${p.grado === g ? "selected" : ""}>${g}</option>`).join("")}</select></div>
   <div><label>Grupo</label><input id="rGrupo" maxlength="10" placeholder="Ej.: 10A" required value="${esc(p.grupo || "")}"></div></div>
   <label>Código o documento (si tu profe lo pide)</label><input id="rCodigo" maxlength="20" value="${esc(p.codigo || "")}">

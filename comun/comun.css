@@ -134,3 +134,4 @@ html .estreno b{font-family:var(--tit,inherit);font-size:1.4rem;line-height:1.1;
 }
 .reto-cab .chip,.hud .chip{overflow-wrap:anywhere}
 html .opcion,html .pregunta,html .hud{overflow-wrap:anywhere}
+html .avatares button{padding:0}

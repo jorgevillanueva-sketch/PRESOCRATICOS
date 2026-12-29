@@ -259,7 +259,7 @@ function vistaRegistro(editar = false, pre = null) {
   <form onsubmit="crearPerfil(event, ${editar})">
   <label>Elige tu emblema</label><div class="avatares" id="avatares"></div>
   <label>Tu apodo (aparece en tus logros)</label><input id="rApodo" required minlength="3" maxlength="14" placeholder="${esc(TEMA.placeholderApodo || "Ej.: Pensador")}" value="${esc(p.apodo || "")}">
-  <label>Nombres y apellidos (solo los ve tu profe)</label><input id="rNombre" required minlength="3" maxlength="80" autocomplete="name" placeholder="Ej.: Ana María Pérez" value="${esc(p.nombre || "")}">
+  <label>Apellidos y nombres, como en la lista (solo los ve tu profe)</label><input id="rNombre" required minlength="3" maxlength="80" autocomplete="off" placeholder="Ej.: Pérez Gómez Ana María" value="${esc(p.nombre || "")}">
   <div class="grid2"><div><label>Grado</label><select id="rGrado" required><option value="">Elige</option>${["10", "11", "Otro"].map(g => `<option ${p.grado === g ? "selected" : ""}>${g}</option>`).join("")}</select></div>
   <div><label>Grupo</label><input id="rGrupo" maxlength="10" placeholder="Ej.: 11A" required value="${esc(p.grupo || "")}"></div></div>
   <label>Código o documento (si tu profe lo pide)</label><input id="rCodigo" maxlength="20" value="${esc(p.codigo || "")}">

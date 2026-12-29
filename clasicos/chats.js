@@ -13,7 +13,7 @@ const QUIEN = {
 const CHATS = {
   atenas: [
     { f: "¡Χαῖρε! (Khaîre, «¡alégrate!», así se saludaban los griegos) 👋 Soy la lechuza de Atenea, la diosa de la sabiduría 🦉" },
-    { f: "Bienvenid@ a Atenas, siglo V antes de Cristo. Aquí hay democracia, teatro y discusiones en cada esquina 🏛️" },
+    { f: "Te doy la bienvenida a Atenas, siglo V antes de Cristo. Aquí hay democracia, teatro y discusiones en cada esquina 🏛️" },
     { f: "Los presocráticos preguntaban «¿de qué está hecho todo?». Aquí la pregunta cambió…" },
     { yo: [
       { t: "¿Cuál es la nueva pregunta?", r: "«¿Cómo debemos vivir?». ¿Qué es la justicia, la valentía, la amistad? 🤔 Preguntas para la plaza, no solo para el cielo." },
