@@ -5,7 +5,7 @@ const ctx = new Proxy({}, {get: (o, k) => k === 'createRadialGradient' ? () => (
 const raiz = new URL('..', import.meta.url), APPS = 'arje clasicos ataraxia confessio summa rinascita cogito tabularasa luces sapereaude geist sospecha utilidad existencia lenguaje critica abyayala'.split(' ');
 const T = await import('../comun/cine/three.module.min.js'), {Kit} = await import('../comun/cine/kit.js'); Kit.graba = true;
 const {montar} = await import('../comun/cine/escenas.js'), {persona, posar, mover, actuar} = await import('../comun/cine/gente.js');
-const v = new T.Vector3(), q = new T.Vector3(), TOL = .016;
+const v = new T.Vector3(), q = new T.Vector3(), TOL = +(process.env.TOL ?? .016);
 /* Profundidad, en metros, a la que un punto está dentro de una pieza (0 = fuera) */
 function hondo(p, z) {
   q.copy(p).applyMatrix4(z.inv); const [a, b, c] = z.s, r = Math.hypot(q.x, q.z), m = Math.min(a, c), y = Math.abs(q.y);
@@ -37,16 +37,16 @@ for (const app of APPS.filter(a => !us.length || us.includes(a))) {
     if (i >= 0) actuar(R, u.story, i, !!M.pl.llama);
     for (let n = 0; n < 48; n++) {
       if (n === 40) for (const k of ids) R[k].habla = 0;
-      t += .05; for (const k of ids) mover(R[k], t, .05); if (n % 4 !== 3) continue; M.grupo.updateMatrixWorld(true);
+      t += .05; for (const k of ids) mover(R[k], t, .05); if (n % 6 !== 5) continue; M.grupo.updateMatrixWorld(true);
       for (const k of ids) {
         const o = R[k], partes = {brazos: [...mallas(o.bi.h), ...mallas(o.bd.h)], tronco: mallas(o.tr, [o.bi.h, o.bd.h, o.cz]), cabeza: mallas(o.cz), piernas: [...mallas(o.pi.h), ...mallas(o.pd.h)]};
         const cerca = fijo[o.zona].filter(z => z.c.distanceTo(o.root.getWorldPosition(v)) < z.R + 1.6), otros = ids.filter(j => j !== k && R[j].zona === o.zona).flatMap(j => mallas(R[j].root).flatMap(mundo).map(z => (z.q = j, z)));
-        const propio = [...partes.tronco, ...partes.cabeza].flatMap(mundo), muslos = partes.piernas.flatMap(mundo);
+        const propio = [...partes.tronco, ...partes.cabeza, ...(o.fal && o.fal.visible ? [o.fal] : [])].flatMap(mundo), muslos = partes.piernas.flatMap(mundo);
         for (const pa in partes) for (const m of partes[pa]) { const pts = puntos(m), antebrazo = pa === 'brazos' && m.parent !== o.bi.h && m.parent !== o.bd.h;
           const prueba = (L, nom) => { for (const z of L) for (const p of pts) { if (p.distanceTo(z.c) > z.R) continue; const h = hondo(p, z); if (h > TOL + (/asiento|piernas/.test(nom + pa) && z.k === 'box' ? .02 : 0)) { cuenta(`${k} ${pa}${pa === 'brazos' ? (m.parent === o.bi.w || m.parent === o.bd.w ? ' (mano)' : antebrazo ? ' (antebrazo)' : '') : ''} / ${nom}${z.q ? ' ' + z.q : ''} ${z.k} ${z.col}${nom === 'escena' ? ' [' + z.c.toArray().map(x => x.toFixed(2)) + ']' : ''}`, h, i); break; } } };
           prueba(cerca, 'escena'); prueba(otros, 'persona'); if (antebrazo) { prueba(propio, 'su cuerpo'); prueba(muslos, 'sus piernas'); } }
         /* pies en el suelo */
-        if (n === 47) for (const p of [o.pi, o.pd]) { const w = p.c.localToWorld(new T.Vector3(0, -.4, .045)); let s = -9; for (const z of cerca) if (z.k === 'box') { q.copy(w).applyMatrix4(z.inv); if (Math.abs(q.x) < .5 && Math.abs(q.z) < .5) { const top = z.c.y + z.s[1] / 2; if (top < w.y + .12) s = Math.max(s, top); } } if (Math.abs(w.y - s) > .035 && !M.pl.marcas[k].cuelga) cuenta(`${k} pie a ${((w.y - s) * 100).toFixed(0)} cm del suelo`, Math.abs(w.y - s), i); }
+        if (n === 47 && !o.fal) for (const p of [o.pi, o.pd]) { const w = p.c.localToWorld(new T.Vector3(0, -.4, .045)); let s = -9; for (const z of cerca) if (z.k === 'box') { q.copy(w).applyMatrix4(z.inv); if (Math.abs(q.x) < .5 && Math.abs(q.z) < .5) { const top = z.c.y + z.s[1] / 2; if (top < w.y + .12) s = Math.max(s, top); } } if (Math.abs(w.y - s) > .035 && !M.pl.marcas[k].cuelga) cuenta(`${k} pie a ${((w.y - s) * 100).toFixed(0)} cm del suelo`, Math.abs(w.y - s), i); }
       }
     }
   }

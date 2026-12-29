@@ -342,3 +342,10 @@ body.sin-scroll{overflow:hidden}
 @media print{.barra,.tabbar,#polvo,.no-print{display:none!important} body{background:#fff;padding:0}}
 .btn.prim{background:var(--terracota);color:#2a0f04;box-shadow:0 5px 0 #9c3f1d}
 .btn.sec3{background:var(--azul);color:#0a1330;box-shadow:0 5px 0 #2f4fb0}
+
+/* contraste revisado */
+.btn.azul{background:#2f5fd0}
+.portada .sec-n,.continuar .sec-n,.continuar .muted{color:#ffe8d6}
+.papiro .ref{color:#5a3a1a}
+.portada{background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--c) 62%,#2a120a),#2a120a 78%)}
+.continuar{box-shadow:inset 0 0 0 999px rgba(30,12,6,.3)}

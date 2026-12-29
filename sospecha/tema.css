@@ -158,3 +158,9 @@ input:focus,textarea:focus,select:focus{outline:3px solid #e0a526;outline-offset
 #toast{background:var(--tinta);color:#fbf8f1;border:0;border-radius:2px;box-shadow:3px 3px 0 var(--rojo)}
 .video{border:2px solid var(--tinta);border-radius:2px}
 @media print{body{background:#fff}#fondo{display:none}.certificado{box-shadow:none}}
+
+/* contraste revisado */
+.tile[class*=" t-"]{box-shadow:inset 0 0 0 999px rgba(0,0,0,.14)}
+:root{--suave:#4d483f}
+.portada .sec-n{color:var(--tinta)}
+.carpeta .sello{color:#9d2418}

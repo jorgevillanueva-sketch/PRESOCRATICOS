@@ -163,3 +163,11 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--oro);outline-off
 .video{border:3px solid var(--plomo);box-shadow:0 0 0 1.5px var(--oro)}
 @media (prefers-reduced-motion:reduce){.roseton .luz{animation:none}.rueda-svg{transition:none}}
 @media print{body{background:#fff;color:#000}}
+
+/* contraste revisado */
+.btn.prim{background:linear-gradient(180deg,#c93a3a,#a92727)}
+.btn.sec3{background:linear-gradient(180deg,#3f6fce,#2a529f)}
+.portada{box-shadow:inset 0 0 0 999px rgba(20,10,20,.24)}
+.vitral-cab{box-shadow:inset 0 0 0 999px rgba(20,10,20,.24)}
+.vitral-cab{box-shadow:inset 0 0 0 999px rgba(20,10,20,.36)}
+.vitral-cab small{opacity:1}

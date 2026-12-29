@@ -32,7 +32,7 @@
          tres familias diseñadas en Argentina. */
 :root{
   --bg:#f5ead6; --bg2:#ecdcbf; --card:#fffaf0; --card2:#f8eedb; --linea:#dcc8a5;
-  --acento:#c1440e; --acento2:#1f7a5c; --acento3:#1d3f8f; --texto:#2a1a12; --suave:#6b5a4a; --ok:#1f7a5c; --mal:#b0185e;
+  --acento:#b03c0a; --acento2:#1f7a5c; --acento3:#1d3f8f; --texto:#2a1a12; --suave:#6b5a4a; --ok:#1f7a5c; --mal:#b0185e;
   --btn-txt:#fffaf0; --btn-sombra:rgba(42,26,18,.3); --r:12px; --rb:10px;
   --terra:#c1440e; --verde:#1f7a5c; --anil:#1d3f8f; --maiz:#e8a317; --cochi:#b0185e; --tinta:#2a1a12; --crudo:#f5ead6;
   --faja:repeating-linear-gradient(90deg,#c1440e 0 18px,#e8a317 18px 22px,#1f7a5c 22px 40px,#f5ead6 40px 43px,#1d3f8f 43px 61px,#b0185e 61px 65px);
@@ -186,3 +186,8 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--maiz);outline-of
 .mapa .lugar circle:first-child{stroke:#2a1a12;stroke-width:.5}
 #toast{background:var(--maiz);color:var(--tinta);border:2px solid var(--tinta);border-radius:999px;font-family:var(--tit);font-weight:800;box-shadow:0 4px 0 var(--tinta)}
 @media (prefers-reduced-motion:reduce){.hero-tejido .mochila{animation:none}#tierra{transition:none!important}}
+
+/* contraste revisado */
+.continuar h2{color:#fff}
+.continuar .sec-n,.continuar .muted{color:#fff}
+.btn:where(:not(.sec,.sec2,.sec3,.prim)){background:#ab3a0a}

@@ -216,9 +216,10 @@ function vistaPlan() {
 /* Lo que se ve en el inicio, debajo de «Sigue tu camino». */
 function inicioComun() {
   const v = vencidas().length, L = LEC(), hechas = L.filter(l => (E.lecturas || {})[l.id] !== undefined).length;
-  return `${tarjetaPlan()}<div class="grid2"><div class="card click tile" onclick="ir('#/repaso')"><div class="emo">🔁</div><h3>Repaso</h3><div class="muted">${v ? `${v} para hoy` : "Al día"}</div></div>
+  const estreno = typeof ESCENA !== "undefined" && !E.escena ? `<div class="card click estreno" onclick="ir('#/escena')"><img src="escena/cartel.jpg" alt="" width="960" height="600"><div><span>🎬 Escena de un minuto</span><b>${esc(ESCENA.t)}</b></div></div>` : "";
+  return `${estreno}${tarjetaPlan()}<div class="grid2"><div class="card click tile" onclick="ir('#/repaso')"><div class="emo">🔁</div><h3>Repaso</h3><div class="muted">${v ? `${v} para hoy` : "Al día"}</div></div>
   ${L.length ? `<div class="card click tile" onclick="ir('#/lecturas')"><div class="emo">📖</div><h3>Lectura crítica</h3><div class="muted">${hechas}/${L.length} · tipo Saber 11</div></div>` : ""}
-  ${typeof ESCENA !== "undefined" ? `<div class="card click tile" onclick="ir('#/escena')"><div class="emo">🎬</div><h3>Escena</h3><div class="muted">${esc(ESCENA.t)}</div></div>` : ""}
+  ${typeof ESCENA !== "undefined" && E.escena ? `<div class="card click tile" onclick="ir('#/escena')"><div class="emo">🎬</div><h3>Escena</h3><div class="muted">${esc(ESCENA.t)}</div></div>` : ""}
   <div class="card click tile" onclick="ir('#/duelo')"><div class="emo">🤝</div><h3>Duelo</h3><div class="muted">Con un compañero</div></div></div>`;
 }
 /* Pausa: una sola vez por sesión, a los 25 minutos de uso. */
@@ -291,6 +292,38 @@ async function abrirCopia(inp) {
     if (!confirm(`¿Reemplazar el avance de este celular (${E.xp} XP) por el de la copia (${Number(e.xp) || 0} XP)?`)) return;
     localStorage.setItem(CLAVE, JSON.stringify(e)); location.reload();
   } catch { toast("Ese archivo no es una copia válida"); }
+}
+
+/* ------------------------------ escena animada -------------------------------- */
+/* El cine (three.js, comun/cine/) se carga solo aquí. Si el equipo no puede con 3D, quedan el texto y la voz. */
+const CINE = new URL("cine/", document.currentScript.src).href;
+const VOCES_ESCENA = {}; let vozEscena = null;
+function nombreEscena(q) { return { nati: "Nati", mateo: "Mateo", socrates: "Sócrates", platon: "Platón", zenon: "Zenón", agustin: "Agustín", tomas: "Fray Tomás", alberto: "Alberto Magno", falsborda: "Orlando Fals Borda", chano: "Don Chano", lou: "Lou Salomé", harriet: "Harriet Taylor" }[q] || q[0].toUpperCase() + q.slice(1); }
+function callarEscena() { if (vozEscena) { vozEscena.onended = vozEscena.onerror = null; vozEscena.pause(); vozEscena = null; } }
+async function decirEscena(i, _q, { onend } = {}) {
+  callarEscena(); const a = vozEscena = new Audio(); a.onended = () => onend && onend(); a.onerror = () => { };  /* sin audio: el cine avanza solo por tiempo */
+  try { const n = `escena/${String(i + 1).padStart(2, "0")}.mp3`; VOCES_ESCENA[i] = VOCES_ESCENA[i] || URL.createObjectURL(await (await fetch(n)).blob()); if (vozEscena !== a) return; a.src = VOCES_ESCENA[i]; await a.play(); } catch { }
+}
+function vistaEscena() {
+  if (typeof ESCENA === "undefined") return ir("#/");
+  const S = ESCENA, vista = !!E.escena, quienes = [...new Set(S.d.map(l => l[0]))].map(nombreEscena);
+  pinta(`<h1 class="titulo peq">🎬 ${esc(S.t)}</h1><div class="card cartel"><img src="escena/cartel.jpg" alt="${esc(quienes.join(", "))} en la escena" width="960" height="600"><div><b>${esc(S.lugar)}</b><p class="muted">Con ${esc(quienes.slice(0, -1).join(", "))} y ${esc(quienes.at(-1))}. Dura cerca de un minuto.</p><button class="btn prim full" id="verE">▶ ${vista ? "Ver otra vez" : "Ver la escena"}</button><p class="muted" id="avE" role="status"></p></div></div>
+  <div class="card"><h3>Para pensar</h3><p>${esc(S.p)}</p><button class="btn sec" onclick="ir('#/f/${S.fid}')">Ir a la estación</button></div>
+  <details class="card"><summary><b>Leer el diálogo</b></summary>${S.d.map(([q, t], i) => `<p><button class="btn peq sec" onclick="decirEscena(${i})" aria-label="Escuchar la frase ${i + 1}">🔊</button> <b>${esc(nombreEscena(q))}:</b> ${esc(t)}</p>`).join("")}</details>
+  <p class="muted">Es un diálogo imaginado: los personajes no dijeron estas frases así. Las ideas salen de: ${esc(S.f)}</p>`);
+  $("#verE").onclick = async (ev) => {
+    const b = ev.currentTarget, av = $("#avE"); b.disabled = true; av.textContent = "Preparando la escena…";
+    const color = { nati: "#ff8a93", mateo: "#5fd6d2" }, tonos = ["#ffd23f", "#b9a2ff", "#9be08a"], cast = {}; [...new Set(S.d.map(l => l[0]))].forEach((q, i) => cast[q] = { name: nombreEscena(q), color: color[q] || tonos[i % 3] });
+    const musica = E.ajustes.musica; if (musica) alternar("musica");
+    try {
+      const { abrir } = await import(CINE + "cine.js");
+      await abrir({ id: MIAPP(), ep: S.t, scene: S.lugar, story: S.d, esc: S, p: S.p, f: S.f }, { cast, play: decirEscena, stop: callarEscena, quiet: matchMedia("(prefers-reduced-motion: reduce)").matches, voz: () => vozEscena && vozEscena.duration ? vozEscena.currentTime / Math.max(.2, vozEscena.duration - .25) : null,
+        ir: () => ir(`#/f/${S.fid}`), alcerrar: () => { if (musica && !E.ajustes.musica) alternar("musica"); },
+        alfin: (papel) => { if (!E.escena) { E.escena = 1; sumarXP(10, "Escena vista"); } registrar("escena", S.fid, papel ? `Actuó como ${nombreEscena(papel)}` : `Vio «${S.t}»`); guardar(); } });
+      av.textContent = "";
+    } catch (e) { console.warn(e); if (musica && !E.ajustes.musica) alternar("musica"); av.textContent = "Este equipo no pudo mostrar la escena en 3D. Puedes leerla y escucharla aquí abajo."; const d = document.querySelector("#app details"); if (d) d.open = true; }
+    b.disabled = false;
+  };
 }
 
 /* ----------------------------- rutas compartidas ------------------------------ */

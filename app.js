@@ -243,7 +243,7 @@ function vistaInicio() {
       : `<div class="card click continuar" onclick="ir('#/j/oraculo')"><span class="chip">¡Ruta completa!</span><h2>Enfrenta al Oráculo 🏺</h2></div>`}
   ${inicioComun()}
   <div class="grid2">
-   <div class="card click" onclick="ir('#/j/arena')" style="background:linear-gradient(135deg,#ff8a3d,#ff4fa3)"><div style="font-size:2.2rem">⚡</div><h3>Arena</h3><div style="font-size:.85rem">3 vidas. ¿Cuántas aguantas?</div></div>
+   <div class="card click" onclick="ir('#/j/arena')" style="background:linear-gradient(135deg,#b9490f,#b3186a)"><div style="font-size:2.2rem">⚡</div><h3>Arena</h3><div style="font-size:.85rem">3 vidas. ¿Cuántas aguantas?</div></div>
    <div class="card click" onclick="ir('#/ranking')" style="background:linear-gradient(135deg,#29e7ff,#5b8cff);color:#0d1b3d"><div style="font-size:2.2rem">🤝</div><h3>Mi equipo</h3><div style="font-size:.85rem">Tu grupo ${esc(E.perfil.grupo)}</div></div>
    <div class="card click" onclick="ir('#/juegos')"><div style="font-size:2.2rem">🎲</div><h3>Juegos</h3><div class="muted">8 retos</div></div>
    <div class="card click" onclick="ir('#/diario')"><div style="font-size:2.2rem">🖋️</div><h3>Diario</h3><div class="muted">${E.reflexiones.length} reflexiones</div></div>
@@ -500,7 +500,7 @@ function vistaLogros() {
   pinta(`<h1>🏅 Logros</h1><div class="card"><h3>Nivel ${n + 1}: ${esc(NIVELES[n].nombre)}</h3><p class="muted">${E.xp} XP${NIVELES[n + 1] ? ` · te faltan ${NIVELES[n + 1].xp - E.xp} XP para «${esc(NIVELES[n + 1].nombre)}»` : " · ¡Nivel máximo!"}</p>
   <div class="kpis"><div class="kpi"><b>${ESTACIONES.filter(id => E.estaciones[id]?.hecha).length}/${ESTACIONES.length}</b>estaciones</div><div class="kpi"><b>${Object.keys(E.insignias).length}/${INSIGNIAS.length}</b>insignias</div><div class="kpi"><b>${E.reflexiones.length}</b>reflexiones</div><div class="kpi"><b>${E.racha.dias}</b>días de estudio</div></div></div>
   <h2>Insignias</h2><div class="insignias">${INSIGNIAS.map(b => `<div class="insignia click ${E.insignias[b.id] ? "si" : ""}" onclick="toast('${esc(b.desc)}')"><b>${b.emoji}</b>${esc(b.nombre)}</div>`).join("")}</div>
-  <h2 style="margin-top:20px">Niveles</h2><div class="card">${NIVELES.map((l, i) => `<div class="fila" style="margin:5px 0;${i > n ? "opacity:.45" : ""}"><span class="num">${i + 1}</span>${esc(l.nombre)} <span class="muted">(${l.xp} XP)</span></div>`).join("")}</div>
+  <h2 style="margin-top:20px">Niveles</h2><div class="card">${NIVELES.map((l, i) => `<div class="fila" style="margin:5px 0;${i > n ? "opacity:.92" : ""}"><span class="num">${i + 1}</span>${esc(l.nombre)} <span class="muted">(${l.xp} XP)</span></div>`).join("")}</div>
   ${E.certificado ? `<a class="btn full" href="#/certificado">📜 Ver mi certificado</a>` : ""}`);
 }
 function vistaCertificado() {
@@ -636,11 +636,11 @@ async function verEstudiante(id) {
   try {
     const j = await (await fetch(`${urlRegistro()}?accion=estudiante&id=${encodeURIComponent(id)}&clave=${encodeURIComponent(claveProfe())}`)).json();
     const ev = (j.eventos || []).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
-    const et = { registro: "📝 Registro", chat: "💬 Chat", ficha: "📸 Historias", fragmentos: "📜 Frases", respuesta: "❓ Respuesta", reto: "⚔️ Reto", juego: "🎲 Juego", reflexion: "🖋️ Reflexión", insignia: "🏅 Insignia", nivel: "⬆️ Nivel", tiempo: "⏱️ Tiempo", ingreso: "🗓️ Ingreso", mapa: "🗺️ Mapa", perfil: "✏️ Perfil", lectura: "📖 Lectura crítica", previa: "🤔 Antes de empezar", plan: "🧭 Plan" };
+    const et = { registro: "📝 Registro", chat: "💬 Chat", ficha: "📸 Historias", fragmentos: "📜 Frases", respuesta: "❓ Respuesta", reto: "⚔️ Reto", juego: "🎲 Juego", reflexion: "🖋️ Reflexión", insignia: "🏅 Insignia", nivel: "⬆️ Nivel", tiempo: "⏱️ Tiempo", ingreso: "🗓️ Ingreso", mapa: "🗺️ Mapa", perfil: "✏️ Perfil", lectura: "📖 Lectura crítica", previa: "🤔 Antes de empezar", plan: "🧭 Plan", escena: "🎬 Escena" };
     const z = $("#det"); if (!z) return;
-    z.innerHTML = `<div class="card"><h3>🖋️ Reflexiones</h3>${ev.filter(e => e.tipo === "reflexion").map(e => `<div style="margin:10px 0;border-left:3px solid var(--amarillo);padding-left:10px"><span class="muted">${new Date(e.fecha).toLocaleString("es-CO")} · ${esc(F(e.item)?.nombre || e.item)}</span><p>${esc(e.detalle)}</p></div>`).join("") || `<p class="muted">Sin reflexiones.</p>`}</div>
+    z.innerHTML = `<div class="card"><h3>🖋️ Reflexiones</h3>${ev.filter(e => e.tipo === "reflexion").map(e => `<div style="margin:10px 0;border-left:3px solid var(--amarillo);padding-left:10px"><span class="muted">${new Date(e.fecha).toLocaleString("es-CO")} · ${esc(F(e.item)?.nombre || ({ repaso: "Repaso", duelo_pares: "Duelo con un compañero", semana: "Plan semanal", app: "ARJÉ" })[e.item] || (LEC().find(l => l.id === e.item) || {}).t || e.item)}</span><p>${esc(e.detalle)}</p></div>`).join("") || `<p class="muted">Sin reflexiones.</p>`}</div>
     <div class="card"><h3>🧾 Trazabilidad (últimos ${ev.length} registros)</h3><div class="scroll-x"><table class="tabla"><tr><th>Fecha</th><th>Acción</th><th>Detalle</th><th></th></tr>
-    ${ev.map(e => `<tr><td class="muted">${new Date(e.fecha).toLocaleString("es-CO", { dateStyle: "short", timeStyle: "short" })}</td><td>${et[e.tipo] || esc(e.tipo)}</td><td>${esc(F(e.item)?.nombre || e.item)}${e.detalle && e.tipo !== "reflexion" ? `<div class="muted">${esc(String(e.detalle).slice(0, 140))}</div>` : ""}</td><td>${String(e.correcto) === "1" ? "✅" : String(e.correcto) === "0" ? "❌" : ""}</td></tr>`).join("")}</table></div></div>`;
+    ${ev.map(e => `<tr><td class="muted">${new Date(e.fecha).toLocaleString("es-CO", { dateStyle: "short", timeStyle: "short" })}</td><td>${et[e.tipo] || esc(e.tipo)}</td><td>${esc(F(e.item)?.nombre || ({ repaso: "Repaso", duelo_pares: "Duelo con un compañero", semana: "Plan semanal", app: "ARJÉ" })[e.item] || (LEC().find(l => l.id === e.item) || {}).t || e.item)}${e.detalle && e.tipo !== "reflexion" ? `<div class="muted">${esc(String(e.detalle).slice(0, 140))}</div>` : ""}</td><td>${String(e.correcto) === "1" ? "✅" : String(e.correcto) === "0" ? "❌" : ""}</td></tr>`).join("")}</table></div></div>`;
   } catch { const z = $("#det"); if (z) z.innerHTML = `<div class="card muted">No se pudo cargar el historial.</div>`; }
 }
 function csv(filas) { return "﻿" + filas.map(f => f.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\r\n"); }

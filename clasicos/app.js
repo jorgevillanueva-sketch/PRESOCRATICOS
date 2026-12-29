@@ -274,9 +274,9 @@ function vistaInicio() {
   <div class="fila" style="margin-top:8px"><button class="btn peq sec" onclick="leer(${paraOnclick(fd.g)},"el")">🔊 Griego</button><button class="btn peq sec" onclick="leer(${paraOnclick(fd.es)})">🔊 Español</button></div></div>
   <div class="grid2">
    <div class="card click tile" onclick="ir('#/j/caverna')" style="background:linear-gradient(160deg,#1b1530,#000)"><div class="emo">🕯️</div><h3>Escapa de la caverna</h3><div class="muted">De las sombras al sol</div></div>
-   <div class="card click tile" onclick="ir('#/j/elenchos')" style="background:linear-gradient(160deg,#ef7a45,#8f2d1b)"><div class="emo">❓</div><h3>Duelo con Sócrates</h3><div style="font-size:.85rem">¿Resistirás sus preguntas?</div></div>
+   <div class="card click tile" onclick="ir('#/j/elenchos')" style="background:linear-gradient(160deg,#bf4f22,#8f2d1b)"><div class="emo">❓</div><h3>Duelo con Sócrates</h3><div style="font-size:.85rem">¿Resistirás sus preguntas?</div></div>
    <div class="card click tile" onclick="ir('#/j/arena')" style="background:linear-gradient(160deg,#5b8cff,#22306e)"><div class="emo">⚡</div><h3>Ágora relámpago</h3><div style="font-size:.85rem">3 vidas. ¿Cuántas aguantas?</div></div>
-   <div class="card click tile" onclick="ir('#/ranking')" style="background:linear-gradient(160deg,#4fc48a,#1d5c3e)"><div class="emo">🤝</div><h3>Mi equipo</h3><div style="font-size:.85rem">Tu grupo ${esc(E.perfil.grupo)}</div></div>
+   <div class="card click tile" onclick="ir('#/ranking')" style="background:linear-gradient(160deg,#2b7d55,#1d5c3e)"><div class="emo">🤝</div><h3>Mi equipo</h3><div style="font-size:.85rem">Tu grupo ${esc(E.perfil.grupo)}</div></div>
   </div>
   <div class="grid2"><div class="card click tile" onclick="ir('#/mapa')"><div class="emo">🗺️</div><h3>Mapa de Atenas</h3></div><div class="card click tile" onclick="ir('#/griego')"><div class="emo">Ω</div><h3>Glosario griego</h3></div></div>
   <div class="grid2"><div class="card click tile" onclick="ir('#/diario')"><div class="emo">🖋️</div><h3>Diario</h3><div class="muted">${E.reflexiones.length} reflexiones</div></div><div class="card click tile" onclick="ir('#/juegos')"><div class="emo">🎲</div><h3>Juegos</h3><div class="muted">${JUEGOS.length} retos</div></div></div>
@@ -682,7 +682,7 @@ function vistaLogros() {
   pinta(`<h1 class="titulo peq">🏅 Logros</h1><div class="card"><h3>Nivel ${n + 1}: ${esc(NIVELES[n].nombre)}</h3><p class="muted">${E.xp} XP${NIVELES[n + 1] ? ` · te faltan ${NIVELES[n + 1].xp - E.xp} XP para «${esc(NIVELES[n + 1].nombre)}»` : " · ¡Nivel máximo!"}</p>
   <div class="kpis"><div class="kpi"><b>${ESTACIONES.filter(id => E.estaciones[id]?.hecha).length}/${ESTACIONES.length}</b>estaciones</div><div class="kpi"><b>${Object.keys(E.insignias).length}/${INSIGNIAS.length}</b>insignias</div><div class="kpi"><b>${E.reflexiones.length}</b>reflexiones</div><div class="kpi"><b>${E.racha.dias}</b>días de estudio</div></div></div>
   <h2>Insignias</h2><div class="insignias">${INSIGNIAS.map(b => `<div class="insignia click ${E.insignias[b.id] ? "si" : ""}" onclick="toast('${esc(b.desc)}')"><b>${b.emoji}</b>${esc(b.nombre)}</div>`).join("")}</div>
-  <h2 style="margin-top:20px">Niveles</h2><div class="card">${NIVELES.map((l, i) => `<div class="fila" style="margin:5px 0;${i > n ? "opacity:.45" : ""}"><span class="num">${i + 1}</span>${esc(l.nombre)} <span class="muted">(${l.xp} XP)</span></div>`).join("")}</div>
+  <h2 style="margin-top:20px">Niveles</h2><div class="card">${NIVELES.map((l, i) => `<div class="fila" style="margin:5px 0;${i > n ? "opacity:.92" : ""}"><span class="num">${i + 1}</span>${esc(l.nombre)} <span class="muted">(${l.xp} XP)</span></div>`).join("")}</div>
   ${E.certificado ? `<a class="btn full" href="#/certificado">📜 Ver mi certificado</a>` : ""}`);
 }
 function vistaCertificado() {
@@ -690,7 +690,7 @@ function vistaCertificado() {
   pinta(`<div class="certificado"><div class="meandro"></div><div class="griego" style="font-size:1.6rem">ΠΑΙΔΕΙΑ</div><h1>Certificado de Paideía</h1><p>Se certifica que</p><h2 style="font-size:1.6rem">${esc(E.perfil.nombre)}</h2>
   <p>grado ${esc(E.perfil.grado)} · grupo ${esc(E.perfil.grupo)}${CFG.NOMBRE_COLEGIO ? " · " + esc(CFG.NOMBRE_COLEGIO) : ""}</p>
   <p>recorrió el camino de Sócrates, Platón y Aristóteles y superó el Examen del Oráculo con <b>${E.certificado.pct} %</b>.</p>
-  <p class="griego">ὁ δὲ ἀνεξέταστος βίος οὐ βιωτὸς ἀνθρώπῳ</p><p><i>«Una vida sin examen no merece ser vivida»</i> (Platón, Apología 38a)</p><p style="opacity:.75">${new Date(E.certificado.fecha).toLocaleDateString("es-CO", { dateStyle: "long" })} · ${esc(NIVELES[nivel()].nombre)}</p><div class="meandro"></div></div>
+  <p class="griego">ὁ δὲ ἀνεξέταστος βίος οὐ βιωτὸς ἀνθρώπῳ</p><p><i>«Una vida sin examen no merece ser vivida»</i> (Platón, Apología 38a)</p><p class="muted">${new Date(E.certificado.fecha).toLocaleDateString("es-CO", { dateStyle: "long" })} · ${esc(NIVELES[nivel()].nombre)}</p><div class="meandro"></div></div>
   <div class="fila no-print" style="margin-top:12px"><button class="btn" onclick="print()">🖨️ Imprimir o guardar PDF</button><button class="btn sec" onclick="ir('#/logros')">Volver</button></div>`);
 }
 
@@ -858,7 +858,7 @@ function lista() {
   const o = { grupo: (a, c) => (a.grupo + a.nombre).localeCompare(c.grupo + c.nombre), xp: (a, c) => c.xp - a.xp, aciertos: (a, c) => (a.resp ? a.ok / a.resp : 0) - (c.resp ? c.ok / c.resp : 0), ultimo: (a, c) => String(c.ultimo).localeCompare(String(a.ultimo)) };
   return L.sort(o[M.orden]);
 }
-const NOMBRE_ITEM = (id) => ({ repaso: "Repaso", lectura: "Lectura crítica", duelo_pares: "Duelo entre compañeros" })[id] || P(id)?.nombre || JUEGOS.find(j => j.id === id)?.n || id;
+const NOMBRE_ITEM = (id) => ({ repaso: "Repaso", lectura: "Lectura crítica", duelo_pares: "Duelo entre compañeros" })[id] || P(id)?.nombre || JUEGOS.find(j => j.id === id)?.n || (LEC().find(l => l.id === id) || {}).t || ({ semana: "Plan semanal", app: "La app" })[id] || id;
 function dibujarPanel() {
   const D = M.datos, T = D.estudiantes, R = lista();
   const grupos = [...new Set(T.map(s => s.grupo))].sort(), grados = [...new Set(T.map(s => s.grado))].sort();
@@ -891,7 +891,7 @@ async function verEstudiante(id) {
   try {
     const j = await (await fetch(`${urlRegistro()}?accion=estudiante&app=${APP}&id=${encodeURIComponent(id)}&clave=${encodeURIComponent(claveProfe())}`)).json();
     const ev = (j.eventos || []).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
-    const et = { glosario: "Ω Glosario", registro: "📝 Registro", chat: "💬 Chat", ficha: "📜 Historias", griego: "Ω Griego", video: "🎬 Video", respuesta: "❓ Respuesta", reto: "⚔️ Reto", juego: "🎲 Juego", reflexion: "🖋️ Reflexión", insignia: "🏅 Insignia", nivel: "⬆️ Nivel", tiempo: "⏱️ Tiempo", ingreso: "🗓️ Ingreso", mapa: "🗺️ Mapa", perfil: "✏️ Perfil", lectura: "📖 Lectura crítica", previa: "🤔 Antes de empezar", plan: "🧭 Plan" };
+    const et = { glosario: "Ω Glosario", registro: "📝 Registro", chat: "💬 Chat", ficha: "📜 Historias", griego: "Ω Griego", video: "🎬 Video", respuesta: "❓ Respuesta", reto: "⚔️ Reto", juego: "🎲 Juego", reflexion: "🖋️ Reflexión", insignia: "🏅 Insignia", nivel: "⬆️ Nivel", tiempo: "⏱️ Tiempo", ingreso: "🗓️ Ingreso", mapa: "🗺️ Mapa", perfil: "✏️ Perfil", lectura: "📖 Lectura crítica", previa: "🤔 Antes de empezar", plan: "🧭 Plan", escena: "🎬 Escena" };
     const z = $("#det"); if (!z) return;
     z.innerHTML = `<div class="card"><h3>🖋️ Reflexiones</h3>${ev.filter(e => e.tipo === "reflexion").map(e => `<div style="margin:10px 0;border-left:3px solid var(--oro);padding-left:10px"><span class="muted">${new Date(e.fecha).toLocaleString("es-CO")} · ${esc(NOMBRE_ITEM(e.item))}</span><p>${esc(e.detalle)}</p></div>`).join("") || `<p class="muted">Sin reflexiones.</p>`}</div>
     <div class="card"><h3>🧾 Trazabilidad (últimos ${ev.length} registros)</h3><div class="scroll-x"><table class="tabla"><tr><th>Fecha</th><th>Acción</th><th>Detalle</th><th></th></tr>

@@ -5,7 +5,7 @@ const PIEL = new T.MeshStandardMaterial({vertexColors: true, roughness: .62}), T
 /* piel, pelo, corte, ropa, bajo (pantalón o falda), pie; falda: túnica o vestido largo; barba 1 corta, 2 larga; manga: brazos cubiertos.
    Los rasgos siguen retratos conocidos cuando los hay; los de la Antigüedad son imaginados. */
 export const ROL = {
-  nati: {piel: '#a86a42', pelo: '#2a1812', corte: 'rizos', ropa: '#ff5d6c', bajo: '#2f5fb3', pie: '#ffffff', alto: .95, detalle: '#ffd23f'},
+  nati: {piel: '#a86a42', pelo: '#2a1812', corte: 'rizos', melenon: 1, ropa: '#ff5d6c', bajo: '#2f5fb3', pie: '#ffffff', alto: .95, detalle: '#ffd23f'},
   mateo: {piel: '#8a5636', pelo: '#1b1312', corte: 'corto', ropa: '#1fa3a0', bajo: '#39465e', pie: '#ffcf33', alto: .98, detalle: '#ffffff'},
   tales: {piel: '#c98d62', pelo: '#ece7dd', corte: 'calvo', barba: 2, ropa: '#f1e7cf', bajo: '#f1e7cf', falda: 1, pie: '#7b4a2a', alto: 1.02, detalle: '#2a7fb8'},
   anaximandro: {piel: '#c0835a', pelo: '#3b2a20', corte: 'corto', barba: 1, ropa: '#7f4fb0', bajo: '#7f4fb0', falda: 1, pie: '#5a3a2a', alto: 1.05, detalle: '#ffd98a'},
@@ -20,7 +20,7 @@ export const ROL = {
   leonardo: {piel: '#dba881', pelo: '#a9927a', corte: 'melena', barba: 2, ropa: '#c9576f', bajo: '#c9576f', falda: 1, manga: 1, pie: '#4a2c20', alto: 1.07, detalle: '#ffe0b0'},
   maquiavelo: {piel: '#dfae88', pelo: '#2a2020', corte: 'corto', ropa: '#a8232f', saco: '#262230', bajo: '#262230', falda: 1, pie: '#1d1a20', alto: 1.0, detalle: '#ffffff'},
   descartes: {piel: '#e0b18c', pelo: '#33251f', corte: 'melena', bigote: 1, perilla: 1, ropa: '#ffffff', saco: '#25242e', bajo: '#25242e', pie: '#1a1a20', alto: .97, detalle: '#ffffff', cuello: 1},
-  elisabeth: {piel: '#f0c6a6', pelo: '#6a4128', corte: 'rizos', ropa: '#1e6f86', bajo: '#1e6f86', falda: 1, manga: 1, vuelo: 1.25, pie: '#2a2a35', alto: .99, detalle: '#ffe9b8', cuello: 1},
+  elisabeth: {piel: '#f0c6a6', pelo: '#6a4128', corte: 'rizos', melenon: 1, ropa: '#1e6f86', bajo: '#1e6f86', falda: 1, manga: 1, vuelo: 1.25, pie: '#2a2a35', alto: .99, detalle: '#ffe9b8', cuello: 1},
   locke: {piel: '#eac3a2', pelo: '#e4ded2', corte: 'melena', ropa: '#fffaf0', saco: '#6b3f2a', bajo: '#4a2c20', pie: '#26201c', alto: 1.04, detalle: '#fffaf0', cuello: 1},
   molyneux: {piel: '#e8bd98', pelo: '#7a4f30', corte: 'melena', ropa: '#fffaf0', saco: '#2f5d8c', bajo: '#24364d', pie: '#26201c', alto: 1.0, detalle: '#fffaf0', cuello: 1},
   diderot: {piel: '#ecc09c', pelo: '#8a7763', corte: 'calvo', ropa: '#fff7ea', saco: '#3f73b5', bajo: '#39465e', pie: '#2a2420', alto: 1.02, detalle: '#fff7ea', cuello: 1},
@@ -33,7 +33,7 @@ export const ROL = {
   mill: {piel: '#eec5a4', pelo: '#a08a74', corte: 'calvo', patillas: 1, ropa: '#ffffff', saco: '#2b3040', bajo: '#2b3040', pie: '#1a1a20', alto: 1.08, detalle: '#ffffff', cuello: 1},
   harriet: {piel: '#f0c6a6', pelo: '#3b271d', corte: 'mono', ropa: '#a33a5a', bajo: '#a33a5a', falda: 1, manga: 1, vuelo: 1.3, pie: '#2a2028', alto: .98, detalle: '#ffe9d0', cuello: 1},
   sartre: {piel: '#e6b993', pelo: '#4b3a2e', corte: 'corto', gafas: 1, ropa: '#e9e2d2', saco: '#5a5148', bajo: '#3b3a40', pie: '#26201c', alto: .92, detalle: '#7a2f35'},
-  beauvoir: {piel: '#f0c6a6', pelo: '#33211a', corte: 'mono', turbante: '#d8433f', ropa: '#1f4f7a', bajo: '#1f3550', manga: 1, pie: '#1d1a20', alto: 1.0, detalle: '#ffe08a', ojos: '#2f7fae'},
+  beauvoir: {piel: '#f0c6a6', pelo: '#33211a', corte: 'rapado', turbante: '#d8433f', ropa: '#1f4f7a', bajo: '#1f3550', manga: 1, pie: '#1d1a20', alto: 1.0, detalle: '#ffe08a', ojos: '#2f7fae'},
   wittgenstein: {piel: '#dba881', pelo: '#6b5340', corte: 'corto', ropa: '#dfe6ea', saco: '#7a6444', bajo: '#6d6a63', pie: '#4a3226', alto: .99, detalle: '#dfe6ea', ojos: '#2f7fae'},
   turing: {piel: '#eabf9b', pelo: '#2c1f1a', corte: 'corto', ropa: '#ffffff', saco: '#4f6a86', bajo: '#59595f', pie: '#2a1d18', alto: 1.04, detalle: '#9b3a3a', ojos: '#2f7fae'},
   benjamin: {piel: '#dfae88', pelo: '#2f2420', corte: 'rizos', bigote: 1, gafas: 1, ropa: '#efe6d2', saco: '#4d4033', bajo: '#3a3330', pie: '#26201c', alto: 1.0, detalle: '#9b3a3a'},
@@ -92,9 +92,10 @@ export function persona(id) {
   if (r.corte === 'calvo' || r.corte === 'tonsura') for (let i = 0; i < 17; i++) { const a = -.35 + i / 16 * (Math.PI + .7), f = r.corte === 'tonsura' ? .06 : -.005; for (const h of [0, .045]) k.pon('bola', (i + (h ? 1 : 0)) % 2 ? p : p2, [Math.cos(a) * .186, f + h, -Math.sin(a) * .165 - .012], [.034, .05, .034]); }
   if (r.corte === 'tonsura') for (let i = 0; i < 9; i++) k.pon('bola', i % 2 ? p : p2, [(i - 4) * .036, .118, .142 - Math.abs(i - 4) * .011], [.03, .03, .024], [.4, 0, 0]);
   if (r.corte === 'peluca') { gorra(1.04); for (const s of [-1, 1]) for (let i = 0; i < 2; i++) k.pon('cap', i ? p : p2, [s * .2, .03 - i * .062, -.03], [.032, .06, .032], [Math.PI / 2, 0, 0]); k.pon('cap', p2, [0, -.12, -.19], [.045, .14, .04]).pon('box', '#26222a', [0, -.05, -.225], [.11, .04, .03]); for (let i = 0; i < 7; i++) k.pon('bola', i % 2 ? p : p2, [(i - 3) * .045, .16 - Math.abs(i - 3) * .01, .115 - Math.abs(i - 3) * .008], [.04, .04, .04]); }
-  if (r.turbante) { k.pon(casco, r.turbante, [0, .02, -.02], [.214, .226, .214], [-.3, 0, 0]).pon('bola', r.turbante, [0, .19, .09], [.055, .04, .045]); }
+  if (r.turbante) { k.pon(casco, r.turbante, [0, .035, -.03], [.216, .222, .212], [-.52, 0, 0]).pon('bola', r.turbante, [0, .215, .07], [.055, .04, .045]); }
   if (r.patillas) for (const s of [-1, 1]) for (let i = 0; i < 3; i++) k.pon('bola', p, [s * (.183 - i * .008), -.03 - i * .038, .05 + i * .018], [.022, .034, .034]);
   if (r.perilla) k.pon('bola', p, [0, -.185, .165], [.026, .04, .02]);
+  if (r.melenon) { for (let i = 0; i < 34; i++) { const a = -.12 + (i % 12) / 11 * (PI + .24), f = Math.floor(i / 12), q = .2 + f * .012; k.pon('roca', i % 2 ? p : p2, [Math.cos(a) * q, .0 - f * .072 - (i % 3) * .012, -Math.sin(a) * (q - .03) - .012], .06, [a, 0, f]); } for (const s of [-1, 1]) k.pon('bola', r.detalle, [s * .2, -.085, .028], .017); }
   if (r.corte === 'rapado') k.pon(casco, p, [0, .008, -.012], [.196, .216, .195], [-.36, 0, 0]);
   if (r.barba) for (let i = 0; i < 13; i++) { const a = (i - 6) / 6 * 1.35; k.pon('bola', p, [Math.sin(a) * .148, -.135 + Math.abs(a) * .055, .035 + Math.cos(a) * .118], [.036, .046, .03]); }
   if (r.barba === 2) for (let i = 0; i < 9; i++) { const a = (i - 4) / 4; k.pon('bola', i % 2 ? p : p2, [a * .095, -.215 + Math.abs(a) * .05, .125 - Math.abs(a) * .035], [.038, .062 - Math.abs(a) * .012, .036]); }
@@ -113,7 +114,7 @@ export function persona(id) {
   const o = {id, moch, fal, gordo: r.ancho || 1, root, cuerpo, pel, tr, cz, H, bi, bd, pi, pd, ojos, cejas, abre, ris, alto: r.alto, habla: 0, fase: id.charCodeAt(0) * 1.7, gesto: '', gt: 0, mira: null, sit: false, tel: null, amp: 0};
   return o;
 }
-const V = (x, y, z) => new T.Vector3(x, y, z);
+const PI = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z);
 let SOMBRA = null;
 function sombra() { if (SOMBRA) return SOMBRA; const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), q = x.createRadialGradient(32, 32, 2, 32, 32, 32); q.addColorStop(0, 'rgba(20,14,30,.62)'); q.addColorStop(.55, 'rgba(20,14,30,.3)'); q.addColorStop(1, 'rgba(20,14,30,0)'); x.fillStyle = q; x.fillRect(0, 0, 64, 64); return SOMBRA = new T.CanvasTexture(c); }
 /* Postura base: de pie, o sentado con el muslo sobre el asiento y la planta en el suelo. Con teléfono en la mano si es una llamada.

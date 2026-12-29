@@ -51,6 +51,9 @@ async function probar(b, app, base) {
   const nl = await p.evaluate(() => LEC().length); if (!nl) mal("sin lecturas críticas");
   for (let i = 0; i < nl; i++) { await ve(`#/lectura/${i}`); if (!i) await cap("lectura"); await p.click("#go"); await contestar("lectura " + i); }
   await p.evaluate(() => { for (const k in E.repaso) E.repaso[k].f = 0; guardar(); }); await ve("#/repaso"); if (await p.$("#go")) { await p.click("#go"); await contestar("repaso"); } else mal("repaso sin preguntas");
+  /* escena animada: la abre, la deja correr hasta el final y la cierra */
+  await ve("#/escena"); await cap("escena"); await p.click("#verE");
+  try { await p.waitForSelector(".ci-fin:not([hidden])", { timeout: 45000 }); await cap("escena-fin"); const x = await p.evaluate(() => { const f = document.querySelector(".ci-fin"); return f.scrollWidth > f.clientWidth + 1 ? "se desborda" : ""; }); if (x) mal("escena: " + x); await p.click(".ci-fin [data-f=x]"); if (!(await p.evaluate(() => E.escena && E.cola.some(c => c.tipo === "escena" || c.evento === "escena")))) mal("escena: no quedó registrada"); } catch (e) { mal("escena: no llega al final · " + (await p.evaluate(() => (document.querySelector("#avE") || {}).textContent || ""))); await p.evaluate(() => document.querySelector(".cinema")?.remove()); }
   await ve("#/duelo/ABCD"); await contestar("duelo");
   for (const j of await p.evaluate(() => JUEGOS.map(j => j.id))) { await ve("#/j/" + j); if (modo !== "corto") await cap("j-" + j); }
   const ex = await p.evaluate(() => JUEGOS.at(-1).id); await ve("#/j/" + ex); await p.click("#emp"); await contestar("examen");

@@ -175,3 +175,12 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--rojo);outline-of
 .mapa .rot{fill:#f3f1ec;paint-order:stroke;stroke:#161616;stroke-width:.9px;font-family:var(--f);font-weight:800}
 .mapa .lugar circle:first-child{stroke:#f3f1ec;stroke-width:.5}
 #toast{background:var(--tinta);color:#f3f1ec;border:0;border-radius:2px;box-shadow:4px 4px 0 var(--rojo)}
+
+/* contraste revisado */
+.continuar h2{color:#f3f1ec}
+.t-circ{background:#8a5a12}
+.t-rank{background:#3f607e}
+.portada .sec-n{color:#ffd9de;filter:none}
+.intertitulo .acto{color:#ffd9de}
+.frase-dia .btn.sec2{color:#f3f1ec;border-color:#f3f1ec}
+.t-sisifo .muted{color:#fff}

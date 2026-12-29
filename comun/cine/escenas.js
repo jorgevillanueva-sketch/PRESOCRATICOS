@@ -111,7 +111,7 @@ const S = {
   },
   bosque(k, r) {
     P.piso(k, '#6da35a', 44, 14); k.pon('box', '#d6bd8a', [0, .008, 0], [3.8, .03, 12]); P.pasto(k, r, 110, 18, 6, 0, -3); for (let i = 0; i < 18; i++) { const x = (i % 2 ? 1 : -1) * (3 + r() * 8), z = -2.6 - r() * 9, h = 3.6 + r() * 2.6; k.pon('tubo', '#7a5436', [x, h * .2, z], [.12, h * .4, .12]); for (let j = 0; j < 4; j++) k.pon('cono', j % 2 ? '#2f7a4f' : '#3a8a58', [x, h * (.34 + j * .19), z], [1.05 - j * .23, h * .32, 1.05 - j * .23]); }
-    P.montanas(k, r, ['#6f9fae', '#9dbccb', '#c5d8df'], -24, 3, 1); k.pon('roca', '#b9b4ab', [-2.3, .25, -1], [.65, .45, .5]).pon('roca', '#a7a299', [2.4, .2, -1.3], [.55, .35, .5]).pon('roca', '#8f8a83', [0, 1.6, -13], [2.6, 3.4, 1.8]); 
+    P.montanas(k, r, ['#6f9fae', '#9dbccb', '#c5d8df'], -24, 3, 1); k.pon('roca', '#b9b4ab', [-2.3, .25, -1], [.65, .45, .5]).pon('roca', '#a7a299', [2.4, .2, -1.3], [.55, .35, .5]); 
   },
   londres(k, r) {
     Q.tablas(k, '#8a5638', '#75462c', 9, 7); k.pon('box', '#7a2f3f', [0, .008, .1], [4.6, .02, 2.6]).pon('box', '#c9974a', [0, .012, .1], [4.2, .02, 2.2]).pon('box', '#7a2f3f', [0, .016, .1], [4, .02, 2]); P.pared(k, '#5f8f86', 9, 3.4, -2.4); P.lados(k, '#558079', 9, 3.4, 6, -2.4); for (let i = 0; i < 12; i++) for (let j = 0; j < 4; j++) k.pon('bola', '#77a69c', [-4.1 + i * .75 + (j % 2) * .37, 1.1 + j * .6, -2.31], [.09, .12, .01]);
@@ -123,7 +123,7 @@ const S = {
     P.velador(k, 0, .55, 1.15, .66, .6, '#f6f1e6'); P.taza(k, -.3, .63, .45); P.taza(k, .32, .63, .5); P.taza(k, 0, .63, .72, '#cfe0ea'); 
   },
   cambridge(k, r) {
-    Q.tablas(k, '#9a6a42', '#835634', 9, 7); P.pared(k, '#e4dcc6', 9, 3.4, -2.4); P.lados(k, '#d9d0b8', 9, 3.4, 6, -2.4); Q.pizarra(k, 0, 1.95, -2.3, 3, 1.4); k.pon('box', '#7a5230', [0, 1.18, -2.2], [3, .04, .12]); Q.ventana(k, -3, 1.95, -2.3, 1.1, 1.6); Q.ventana(k, 3, 1.95, -2.3, 1.1, 1.6);
+    Q.tablas(k, '#9a6a42', '#835634', 9, 7); P.pared(k, '#e4dcc6', 9, 3.6, -2.4); P.lados(k, '#d9d0b8', 9, 3.4, 6, -2.4); Q.pizarra(k, 0, 2.25, -2.3, 3, 1.5); k.pon('box', '#7a5230', [0, 1.45, -2.2], [3, .04, .12]); Q.ventana(k, -3, 1.95, -2.3, 1.1, 1.6); Q.ventana(k, 3, 1.95, -2.3, 1.1, 1.6);
     for (const x of [-3, 3]) { P.silla(k, x, -.9, x > 0 ? -.6 : .6, '#4f7f6a', .42); } P.silla(k, 2.1, -1.5, -.4, '#c9574a', .42); P.mesa(k, -2.1, -1.55, 1, .55, .74, '#7a5230'); Q.libros(k, r, -2.3, .775, -1.55, 3); k.pon('hoja', '#e0a64f', [-1.85, .82, -1.5], [.11, .05, .07]); /* la empanada */
   },
   pasaje(k, r) {
@@ -162,14 +162,14 @@ export function montar(E) {
   h.add(k.malla(MATE)); g.add(h);
   if (k.llamas) { const m = new Kit(); for (const q of k.llamas) m.pon('bola', '#ffd36b', q, [.018, .042, .018]).pon('bola', '#fff6d5', [q[0], q[1] - .008, q[2]], [.01, .022, .01]); const f = m.malla(LUZ, false); h.add(f); pasos.push(t => { f.position.x = Math.sin(t * 9) * .0015; }); }
   if (k.fuego) { const [x, y, z] = k.fuego; for (let i = 0; i < 5; i++) { const f = new Kit().pon('cono', ['#ff7a2f', '#ffb13b', '#ffe08a'][i % 3], [0, .16, 0], [.09 - i * .008, .34, .06]).malla(LUZ, false); f.position.set(x - .24 + i * .12, y - .06, z + (i % 2) * .03); h.add(f); pasos.push(t => { f.scale.y = .8 + Math.sin(t * (7 + i) + i) * .25; }); } }
-  if (pl.tiza) h.add(tiza(pl.tiza, [0, 1.95, -2.255, 2.9, 1.3]));
+  if (pl.tiza) h.add(tiza(pl.tiza, [0, 2.36, -2.255, 2.9, .72]));
   if (['agora', 'jardin', 'vincennes', 'bosque', 'cienaga'].includes(E.sitio)) for (let j = 0; j < 3; j++) { const m = mariposa(['#ffcf33', '#1fa3e0', '#ff7f4a'][j], (j - 1) * 1.7, 1.25 + j * .3, -.9 - j * .3, j * 2.1); h.add(m); pasos.push(m.userData.paso); }
   if (pl.noche) { const k2 = new Kit(); for (let j = 0; j < 130; j++) { const a = -PI * (.12 + r() * .76), e = .1 + r() * .9; k2.pon('roca', '#ffffff', [Math.cos(a) * Math.cos(e) * 80, Math.sin(e) * 80, Math.sin(a) * Math.cos(e) * 80], .1 + r() * .16); } h.add(k2.malla(LUZ, false)); }
   h.add(cielo(...L.cielo)); if (['tarde', 'manana', 'vela'].includes(pl.luz)) { const m = motas(46, '#fff2b8', .04, [7, 3, 4, -.6], [.04, .07], r); h.add(m); pasos.push(m.userData.paso); }
   return {grupo: g, pl, luz: L, pasos};
 }
 function tiza(ls, [x, y, z, w, h]) {
-  const c = document.createElement('canvas'); c.width = 1024; c.height = Math.round(1024 * h / w); const q = c.getContext('2d'); q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillStyle = '#f4f1e6'; q.font = `600 ${c.height / 4}px "Segoe Print", "Comic Sans MS", cursive`;
+  const c = document.createElement('canvas'); c.width = 1024; c.height = Math.round(1024 * h / w); const q = c.getContext('2d'); q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillStyle = '#f4f1e6'; q.font = `600 ${c.height / 2.8}px "Segoe Print", "Comic Sans MS", cursive`;
   ls.forEach((l, i) => q.fillText(l, 512, c.height * (i + .6) / (ls.length + .2))); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace;
   const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({map: t, transparent: true})); m.position.set(x, y, z); return m;
 }
