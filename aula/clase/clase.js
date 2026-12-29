@@ -810,7 +810,7 @@
     var L = lista(V.grupo), per = periodoDe(V.fecha) || 1, rg = rangoPeriodo(per) || { desde: "", hasta: "" };
     var desde = V.desde || rg.desde, hasta = V.hasta || rg.hasta;
     var c = conteoAsistencia(V.grupo, desde, hasta), sesiones = regs("asis", function (d) { return d.grupo === V.grupo && (!desde || d.fecha >= desde) && (!hasta || d.fecha <= hasta); }).length;
-    $("#panel").innerHTML = '<div class="grid2"><div class="card"><h2>📤 Inasistencias a Angela · ' + esc(V.grupo) + '</h2>' +
+    $("#panel").innerHTML = '<div class="card" id="notasApps"></div><div class="grid2"><div class="card"><h2>📤 Inasistencias a Angela · ' + esc(V.grupo) + '</h2>' +
       '<p class="nota">Tu planilla de Angela trae la columna <b>Inas.</b> El modo clase la llena por ti con lo que marcaste al llamar a lista. Tú solo subes el archivo a Angela.</p>' +
       '<div class="fila"><label class="nota">Desde <input class="t" type="date" id="aDesde" value="' + esc(desde) + '" style="width:auto"></label><label class="nota">Hasta <input class="t" type="date" id="aHasta" value="' + esc(hasta) + '" style="width:auto"></label></div>' +
       (!rg.desde ? '<p class="nota">💡 Pon las fechas de cada periodo en ⚙️ Ajustes y este rango se llena solo.</p>' : "") +
@@ -823,6 +823,7 @@
       '<div class="fila" style="margin-top:8px"><button class="btn s" id="csvAs">⬇️ Asistencia (CSV)</button><button class="btn s" id="csvPart">⬇️ Participación (CSV)</button></div></div>' +
       '<div class="card"><h2>📒 Bitácora de clases</h2><p class="nota">Fecha, tema, propósito, asistencia y cierre de cada clase. Útil como evidencia de tu práctica (evaluación de desempeño, Decreto 1278).</p><div class="fila"><button class="btn s" id="csvBit">⬇️ Bitácora (CSV)</button><button class="btn s b" id="impBit">🖨️ Ver para imprimir</button></div></div>' +
       '<div class="card"><h2>📋 Volver a cargar la lista</h2><p class="nota">Si hubo ingresos o retiros, carga otra vez la planilla de Angela.</p><input type="file" id="reLista" class="t" accept=".xlsx"></div></div></div>';
+    vNotas(per);
     $("#aDesde").onchange = function (e) { V.desde = e.target.value; vAngela(); };
     $("#aHasta").onchange = function (e) { V.hasta = e.target.value; vAngela(); };
     $("#aExc").onchange = function (e) { V.contarExcusa = e.target.checked; };
@@ -833,6 +834,99 @@
     $("#csvPart").onclick = function () { descargarCSV([["Fecha", "Estudiante", "Puntos", "Motivo"]].concat(regs("part", function (d) { return d.grupo === V.grupo && (!desde || d.fecha >= desde) && (!hasta || d.fecha <= hasta); }).sort(function (a, b) { return a.d.fecha < b.d.fecha ? -1 : 1; }).map(function (r) { return [r.d.fecha, r.d.nombre, r.d.puntos, r.d.motivo]; })), "participacion-" + V.grupo); };
     $("#csvBit").onclick = function () { descargarCSV([["Fecha", "Grupo", "Periodo", "Tema", "Propósito", "Pregunta", "Recursos", "Presentes", "Ausentes", "Cierre"]].concat(bitacora(desde, hasta).map(function (b) { return [b.fecha, V.grupo, b.periodo, b.tema, b.proposito, b.pregunta, b.recursos, b.presentes, b.ausentes, b.cierre]; })), "bitacora-" + V.grupo); };
     $("#impBit").onclick = function () { var bs = bitacora(desde, hasta); hoja('<button class="btn b s cerrar" data-cerrar>✕</button><h2>Bitácora de clases · ' + esc(V.grupo) + '</h2><table class="tabla"><tr><th>Fecha</th><th>Tema y propósito</th><th>Asist.</th><th>Cierre</th></tr>' + bs.map(function (b) { return '<tr><td>' + esc(b.fecha) + '</td><td><b>' + esc(b.tema) + '</b><br>' + esc(b.proposito) + '</td><td>' + esc(b.presentes) + ' / ' + esc(b.ausentes) + ' aus.</td><td>' + esc(b.cierre) + '</td></tr>'; }).join("") + '</table><div class="fila fin"><button class="btn" onclick="window.print()">🖨️ Imprimir</button></div>'); };
+  }
+  /* ---------------- Notas de las apps a la planilla de Angela ---------------- */
+  var N = { asig: "Filosofía", per: 0, datos: null, col: null, reemplazar: false, archivo: null, r: null };
+  function claveNombre(t) { return norm(t).split(" ").sort().join(" "); }
+  function coma(n) { return n === "" || n == null ? "—" : Number(n).toFixed(1).replace(".", ","); }
+  function numero(t) { var n = Number(String(t).replace(",", ".")); return String(t).trim() === "" || isNaN(n) ? "" : n; }
+  function vNotas(per) {
+    var el = $("#notasApps"); if (!el) return;
+    N.archivo = N.r = N.col = null;
+    if (!N.per) N.per = per;
+    var h = '<h2>🎓 Notas de las apps a Angela · ' + esc(V.grupo) + '</h2>';
+    if (!clave()) { el.innerHTML = h + '<p class="nota">Las notas están en tu hoja de Google. Entra una vez como profe en el aula («Soy docente») y vuelve aquí.</p>'; return; }
+    el.innerHTML = h + '<p class="nota">Las notas salen de tu hoja de registros. Aquí las revisas y llenas la planilla; tú la subes a Angela.</p>' +
+      '<div class="fila"><label class="nota">Asignatura <select class="t" id="nAsig" style="width:auto">' + ["Filosofía", "Formación Vital"].map(function (a) { return '<option' + (a === N.asig ? " selected" : "") + '>' + a + '</option>'; }).join("") + '</select></label>' +
+      '<label class="nota">Periodo <select class="t" id="nPer" style="width:auto">' + [1, 2, 3].map(function (n) { return '<option' + (n === Number(N.per) ? " selected" : "") + '>' + n + '</option>'; }).join("") + '</select></label>' +
+      '<button class="btn s" id="nTraer">🔄 Traer notas</button></div><div id="nRes"></div>';
+    $("#nAsig").onchange = function (e) { N.asig = e.target.value; pintarNotas(); };
+    $("#nPer").onchange = function (e) { N.per = Number(e.target.value); pintarNotas(); };
+    $("#nTraer").onclick = traerNotas;
+    if (N.datos) pintarNotas();
+  }
+  function traerNotas() {
+    var res = $("#nRes"); res.innerHTML = '<p class="nota">Calculando las notas en tu hoja… puede tardar un minuto.</p>';
+    post({ accion: "aula_clase_notas", clave: clave() }).then(function (r) {
+      if (r && r.ok && Array.isArray(r.notas)) { N.datos = r; pintarNotas(); return; }
+      if (r && r.clave === false) { olvidarClave(); vNotas(N.per); return; }
+      res.innerHTML = '<div class="alerta amarilla">' + (r && /desconocida/i.test(r.error || "") ? "A tu hoja le falta la versión 9 del archivo Aula. Pégala siguiendo la guía y vuelve a intentarlo." : esc((r && r.error) || "La hoja no respondió bien. Intenta de nuevo.")) + '</div>';
+    }).catch(function () { res.innerHTML = '<div class="alerta roja">No pude llegar a tu hoja. Revisa el internet e intenta de nuevo.</div>'; });
+  }
+  function notasGrupo() { return (N.datos ? N.datos.notas : []).filter(function (x) { return x.grupo === V.grupo && x.asignatura === N.asig && String(x.periodo) === String(N.per); }); }
+  function pintarNotas() {
+    var res = $("#nRes"); if (!res || !N.datos) return;
+    var ns = notasGrupo(), sinFechas = N.asig === "Formación Vital" && N.datos.notas.some(function (x) { return x.periodo === "sin fechas"; });
+    N.archivo = N.r = N.col = null;
+    res.innerHTML = (N.datos.automatico ? "" : '<div class="alerta amarilla">El cálculo automático está apagado. Ejecuta una vez <b>activarNotas</b> en el Apps Script (está en la guía).</div>') +
+      (sinFechas ? '<div class="alerta amarilla">Formación Vital necesita las fechas de los periodos. Escríbelas en ⚙️ Ajustes y trae las notas otra vez.</div>' : "") +
+      (!ns.length ? '<p>No hay notas de ' + esc(N.asig) + ' para ' + esc(V.grupo) + ' en el periodo ' + N.per + '.</p>' :
+      '<div style="max-height:40vh;overflow:auto"><table class="tabla"><tr><th>Estudiante</th><th>1</th><th>2</th><th>3</th><th>Revisar</th></tr>' + ns.map(function (x) {
+        return '<tr><td>' + esc(x.nombre) + '</td>' + x.notas.map(function (n, i) { return '<td title="' + esc(x.apps[i]) + '"><b>' + coma(n) + '</b></td>'; }).join("") + '<td class="nota">' + esc(x.revisar.join("; ")) + '</td></tr>';
+      }).join("") + '</table></div><p class="nota">' + leyendaApps(ns) + ' Una raya significa que no hay registro: esa casilla no se toca.</p>' +
+      '<h3>Elige la planilla de ' + esc(N.asig) + ' de ' + esc(V.grupo) + ' (.xlsx, descargada de Angela)</h3><input type="file" id="nFile" class="t" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"><div id="nPlan"></div>');
+    var f = $("#nFile"); if (f) f.onchange = function (e) { if (e.target.files[0]) leerPlanillaNotas(e.target.files[0]); };
+  }
+  function leyendaApps(ns) {
+    return [0, 1, 2].map(function (i) { var a = ns.map(function (x) { return x.apps[i]; }).filter(Boolean)[0]; return a ? "Nota " + (i + 1) + ": " + esc(a) + "." : ""; }).filter(Boolean).join(" ");
+  }
+  function leerPlanillaNotas(archivo) {
+    var el = $("#nPlan"); el.innerHTML = '<p class="nota">Leyendo la planilla…</p>';
+    window.PLANILLA.leer(archivo).then(function (r) {
+      N.archivo = archivo; N.r = r; N.reemplazar = false; N.pares = {};
+      N.hallada = !!r.columnas.notas[0]; N.col = N.hallada ? r.columnas.notas.slice() : ["I", "J", "K"];
+      cruzarNotas();
+    }).catch(function (e) { el.innerHTML = '<div class="alerta roja">' + (e && e.message === "xls" ? "Ese archivo es .xls (Excel antiguo). Guárdalo como .xlsx y vuelve a elegirlo." : "No pude leer el archivo. ¿Es la planilla de Angela en .xlsx?") + '</div>'; });
+  }
+  function cruzarNotas() {
+    var el = $("#nPlan"), r = N.r, ns = notasGrupo(), por = {}, dobles = {}, usados = {}, celdas = [], choques = 0;
+    ns.forEach(function (x) { por[claveNombre(x.nombre)] = x; });
+    r.estudiantes.forEach(function (p) { var k = claveNombre(p.nombre); dobles[k] = (dobles[k] || 0) + 1; });
+    var usa = [0, 1, 2].map(function (i) { return ns.some(function (x) { return x.notas[i] !== ""; }); });
+    var filas = r.estudiantes.map(function (p) {
+      var k = claveNombre(p.nombre), x = dobles[k] > 1 ? null : por[N.pares[k] || k]; if (x) usados[claveNombre(x.nombre)] = 1;
+      return { p: p, x: x, c: [0, 1, 2].map(function (i) {
+        var hay = (r.celdas[p.fila] || {})[N.col[i]] || "", n = x ? x.notas[i] : "", vieja = numero(hay);
+        if (!usa[i] || n === "") return { hay: hay, n: "" };
+        if (hay !== "" && vieja !== n) { choques++; if (!N.reemplazar) return { hay: hay, n: n, choque: true }; }
+        if (vieja !== n) celdas.push({ fila: p.fila, col: N.col[i], n: n });
+        return { hay: hay, n: n, va: true };
+      }) };
+    });
+    var sin = filas.filter(function (f) { return !f.x; }), sobran = ns.filter(function (x) { return !usados[claveNombre(x.nombre)]; });
+    /* nombres parecidos: comparten al menos dos palabras. Solo se unen si el profe toca «Sí, es». */
+    var dudas = []; sin.forEach(function (f) { var k = claveNombre(f.p.nombre), a = k.split(" "); if (dobles[k] > 1) return; sobran.forEach(function (x) { var b = claveNombre(x.nombre).split(" "); if (a.filter(function (w) { return w.length > 2 && b.indexOf(w) >= 0; }).length >= 2) dudas.push({ k: k, p: f.p.nombre, x: x.nombre }); }); });
+    var otro = r.grupo && r.grupo !== V.grupo, repetidas = N.col.filter(function (c, i) { return usa[i] && N.col.some(function (d, j) { return j !== i && usa[j] && d === c; }); }).length;
+    el.innerHTML = (otro ? '<div class="alerta roja">La planilla parece ser de ' + esc(r.grupo) + ', y estás en ' + esc(V.grupo) + '. Revisa antes de seguir.</div>' : "") +
+      '<h3>Revisa a qué columna va cada nota</h3>' + (N.hallada ? "" : '<div class="alerta amarilla">No reconocí las casillas 1, 2 y 3 en los títulos. Propuse I, J y K: compáralas con tu planilla.</div>') +
+      '<div class="fila">' + [0, 1, 2].map(function (i) { return !usa[i] ? "" : '<label class="nota">Nota ' + (i + 1) + ' <select class="t" data-ncol="' + i + '" style="width:auto;max-width:210px">' + r.columnas.todas.map(function (c) { return '<option value="' + c.col + '"' + (c.col === N.col[i] ? " selected" : "") + '>' + c.col + (c.titulo ? " · " + esc(c.titulo.slice(0, 40)) : "") + '</option>'; }).join("") + '</select></label>'; }).join("") + '</div>' +
+      (repetidas ? '<div class="alerta roja">Dos notas van a la misma columna. Corrígelo para poder descargar.</div>' : "") +
+      (sin.length ? '<div class="alerta amarilla"><b>Sin registro en las apps, o con el nombre distinto (' + sin.length + '):</b> ' + sin.map(function (f) { return esc(f.p.nombre); }).join(", ") + '. Sus casillas no se tocan.</div>' : "") +
+      (sobran.length ? '<div class="alerta amarilla"><b>Tienen nota, pero ese nombre no está en la planilla (' + sobran.length + '):</b> ' + sobran.map(function (x) { return esc(x.nombre); }).join(", ") + '. Corrige el nombre en la hoja «Aula – Estudiantes» o pon la nota a mano.</div>' : "") +
+      dudas.map(function (q, i) { return '<div class="alerta">¿<b>' + esc(q.p) + '</b> de la planilla es <b>' + esc(q.x) + '</b> de las apps? <button class="btn s" data-par="' + i + '">Sí, es</button></div>'; }).join("") +
+      (choques ? '<label class="rec"><input type="checkbox" id="nReem"' + (N.reemplazar ? " checked" : "") + '><span>La planilla ya tiene ' + choques + (choques === 1 ? ' nota distinta' : ' notas distintas') + '. Reemplazarlas por las de las apps</span></label>' : "") +
+      '<div style="max-height:40vh;overflow:auto"><table class="tabla"><tr><th>Fila</th><th>Estudiante</th>' + [0, 1, 2].map(function (i) { return usa[i] ? '<th>' + (i + 1) + ' (' + esc(N.col[i]) + ')</th>' : ""; }).join("") + '</tr>' + filas.map(function (f) {
+        return '<tr><td>' + f.p.fila + '</td><td>' + esc(f.p.nombre) + '</td>' + f.c.map(function (c, i) { return !usa[i] ? "" : '<td>' + (c.choque ? '<span class="mal">queda ' + esc(c.hay) + '</span><br><small>app: ' + coma(c.n) + '</small>' : c.va ? '<b>' + coma(c.n) + '</b>' + (c.hay !== "" && numero(c.hay) !== c.n ? '<br><small>antes ' + esc(c.hay) + '</small>' : "") : esc(c.hay || "—")) + '</td>'; }).join("") + '</tr>';
+      }).join("") + '</table></div>' +
+      '<div class="fila" style="margin-top:8px"><button class="btn v" id="nBajar"' + (repetidas || !celdas.length ? " disabled" : "") + '>⬇️ Descargar planilla con ' + celdas.length + (celdas.length === 1 ? ' nota' : ' notas') + '</button></div><p class="nota">Solo cambian esas casillas. Después sube el archivo a Angela y compara allí un par de estudiantes antes de guardar.</p>';
+    $$("[data-ncol]", el).forEach(function (s) { s.onchange = function () { N.col[Number(s.dataset.ncol)] = s.value; N.hallada = true; cruzarNotas(); }; });
+    $$("[data-par]", el).forEach(function (s) { s.onclick = function () { var d = dudas[Number(s.dataset.par)]; N.pares[d.k] = claveNombre(d.x); cruzarNotas(); }; });
+    var q = $("#nReem"); if (q) q.onchange = function () { N.reemplazar = q.checked; cruzarNotas(); };
+    $("#nBajar").onclick = function () {
+      window.PLANILLA.escribirNotas(N.archivo, celdas).then(function (o) {
+        bajar(o.blob, N.archivo.name.replace(/\.xlsx$/i, "") + " - con notas de las apps.xlsx"); aviso("Planilla lista ✔ Súbela a Angela.");
+      }).catch(function () { aviso("No pude escribir la planilla. Intenta de nuevo."); });
+    };
   }
   function bitacora(desde, hasta) {
     var fechas = {};

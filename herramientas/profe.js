@@ -6,7 +6,7 @@ const APPS = (process.argv[3] || "arje,clasicos,ataraxia,confessio,summa,rinasci
 const T = { html: "text/html", js: "text/javascript", css: "text/css" }, ahora = new Date().toISOString();
 const srv = http.createServer((q, s) => { let f = path.join(R, decodeURIComponent(q.url.split("?")[0])); if (f.endsWith("/")) f += "index.html"; fs.readFile(f, (e, b) => { s.writeHead(e ? 404 : 200, { "content-type": T[f.split(".").pop()] || "application/octet-stream" }); s.end(b); }); });
 srv.listen(0, async () => {
-  const b = await chromium.launch(), base = `http://localhost:${srv.address().port}/`; let mal = 0;
+  const b = await chromium.launch({ proxy: { server: "http://127.0.0.1:9", bypass: "localhost" } /* nada sale a internet, tampoco al cerrar una página */ }), base = `http://localhost:${srv.address().port}/`; let mal = 0;
   await Promise.all([1, 2, 3, 4].map(async () => {
     for (let a; a = APPS.shift();) {
       const c = await b.newContext({ viewport: { width: ancho, height: 760 }, serviceWorkers: "block" }), fallas = []; let est = [];

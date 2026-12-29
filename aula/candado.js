@@ -101,7 +101,7 @@
   /* La cuenta del aula (usuario, grado y grupo que confirma la hoja del profe). */
   function cuenta() { try { var s = JSON.parse(localStorage.getItem("aula_sesion") || "null"); return s && s.perfil ? s : null; } catch (e) { return null; } }
   function gradoActual() { var s = cuenta(); return s ? String(s.perfil.grado) : ""; }
-  /* ¿Este curso le corresponde al estudiante? 10.º y 11.º son de su grado; Idiomas, Ética y Religión son de todos. */
+  /* ¿Este curso le corresponde al estudiante? 10.º y 11.º son de su grado; Formación Vital, Ética y Religión son de todos. */
   function suCurso(curso) { var g = gradoActual(); curso = String(curso); return !(curso === "10" || curso === "11") || !g || curso === g; }
 
   function esProfe() { try { return !!(sessionStorage.getItem("arje_clave") || localStorage.getItem("arje_clave")); } catch (e) { return false; } }

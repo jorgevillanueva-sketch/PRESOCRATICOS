@@ -24,11 +24,18 @@
  *      "Clase – Participación"  → puntos de participación (apoyo para la nota actitudinal).
  *      "Clase – Convivencia"    → anotaciones rápidas de convivencia (las actas formales van en la app de actas).
  *      "Clase – Ajustes"        → horario, fechas de periodos y enlaces del modo clase.
+ *
+ * VERSIÓN 9 (29/12/2026) · NOTAS AL DÍA Y PASO A ANGELA (al final de este archivo; Code.gs no cambia):
+ *      Las notas se calculan solas cada 10 minutos, únicamente en las apps donde alguien trabajó.
+ *      Para encenderlo, ejecute UNA vez la función activarNotas.
+ *      "Angela – Casillas"      → a qué periodo y casilla va cada app. La puede cambiar el profe.
+ *      "Para Angela"            → Filosofía: una fila por estudiante y periodo, con las notas 1, 2 y 3.
+ *      "Para Angela – Formación Vital" → aparte, el centro de interés: inglés, latín y griego.
  * La última columna de cada pestaña "Clase – …" es técnica (está oculta): no la borre.
  * Estas pestañas tienen datos de menores de edad: no comparta la hoja (Ley 1581 de 2012).
  */
 
-const AULA_VERSION = 8;
+const AULA_VERSION = 9;
 const AULA_EST = 'Aula – Estudiantes', AULA_AV = 'Aula – Avance', AULA_AP = 'Aula – Aperturas',
   AULA_AVI = 'Aula – Avisos', AULA_CONF = 'Aula – Configuración';
 const ENC_AULA_EST = ['usuario', 'nombres y apellidos', 'grado', 'grupo', 'código', 'apodo', 'estado',
@@ -46,7 +53,7 @@ function aula_(d) {
     if (a === 'aula_registro') return aulaRegistro_(d);
     if (a === 'aula_entrar') return aulaEntrar_(d);
     if (a === 'aula_sesion') return aulaSesion_(d);
-    if (a === 'aula_clase_estado' || a === 'aula_clase_sync') return clase_(d);
+    if (a === 'aula_clase_estado' || a === 'aula_clase_sync' || a === 'aula_clase_notas') return clase_(d);
     return json_({ ok: false, error: 'Acción desconocida.' });
   } catch (err) {
     return json_({ ok: false, error: 'El aula tuvo un problema. Intenta de nuevo en un momento.' });
@@ -260,6 +267,7 @@ function clase_(d) {
     return json_({ ok: false, clave: false, error: 'Clave del profe incorrecta.' });
   }
   if (d.accion === 'aula_clase_estado') return json_(claseEstado_());
+  if (d.accion === 'aula_clase_notas') return json_(notasParaClase_());
   return json_(claseSync_(d.cambios));
 }
 
@@ -365,4 +373,162 @@ function clasePublico_() {
     });
   } catch (e) { }
   return out;
+}
+
+/* ============================================================================
+ * NOTAS AL DÍA Y PASO A ANGELA (versión 9)
+ * Usa el cálculo de Code.gs (notasDe_ y escribirNotas_): la fórmula y los pesos no cambian.
+ * ========================================================================== */
+const ANG_CAS = 'Angela – Casillas', ANG_FIL = 'Filosofía', ANG_FV = 'Formación Vital';
+const ANG_HOJAS = {}; ANG_HOJAS[ANG_FIL] = 'Para Angela'; ANG_HOJAS[ANG_FV] = 'Para Angela – Formación Vital';
+const ENC_ANG_CAS = ['app', 'nombre', 'asignatura', 'grado', 'periodo', 'casilla de la nota (1 a 3)'];
+const ENC_ANG = ['grupo', 'apellidos y nombres', 'periodo', 'nota 1', 'nota 2', 'nota 3', 'apps de cada nota', 'revisar antes de pasarla'];
+/* Mallas 2027: [app, grado, periodo, casilla]. En el periodo 3 de 11.º la casilla 3 es el proyecto y se pone a mano. */
+const ANG_INICIAL = [['arje', 10, 1, 1], ['paideia', 10, 1, 2], ['ataraxia', 10, 1, 3], ['confessio', 10, 2, 1], ['summa', 10, 2, 2],
+  ['rinascita', 10, 2, 3], ['cogito', 10, 3, 1], ['tabularasa', 10, 3, 2], ['luces', 10, 3, 3], ['sapereaude', 11, 1, 1], ['geist', 11, 1, 2],
+  ['sospecha', 11, 1, 3], ['utilidad', 11, 2, 1], ['existencia', 11, 2, 2], ['lenguaje', 11, 2, 3], ['critica', 11, 3, 1], ['abyayala', 11, 3, 2],
+  /* Formación Vital: cursos largos y de todos los grados; dan una nota en cada periodo («actual»). */
+  ['saray', '', 'actual', 1], ['lucerna', '', 'actual', 2], ['griego', '', 'actual', 3]];
+/* Apps nuevas que comparten este registro: se agregan solas a «Notas – Configuración» si faltan.
+   [app, nombre, estaciones, id del examen, pesos: estaciones, aciertos, reflexiones, examen; reflexiones esperadas] */
+const APPS_NUEVAS = [['saray', 'SARAY (inglés)', 15, 'examen', 50, 30, 10, 10, 5], ['lucerna', 'LUCERNA (latín)', 25, 'examen', 50, 30, 10, 10, 8],
+  ['griego', 'ARJÉ (griego)', 12, 'examen', 50, 30, 10, 10, 4]];
+
+/** Ejecútela UNA sola vez. Deja encendido el cálculo automático y calcula todo por primera vez. */
+function activarNotas() {
+  ScriptApp.getProjectTriggers().filter(t => ['actualizarNotas', 'notasAlDia'].indexOf(t.getHandlerFunction()) >= 0).forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('notasAlDia').timeBased().everyMinutes(10).create();
+  const r = notasAlDia(true);
+  return 'Listo: las notas se actualizan solas cada 10 minutos. ' + r;
+}
+
+/** Recalcula solo las apps con registros nuevos (o todas, si todo === true). La llama el activador. */
+function notasAlDia(todo) {
+  todo = todo === true;   /* el activador manda su propio objeto: eso no es «todo» */
+  const lock = LockService.getUserLock();
+  if (!lock.tryLock(1000)) return 'Ya se estaba calculando.';
+  try {
+    const l = libro_(), pr = PropertiesService.getScriptProperties(), hechas = [], fallas = [];
+    const confH = notasCompletarConf_();
+    notasPeriodo_(confH);
+    /* si el profe cambia un peso o una fecha, todas se recalculan */
+    const huella = JSON.stringify(confH.getDataRange().getValues()), hc = notasHuella_(huella);
+    if (pr.getProperty('NOTAS_CONF') !== hc) todo = true;
+    /* una app nueva que llegó sin configuración también se calcula, con los valores por defecto */
+    notasApps_(confH).forEach(app => {
+      const h = l.getSheetByName(conf_(app).eventos);
+      if (!h || h.getLastRow() < 2) return;
+      const n = String(h.getLastRow());
+      if (!todo && pr.getProperty('NOTAS_N_' + app) === n) return;
+      try { escribirNotas_(app); pr.setProperty('NOTAS_N_' + app, n); hechas.push(app); } catch (e) { fallas.push(app); }
+    });
+    if (!fallas.length) pr.setProperty('NOTAS_CONF', hc);
+    if (hechas.length || todo || !l.getSheetByName(ANG_HOJAS[ANG_FIL])) escribirAngela_();
+    return (hechas.length ? 'Actualizadas: ' + hechas.join(', ') + '.' : 'No había registros nuevos.') + (fallas.length ? ' Con problemas: ' + fallas.join(', ') + '.' : '');
+  } finally { lock.releaseLock(); }
+}
+function notasHuella_(t) { return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, t, Utilities.Charset.UTF_8)); }
+
+/** Agrega a la configuración las apps nuevas que falten, sin tocar lo que el profe ya escribió. */
+function notasCompletarConf_() {
+  const h = confNotas_(), n = Math.max(1, h.getLastRow() - 1);
+  const ya = h.getRange(2, 1, n, 1).getValues().map(r => String(r[0]).trim().toLowerCase());
+  APPS_NUEVAS.filter(a => ya.indexOf(a[0]) < 0).forEach(a => {
+    h.getRange(h.getLastRow() + 1, 1, 1, 11).setValues([[a[0], a[1], a[2], a[3], '', '', a[4], a[5], a[6], a[7], a[8]]]);
+  });
+  return h;
+}
+/* Fechas de los periodos que el profe escribió en ⚙️ Ajustes del modo clase. El periodo que termina
+   sigue siendo el actual dos días más, para que alcance a llegar lo guardado sin internet. */
+function notasPeriodoActual_() {
+  const c = clasePublico_().calendario, ps = ((c && c.periodos) || []).filter(p => p.n && p.desde && p.hasta).sort((a, b) => a.desde < b.desde ? -1 : 1);
+  const dia = n => Utilities.formatDate(new Date(Date.now() - n * 864e5), 'America/Bogota', 'yyyy-MM-dd');
+  return ps.find(p => p.desde <= dia(0) && p.hasta >= dia(2)) || null;
+}
+/** A las apps de Formación Vital les pone las fechas del periodo actual, salvo que el profe haya escrito otras. */
+function notasPeriodo_(confH) {
+  const p = notasPeriodoActual_(); if (!p) return;
+  const pr = PropertiesService.getScriptProperties(), f = t => { const x = t.split('-').map(Number); return new Date(x[0], x[1] - 1, x[2]); };
+  const texto = v => v instanceof Date ? Utilities.formatDate(v, Session.getScriptTimeZone(), 'yyyy-MM-dd') : String(v).trim();
+  const actuales = angCasillas_().filter(c => c.periodo === 'actual').map(c => c.app);
+  confH.getRange(2, 1, Math.max(1, confH.getLastRow() - 1), 6).getValues().forEach((r, i) => {
+    const app = String(r[0]).trim().toLowerCase(); if (actuales.indexOf(app) < 0) return;
+    const hay = texto(r[4]) + '|' + texto(r[5]), quiero = p.desde + '|' + p.hasta;
+    if (hay === quiero || (hay !== '|' && hay !== pr.getProperty('NOTAS_F_' + app))) return;
+    confH.getRange(i + 2, 5, 1, 2).setValues([[f(p.desde), f(p.hasta)]]).setNumberFormat('dd/mm/yyyy');
+    pr.setProperty('NOTAS_F_' + app, quiero);
+  });
+}
+function notasApps_(confH) {
+  const v = confH.getRange(2, 1, Math.max(1, confH.getLastRow() - 1), 1).getValues().map(r => String(r[0]).trim().toLowerCase());
+  return v.filter((a, i) => /^[a-z]{3,16}$/.test(a) && v.indexOf(a) === i);
+}
+
+/* Mismo estudiante aunque cambien tildes, mayúsculas o el orden de nombres y apellidos. */
+function angClave_(nombre) {
+  return String(nombre).normalize('NFD').replace(/n\u0303/gi, 'ñ').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-ZÑ0-9 ]/g, ' ').trim().split(/\s+/).sort().join(' ');
+}
+function angCasillas_() {
+  const nueva = !libro_().getSheetByName(ANG_CAS), h = hoja_(ANG_CAS, ENC_ANG_CAS);
+  if (nueva) h.getRange(2, 1, ANG_INICIAL.length, 6).setValues(ANG_INICIAL.map(a => {
+    const n = APPS_NUEVAS.find(x => x[0] === a[0]);
+    return [a[0], n ? n[1] : APPS[a[0]], n ? ANG_FV : ANG_FIL, a[1], a[2], a[3]];
+  }));
+  if (h.getLastRow() < 2) return [];
+  return h.getRange(2, 1, h.getLastRow() - 1, 6).getValues()
+    .map(r => ({ app: String(r[0]).trim().toLowerCase(), nombre: String(r[1]).trim(), asignatura: String(r[2]).trim() || ANG_FIL, grado: String(r[3]).replace(/\D/g, ''),
+      periodo: /^act/i.test(String(r[4]).trim()) ? 'actual' : Number(r[4]) || 0, casilla: Number(r[5]) || 0 }))
+    .filter(c => c.app && c.periodo && c.casilla >= 1 && c.casilla <= 3);
+}
+
+/** Junta las pestañas «… – Notas» en una fila por estudiante y periodo. */
+function angFilas_() {
+  const l = libro_(), out = {}, pa = notasPeriodoActual_();
+  angCasillas_().forEach(c => {
+    const periodo = c.periodo === 'actual' ? (pa ? pa.n : 'sin fechas') : c.periodo;
+    const h = l.getSheetByName((APPS[c.app] || c.app.toUpperCase()) + ' – Notas');
+    if (!h || h.getLastRow() < 2) return;
+    h.getRange(2, 1, h.getLastRow() - 1, ENC_NOTAS.length).getValues().forEach(r => {
+      const grupo = String(r[0]).toUpperCase().replace(/[^0-9A-Z]/g, ''), nombre = String(r[1]).trim().replace(/\s+/g, ' '), nota = Number(r[8]);
+      if (!nombre || !(nota >= 1 && nota <= 5) || /\bprueba\b/i.test(nombre)) return;   /* salta al estudiante de prueba */
+      const k = c.asignatura + '|' + grupo + '|' + angClave_(nombre) + '|' + periodo;
+      const s = out[k] || (out[k] = { asignatura: c.asignatura, grupo: grupo, nombre: nombre, periodo: periodo, notas: ['', '', ''], apps: ['', '', ''], revisar: [[], [], []] });
+      const i = c.casilla - 1, m = /^(\d+) de (\d+)$/.exec(String(r[4])), av = [], doble = s.notas[i] !== '';
+      const dos = c.nombre + ': tiene dos registros, va la nota más alta';
+      if (doble && nota <= s.notas[i]) { if (s.revisar[i].indexOf(dos) < 0) s.revisar[i].push(dos); return; }
+      if (doble) av.push(dos);
+      if (c.grado && grupo.indexOf(c.grado) !== 0) av.push(c.nombre + ' no es de su grado');
+      if (m && Number(m[1]) < Number(m[2])) av.push(c.nombre + ' sin terminar (' + r[4] + ')');
+      if (String(r[11] || '')) av.push(c.nombre + ': ' + r[11]);
+      s.notas[i] = nota; s.apps[i] = c.nombre; s.revisar[i] = av;
+    });
+  });
+  return Object.keys(out).map(k => Object.assign(out[k], { revisar: [].concat.apply([], out[k].revisar) }))
+    .sort((a, b) => String(a.periodo).localeCompare(String(b.periodo)) || (a.grupo + a.nombre).localeCompare(b.grupo + b.nombre));
+}
+function escribirAngela_() {
+  const todas = angFilas_(), pa = notasPeriodoActual_();
+  Object.keys(ANG_HOJAS).forEach(asig => {
+    const h = hoja_(ANG_HOJAS[asig], ENC_ANG);
+    let filas = todas.filter(s => s.asignatura === asig).map(s => [s.grupo, limpiar_(s.nombre), s.periodo, s.notas[0], s.notas[1], s.notas[2], s.apps.map(a => a || '—').join(' · '), limpiar_(s.revisar.join('; '))]);
+    /* Formación Vital: las notas de los periodos que ya terminaron se conservan como quedaron */
+    if (asig === ANG_FV) filas = angCerradas_(pa).concat(filas);
+    if (h.getLastRow() > 1) h.getRange(2, 1, h.getLastRow() - 1, ENC_ANG.length).clearContent();
+    if (filas.length) {
+      h.getRange(2, 1, filas.length, ENC_ANG.length).setValues(filas);
+      h.getRange(2, 4, filas.length, 3).setNumberFormat('0.0');
+    }
+    h.getRange(1, ENC_ANG.length + 2).setValue('Actualizado: ' + Utilities.formatDate(new Date(), 'America/Bogota', 'dd/MM/yyyy HH:mm'));
+  });
+}
+function angCerradas_(pa) {
+  const h = libro_().getSheetByName(ANG_HOJAS[ANG_FV]); if (!h || h.getLastRow() < 2) return [];
+  return h.getRange(2, 1, h.getLastRow() - 1, ENC_ANG.length).getValues().filter(r => Number(r[2]) && !(pa && Number(r[2]) === pa.n));
+}
+/** Para el modo clase (solo con la clave del profe): calcula lo pendiente y entrega las notas. */
+function notasParaClase_() {
+  notasAlDia();
+  const cerradas = angCerradas_(notasPeriodoActual_()).map(r => ({ asignatura: ANG_FV, grupo: String(r[0]), nombre: String(r[1]), periodo: Number(r[2]),
+    notas: [r[3], r[4], r[5]], apps: String(r[6]).split(' · ').map(a => a === '—' ? '' : a), revisar: r[7] ? [String(r[7])] : [] }));
+  return { ok: true, version: AULA_VERSION, notas: angFilas_().concat(cerradas), automatico: ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === 'notasAlDia'), leido: new Date().toISOString() };
 }
