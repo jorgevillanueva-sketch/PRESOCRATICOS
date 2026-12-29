@@ -6,7 +6,7 @@ schiller: [
 ["¿Qué le critica Schiller a la moral de Kant?", "Que parte al ser humano en dos", "Que da demasiada importancia al arte", "Que permite mentir por conveniencia", "Que confunde lo bello con lo útil", "La razón contra los sentimientos. Quiere reconciliarlos."],
 ["¿Cuál es «juego» en el sentido de Schiller?", "Improvisar música por gusto con unos amigos", "Apostar dinero esperando ganar un premio", "Repetir un nivel solo para no perder la racha", "Entrenar a la fuerza porque lo ordena el entrenador", "Actividad libre y creativa, sin coacción."],
 ["¿Por qué pensaba en educar el corazón después del Terror?", "Porque cambiar las leyes no basta si no cambian las personas", "Porque el arte sirve para olvidar los problemas de la política", "Porque las revoluciones se hacen mejor con canciones patrióticas", "Porque los artistas deben gobernar en lugar de los políticos", "Una libertad sin personas libres puede volverse violencia."],
-["Una app da puntos para que estudies. ¿Qué preguntaría Schiller?", "¿Lo haces por gusto o solo por los puntos?", "¿Cuántos puntos hacen falta para ganar?", "¿Quién va primero en la clasificación?", "¿Se puede jugar sin conexión a internet?", "Si solo quedan los puntos, el juego dejó de ser libre."]
+["Una app da puntos para que estudies. ¿Qué preguntaría Schiller?", "¿Lo haces por gusto o solo por los puntos?", "¿Cuántos puntos hacen falta para ganar?", "¿Quién va primero en la clasificación?", "¿Se puede jugar también sin conexión a internet?", "Si solo quedan los puntos, el juego dejó de ser libre."]
 ],
 jena: [
 ["¿Qué simboliza la flor azul?", "El anhelo de lo infinito", "La victoria sobre Napoleón", "La ciencia de las minas", "La amistad con Kant", "Se busca siempre y nunca se posee del todo."],
@@ -39,7 +39,7 @@ nacion: [
 schelling: [
 ["¿Qué le reprocha a Fichte?", "Reducir la naturaleza a un obstáculo", "Darle demasiado valor al arte", "Creer que los animales piensan", "Escribir en latín y no en alemán", "Para Schelling, la naturaleza está viva."],
 ["«La naturaleza es espíritu visible». ¿Qué relación propone?", "Naturaleza y espíritu son dos caras de lo mismo", "El espíritu fabrica la naturaleza como un reloj", "La naturaleza es una ilusión del espíritu", "El espíritu y la naturaleza son enemigos", "¿Te recuerda a Spinoza? También a él lo leyó."],
-["¿Por qué es tan importante el arte?", "Porque une lo consciente y lo inconsciente", "Porque enseña a copiar bien la naturaleza", "Porque distrae de los problemas difíciles", "Porque es más fácil que la filosofía", "La artista hace más de lo que se propone."],
+["¿Por qué es tan importante el arte?", "Porque une lo consciente y lo inconsciente", "Porque enseña a copiar con exactitud la naturaleza", "Porque distrae de los problemas difíciles", "Porque es más fácil que la filosofía", "La artista hace más de lo que se propone."],
 ["Se quiere convertir un río en canal. ¿Qué pregunta nace de Schelling?", "¿El río es solo un recurso o tiene vida propia?", "¿Cuántos barcos pasarán al día por el canal?", "¿Qué empresa ofrece el precio más bajo?", "¿En qué año se terminarían las obras?", "En Colombia, la Corte reconoció al río Atrato como sujeto de derechos (T-622 de 2016)."],
 ["«La noche en la que todas las vacas son negras». ¿Qué critica Hegel?", "Un Absoluto en el que no se distingue nada", "Una filosofía que solo habla de animales", "Un poema de Hölderlin sobre el campo", "Una clase que se dio sin encender las velas", "Si todo es uno, ¿qué explica las diferencias?"]
 ],
@@ -66,16 +66,16 @@ dialectica: [
 ],
 napoleon: [
 ["¿Qué cuenta la Fenomenología del espíritu?", "El viaje de la conciencia hasta el saber", "La vida de Napoleón desde su infancia", "Las batallas de Prusia contra Francia", "Las apariciones de espíritus en Jena", "Fenomenología: estudio de lo que aparece."],
-["¿Qué es la «astucia de la razón»?", "Que las pasiones sirven a fines más grandes", "Que los inteligentes engañan a los demás", "Que Napoleón ganaba con trucos militares", "Que la razón nunca se equivoca al calcular", "Los individuos buscan lo suyo y, sin saberlo, mueven la historia."],
+["¿Qué es la «astucia de la razón»?", "Que las pasiones sirven a fines más grandes", "Que los inteligentes engañan a los demás", "Que Napoleón ganaba con trucos militares", "Que la razón nunca se equivoca cuando calcula", "Los individuos buscan lo suyo y, sin saberlo, mueven la historia."],
 ["¿Qué idea de Smith se le parece?", "La mano invisible", "El espectador imparcial", "La división del trabajo", "La simpatía", "También allí el interés propio produce algo no buscado."],
-["¿Por qué admiraba Hegel a Napoleón?", "Veía en él ideas de la Revolución en marcha", "Le había dado un puesto en la universidad", "Era un gran lector de la Fenomenología", "Quería que quemara la ciudad de Jena", "Un código común, el fin de privilegios feudales… y cañones."],
-["¿Qué respondería una campesina de Jena cuya casa fue saqueada?", "¿Mi dolor cuenta en tu historia universal?", "¿En qué página del libro aparece mi casa?", "¿Cuánto mide el caballo del emperador?", "¿Quién ganó la batalla del día siguiente?", "Hegel llamó a la historia un «matadero». Walter Benjamin le pedirá mirar a los vencidos."]
+["¿Por qué admiraba Hegel a Napoleón?", "Veía en él ideas de la Revolución en marcha", "Le había dado un buen puesto en la universidad", "Era un gran lector de la Fenomenología", "Quería que quemara la ciudad de Jena", "Un código común, el fin de privilegios feudales… y cañones."],
+["¿Qué respondería una campesina de Jena cuya casa fue saqueada?", "¿Mi dolor cuenta en tu historia universal?", "¿En qué página de tu libro aparece mi casa?", "¿Cuánto mide el caballo del emperador?", "¿Quién ganó la batalla del día siguiente?", "Hegel llamó a la historia un «matadero». Walter Benjamin le pedirá mirar a los vencidos."]
 ],
 amo: [
 ["¿Por qué queda insatisfecho el amo?", "Lo reconoce alguien a quien él desprecia", "Tiene que trabajar más que el esclavo", "Perdió la lucha y no quiere admitirlo", "No le alcanza el dinero para comprar más", "Un aplauso forzado no vale."],
 ["¿Cómo se forma el esclavo?", "Transformando el mundo con su trabajo", "Imitando los gustos y modales del amo", "Obedeciendo hasta que lo premien", "Leyendo a escondidas a los filósofos", "Ve en su obra lo que es capaz de hacer."],
 ["¿Justifica este pasaje la esclavitud?", "No: muestra que esa relación fracasa", "Sí: dice que el trabajo forzado es bueno", "Sí: porque el amo ganó la lucha", "No: porque nunca hubo esclavos reales", "La libertad solo se logra entre iguales."],
-["Una influenciadora compra seguidores falsos. ¿Qué diría Hegel?", "Que ese reconocimiento no la puede llenar", "Que así vence a sus rivales en la lucha", "Que tener muchos seguidores es ser libre", "Que el número prueba que es reconocida", "Hace falta que el otro sea libre y me reconozca de verdad."],
+["Una influenciadora compra seguidores falsos. ¿Qué diría Hegel?", "Que ese reconocimiento no la puede llenar", "Que así vence a sus rivales en la lucha", "Que tener muchos seguidores es la forma de ser libre", "Que el número prueba que es reconocida", "Hace falta que el otro sea libre y me reconozca de verdad."],
 ["Buck-Morss relaciona el pasaje con Haití. ¿Qué valor tiene su tesis?", "Es una hipótesis discutida y sugerente", "Es un hecho que Hegel dejó por escrito", "Es falsa: no había periódicos en Jena", "Es una novela sin relación con la historia", "Leía noticias sobre Haití, pero no lo menciona en el pasaje."]
 ],
 historia: [
@@ -95,7 +95,7 @@ estado: [
 lechuza: [
 ["¿Por qué vuela la lechuza al atardecer?", "Porque comprendemos una época cuando termina", "Porque los filósofos trabajan mejor de noche", "Porque la sabiduría es cosa de personas viejas", "Porque Hegel daba sus clases por la tarde", "La filosofía llega tarde, dice con modestia."],
 ["¿Cuál es la diferencia entre arte y filosofía para Hegel?", "Uno muestra en imágenes; otra piensa en conceptos", "Uno dice mentiras; otra dice la verdad", "Uno es para todos; otra, solo para ricos", "Uno es antiguo; otra apareció hace poco", "La religión, entre las dos, representa y siente."],
-["¿Qué le responderá Marx a la lechuza?", "Que no basta comprender: hay que transformar", "Que las lechuzas no vuelan al atardecer", "Que la filosofía debe volver a la religión", "Que es mejor no pensar en el futuro", "Es la tesis 11 sobre Feuerbach."],
+["¿Qué le responderá Marx a la lechuza?", "Que no basta comprender: hay que transformar", "Que las lechuzas no vuelan al atardecer", "Que la filosofía debe volver pronto a la religión", "Que es mejor no pensar en el futuro", "Es la tesis 11 sobre Feuerbach."],
 ["¿Qué significa «su tiempo captado en pensamientos»?", "Que pensar es comprender la propia época", "Que hay que pensar rápido para no perder tiempo", "Que los pensamientos duran poco y se olvidan", "Que solo importan los problemas del pasado", "¿Cuál sería el pensamiento de tu tiempo?"],
 ["¿Puede la filosofía adelantarse a su época?", "Se discute: Olympe parece un contraejemplo", "No: Hegel lo demostró con un experimento", "Sí: Hegel anunció la fecha de las guerras", "No: porque los filósofos leen solo a los antiguos", "Quien pidió derechos antes de tiempo ayudó a que llegara ese tiempo."]
 ]
@@ -139,7 +139,7 @@ const LECTURAS = [
  q: [
  ["¿Qué explicación daban algunos habitantes?", "Un túnel por donde salía el agua", "Una maldición de los antiguos dioses", "Un robo de agua para las siembras", "Un verano más largo que los otros", "Humboldt la reemplaza por otra basada en lo observado.", 1],
  ["¿Cómo se relacionan los hechos de la explicación?", "Como una cadena de causas y efectos", "Como una lista sin orden necesario", "Como dos opiniones que se contradicen", "Como una comparación entre dos lagos", "Tala, lluvia que corre, tierra arrastrada, fuentes secas.", 2],
- ["¿Qué dato pondría a prueba su explicación?", "Comparar con un valle parecido que no se haya talado", "Contar cuántos barcos navegaban por el lago al día", "Preguntar a los habitantes si les gusta el cacao", "Averiguar en qué año nació exactamente Humboldt", "Un caso de comparación: lo que habría pedido Bacon.", 3]]},
+ ["¿Qué dato pondría a prueba su explicación?", "Comparar con un valle parecido que no se haya talado", "Contar cuántos barcos navegaban cada día por el lago de Valencia", "Preguntar a los habitantes si les gusta el cacao", "Averiguar en qué año nació exactamente Humboldt", "Un caso de comparación: lo que habría pedido Bacon.", 3]]},
 {id: "discurso", t: "Dos maneras de decir «nosotros»", d: "Nación que abraza o que excluye", emo: "🗣️",
  x: "Orador A: «Nosotros somos quienes vivimos aquí, trabajamos aquí y nos cuidamos. Quien llega y comparte ese esfuerzo también es de los nuestros. Por eso necesitamos escuelas para todos».\nOrador B: «Nosotros somos los de siempre, los de sangre limpia. Los que llegaron después hablan mal nuestra lengua y dañan lo nuestro. Por eso necesitamos escuelas para los nuestros».",
  f: "Discursos inventados para esta app, para comparar dos ideas de nación.",
