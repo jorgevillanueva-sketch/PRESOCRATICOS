@@ -41,3 +41,7 @@ Nunca subir datos reales de estudiantes: el repositorio es público (Ley 1581 de
 4. En el modo clase del aula, pestaña 📤 Angela, el docente trae las notas, revisa los nombres, llena la planilla .xlsx y la sube él mismo.
 
 Pruebas, sin tocar la hoja real: `NOTAS=1 node herramientas/robot.js todas 390 corto` (la nota de la hoja debe coincidir con lo jugado), `node herramientas/angela.js 390` (de la hoja a la planilla). Ambas usan `herramientas/registro-falso.js`, que ejecuta el código de `apps-script/` en memoria.
+
+## Carteles de entrada
+
+Cada app tiene su cartel en `carteles/` (se ven en `decimo/`, `undecimo/` y el aula). Los dibujos y las preguntas se cambian en `herramientas/carteles.js` y se rehacen con `node herramientas/carteles.js [app]`.
