@@ -1,0 +1,143 @@
+/* Estilos de lo COMÚN a las 17 apps (comun.js). Se carga antes del tema de cada app
+   y usa sus variables; los segundos valores son para ARJÉ y PAIDEÍA. */
+html.letra-g,html.letra-g body{font-size:20px}
+.retrato{display:block;border-radius:50%;flex-shrink:0;margin:0 auto}
+.mini .retrato{width:100%;height:100%}
+.mini:has(.retrato){background:none!important;overflow:hidden;box-shadow:none}
+.chat-top .mini:has(.retrato){width:56px;height:56px}
+.ico.con-cara{position:relative;width:104px;margin:0 auto 4px}
+.ico.con-cara .retrato{width:104px;height:104px;box-shadow:0 0 0 4px rgba(255,255,255,.55),0 8px 20px rgba(0,0,0,.28)}
+.ico.con-cara>span{position:absolute;right:-10px;bottom:-4px;font-size:1.9rem;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.retrato .ojos{transform-box:fill-box;transform-origin:center;animation:parpadeo 5.2s infinite}
+.retrato .boca{transform-box:fill-box;transform-origin:center}
+.habla .retrato .boca{animation:hablar .22s ease-in-out infinite alternate}
+@keyframes parpadeo{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.08)}}
+@keyframes hablar{from{transform:scaleY(.7)}to{transform:scale(1.1,1.9)}}
+.nodo .bola{position:relative}
+.nodo .bola .cara{position:absolute;right:-12px;bottom:-8px;width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 3px var(--bg)}
+.nodo .bola .cara .retrato{width:40px;height:40px}
+.nodo .bola .cara .retrato .ojos{animation:none}
+/* reto y quiz */
+.ritmo,.eleg{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.eleg{justify-content:flex-start}
+.ritmo button,.eleg button,.arranques button{border:2px solid var(--linea);background:transparent;color:inherit;border-radius:999px;padding:10px 16px;font:600 .95rem var(--f);cursor:pointer;min-height:44px}
+.ritmo button.on,.eleg button.on{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.ritmo button[disabled]{opacity:.4}
+.compe{font-size:.8rem;font-weight:700;opacity:.85;margin-top:6px}
+.revision summary{font-weight:700;cursor:pointer;min-height:32px}
+.revision .err{border-top:1px solid var(--linea);padding:10px 0}
+.revision .err b{display:block;margin-top:4px;color:inherit;border-left:4px solid var(--ok);padding-left:10px}
+.progreso.grueso{height:16px;border-radius:16px}
+.previa .opcion{box-shadow:none}
+.eco{border-left:4px solid var(--acento,var(--amarillo,var(--oro)));padding-left:10px;font-size:.95rem}
+.arranques{display:flex;gap:6px;overflow-x:auto;padding:6px 0;scrollbar-width:none}
+.arranques button{white-space:nowrap;font-size:.85rem;padding:8px 12px}
+.cuenta{display:block}
+textarea{line-height:1.5}
+/* lectura crítica */
+.lectura{background:#fffdf7;color:#26211b;border-radius:14px;padding:18px 18px 12px;margin:12px 0;font-size:1.05rem;line-height:1.65;border:1px solid rgba(0,0,0,.12)}
+.lectura p{margin:0 0 .8em}
+.lectura .fuente{font-size:.85rem;color:#5d5344;border-top:1px solid #0002;padding-top:8px}
+.obra-orig{font-weight:700;opacity:.85;margin:4px 0;font-size:1rem}
+.pergamino.resumen blockquote{font-size:1.12rem}
+/* plan */
+.semana{display:flex;gap:6px;margin-bottom:8px}
+.semana span{flex:1;max-width:44px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;border:2px solid var(--linea)}
+.semana .si{background:var(--ok);border-color:var(--ok);color:#06251a}
+.semana .hoy:not(.si){border-style:dashed;border-color:currentColor}
+.codigo{font-size:2.6rem;font-weight:800;letter-spacing:.3em;margin:8px 0 14px;padding-left:.3em}
+.pausa{position:fixed;left:12px;right:12px;bottom:88px;z-index:40;max-width:520px;margin:0 auto;background:#fffdf7;color:#26211b;border-radius:18px;padding:14px 16px;display:grid;gap:8px;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+label.btn{cursor:pointer}
+/* computador: dos columnas en el inicio y los juegos */
+@media (min-width:960px){
+ main{max-width:980px}
+ body[data-vista="f"] main,body[data-vista="lectura"] main,body[data-vista="plan"] main,body[data-vista="duelo"] main,body[data-vista="repaso"] main{max-width:760px}
+ .grid2{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+ .grid2:has(>div>label){grid-template-columns:1fr 1fr}
+ .juegos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.juegos .card{margin:0}
+}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.retrato .ojos,.habla .retrato .boca,.portada .ico{animation:none!important}}
+/* después del chat, la portada se encoge para dejar sitio al contenido */
+.portada:not([data-paso="chat"]){padding:12px 14px;display:grid;grid-template-columns:auto 1fr;column-gap:16px;text-align:left;align-items:center}
+.portada:not([data-paso="chat"])>*{grid-column:2;margin:0}
+.portada:not([data-paso="chat"])>.ico{grid-column:1;grid-row:1/span 5;align-self:center}
+.portada:not([data-paso="chat"]) .con-cara,.portada:not([data-paso="chat"]) .con-cara .retrato{width:72px;height:72px}
+.portada:not([data-paso="chat"]) .con-cara>span{font-size:1.4rem}
+.portada:not([data-paso="chat"]) h1{font-size:1.3rem}
+.portada:not([data-paso="chat"]) .lema,.portada:not([data-paso="chat"]) .deco,.portada:not([data-paso="chat"]) .meandro{display:none}
+.portada:not([data-paso="chat"]) .gr{font-size:.92rem}
+
+/* escena animada (adaptado del cine de Saray) */
+.cinema{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0d1230;color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;overflow:hidden}
+.cinema::backdrop{background:#0d1230}
+.ci-top{display:flex;align-items:center;justify-content:space-between;padding:calc(4px + env(safe-area-inset-top)) 8px 4px 16px}
+.ci-top b{font-family:var(--tit,inherit);font-size:17px}
+.ci-b{border:0;background:none;color:#fff;width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
+.ci-b:hover{background:#ffffff1f}
+.ci-b svg{width:26px;height:26px}
+.ci-g{background:#ffc83d;color:#0d1230;width:58px;height:58px}
+.ci-g:hover{background:#ffd976}
+.cinema :focus-visible{outline-color:#7fdcff}
+.ci-vista{position:relative;overflow:hidden;background:#1b2350}
+.ci-vista canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ci-tit{position:absolute;inset:auto 0 0;padding:70px 20px 22px;display:grid;gap:4px;background:linear-gradient(#0d123000,#0d1230d9);transition:opacity .5s,transform .5s;pointer-events:none}
+.ci-tit b{font-family:var(--tit,inherit);font-size:clamp(30px,6vw,60px);line-height:1;font-weight:800;text-wrap:balance}
+.ci-tit span{font-weight:700;color:#ffe08a}
+.ci-tit.fuera{opacity:0;transform:translateY(14px)}
+.ci-fin{position:absolute;inset:0;display:grid;align-content:end;gap:6px;padding:20px;background:linear-gradient(#0d123022,#0d1230ee 62%)}
+.ci-fin b{font-family:var(--tit,inherit);font-size:32px;line-height:1.05}
+.ci-fin p{margin:0 0 8px;max-width:52ch}
+.ci-fin .btn.alt{background:#ffffff1f;color:#fff;box-shadow:none}
+.ci-fin .row{max-width:520px}
+.ci-sub{min-height:132px;padding:12px 18px 4px;text-align:center;display:grid;align-content:start;justify-items:center;gap:2px}
+.ci-sub .q{font-size:15px;margin:0;font-weight:700;color:#0d1230;background:color-mix(in srgb,var(--c,#ffc83d) 45%,#fff);border-radius:9px;padding:0 10px}
+.ci-sub p{margin:2px 0 0;font-size:21px;line-height:1.3;font-weight:700;max-width:46ch;text-wrap:balance}
+.ci-sub p.oido{color:#b9c4f0;font-weight:400}
+.ci-sub small{font-size:16px;color:#cdd5f7;max-width:56ch;text-wrap:balance}
+.ci-ya{border:0;border-radius:12px;background:#ffc83d;color:#0d1230;font-weight:700;min-height:44px;padding:4px 20px;margin-top:6px}
+.ci-man{padding:4px 14px calc(10px + env(safe-area-inset-bottom));display:grid;gap:4px}
+.ci-pas{display:flex;gap:4px}.ci-pas i{flex:1;height:5px;border-radius:3px;background:#ffffff33}.ci-pas .y{background:#ffc83d}.ci-pas .on{background:#7fdcff}
+.ci-fila{display:flex;justify-content:center;align-items:center;gap:18px;padding-top:4px}
+.ci-op{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:15px}
+.ci-op label{display:flex;align-items:center;gap:6px;color:#cdd5f7}
+.ci-op select{font:inherit;font-weight:700;color:#fff;background:#232b5e;border:1px solid #6c78bd;border-radius:10px;min-height:44px;padding:0 8px;max-width:170px}
+@media (min-width:1080px){.ci-op{flex-wrap:nowrap}}
+@media (min-width:760px){.ci-man{grid-template-columns:1fr auto 1fr;align-items:center;column-gap:20px;padding-inline:26px}.ci-pas{grid-column:1/-1}.ci-op{justify-content:end;grid-column:3;grid-row:2}.ci-fila{grid-column:2;grid-row:2}.ci-sub p{font-size:26px}.ci-tit,.ci-fin{padding-inline:6vw}.ci-tit{padding-bottom:36px}}
+@media (max-height:480px) and (orientation:landscape){.ci-top{position:absolute;right:0;z-index:2}.ci-top b{display:none}.cinema{grid-template-rows:minmax(0,1fr) auto auto}.ci-sub{min-height:60px;padding-top:6px}.ci-sub p{font-size:18px}.ci-sub small{font-size:14px}.ci-man{padding-block:0 6px}.ci-g,.ci-b{width:44px;height:44px}}
+.cinema [hidden]{display:none!important}.cinema{font-family:var(--f,system-ui)}.cinema button{cursor:pointer}.cinema p{color:inherit}.ci-fin .ci-fu{font-size:14px;color:#cdd5f7}.ci-fin .row{display:flex;gap:8px;flex-wrap:wrap}.ci-fin .btn{background:#ffc83d;color:#0d1230;border:0;border-radius:12px;min-height:46px;padding:8px 18px;font-weight:700;box-shadow:none;text-shadow:none}.ci-fin{overflow:auto}
+.cartel{padding:0;overflow:hidden}.cartel img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;background:#1b2350}.cartel>div{padding:14px 16px 16px}
+@media (min-width:900px){.cartel{display:grid;grid-template-columns:1.5fr 1fr;align-items:center}}
+
+/* contraste: 4,5 a 1 o más en los textos */
+html .sec-n,html .seccion-cab small,html .pergamino .lengua,html .portada .gr,html .portada .lema,html .ficha .tr{opacity:1}
+html .historia .num{width:auto;height:auto;min-width:0;display:inline-block;background:rgba(0,0,0,.62);color:#fff;opacity:1}
+html .pergamino .lengua{color:inherit}
+html .nodo.siguiente .estr,html .anillo small,html .tile:not([class*=" t-"]) .muted,html .insignia small,html .insignia{color:var(--texto)}
+html .tile[class*=" t-"] .muted{opacity:1}
+html .filtros button.on{background:var(--texto);color:var(--bg);border-color:var(--texto)}
+html .tabbar{color:inherit}
+html .insignia:not(.si){opacity:.85}
+html .muted>a{color:var(--texto)}
+#app svg{max-width:100%}
+
+/* la escena, en la portada hasta que se ve por primera vez */
+html .estreno{padding:0;overflow:hidden;position:relative;background:#0d1230;color:#fff}
+.estreno img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 30%}
+.estreno>div{position:absolute;inset:auto 0 0;padding:56px 16px 14px;background:linear-gradient(transparent,rgba(8,10,30,.9) 62%);display:grid;gap:2px}
+html .estreno b{font-family:var(--tit,inherit);font-size:1.4rem;line-height:1.1;color:#fff}.estreno span{font-size:.85rem;font-weight:700;color:#ffe08a}
+/* computador: portada a la izquierda y tarjetas a la derecha */
+@media (min-width:1000px){
+ #app:has(>.hero){max-width:1120px;display:grid;grid-template-columns:minmax(320px,5fr) 7fr;column-gap:36px;align-items:start}
+ #app:has(>.hero)>.hero{grid-column:1;grid-row:1/span 30;position:sticky;top:96px}
+ #app:has(>.hero)>:not(.hero){grid-column:2;min-width:0}
+}
+.reto-cab .chip,.hud .chip{overflow-wrap:anywhere}
+html .opcion,html .pregunta,html .hud{overflow-wrap:anywhere}
+html .avatares button{padding:0}
+/* panel del profe: las barras no empujan la pantalla y «Salir» queda junto al título */
+html .barras .b>*{min-width:0}
+html .barras:has(>.b>.t){display:block;height:auto}
+html .barras .b>span:first-child{width:46%}
+.fila:has(>h1){flex-wrap:nowrap}.fila:has(>h1)>h1{min-width:0;flex:1}.fila:has(>h1)>.btn{flex:none}
+html .barras:has(>.b>.t){--ok:#2ea865;--mal:#e04848}.fila:has(>h1)+.fila{margin-top:10px}

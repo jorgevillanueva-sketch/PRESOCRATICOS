@@ -92,6 +92,6 @@ const TEMA = {
    <div class="card click tile t-univ" onclick="ir('#/j/universal')"><div class="emo">🌐</div><h3>¿Y si todos lo hicieran?</h3><div class="muted">La prueba moral</div></div>
    <div class="card click tile t-priori" onclick="ir('#/j/priori')"><div class="emo">⚡</div><h3>¿A priori?</h3><div class="muted">Tipos de juicios</div></div>
    <div class="card click tile t-puentes" onclick="ir('#/j/puentes')"><div class="emo">🌉</div><h3>Los siete puentes</h3><div class="muted">Euler en Königsberg</div></div>
-   <div class="card click tile t-rank" onclick="ir('#/ranking')"><div class="emo">🏆</div><h3>Ranking</h3><div class="muted">Tu grupo ${esc(E.perfil.grupo)}</div></div>
+   <div class="card click tile t-rank" onclick="ir('#/ranking')"><div class="emo">🤝</div><h3>Mi equipo</h3><div class="muted">Tu grupo ${esc(E.perfil.grupo)}</div></div>
   </div>`
 };

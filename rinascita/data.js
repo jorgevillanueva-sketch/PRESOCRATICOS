@@ -164,7 +164,7 @@ const PARADAS = [
       { o: "è molto più sicuro essere temuto che amato, quando si abbia a mancare dell'uno de' dua.", l: "it", es: "Es mucho más seguro ser temido que amado, cuando haya que prescindir de una de las dos cosas.", ref: "Maquiavelo, El príncipe XVII", nota: "Ojo a la condición: solo si no se pueden tener las dos. Y añade que el príncipe debe evitar a toda costa ser odiado.", autor: "Maquiavelo" },
       { o: "E nelle azioni di tutti li uomini, e massime de' principi, dove non è iudizio da reclamare, si guarda al fine.", l: "it", es: "Y en las acciones de todos los hombres, y sobre todo de los príncipes, donde no hay tribunal al que apelar, se mira al resultado.", ref: "Maquiavelo, El príncipe XVIII", nota: "De aquí sale la frase popular «el fin justifica los medios», que Maquiavelo nunca escribió así. Fíjate en el detalle: «donde no hay tribunal al que apelar». En un Estado de derecho, sí lo hay.", autor: "Maquiavelo" }
     ],
-    videos: [{ id: "qsNi39UtSyY", t: "El resumen de El Príncipe de Maquiavelo en siete puntos", canal: "Monitor fantasma" }],
+    videos: [{ id: "qsNi39UtSyY", titulo: "El resumen de El Príncipe de Maquiavelo en siete puntos", canal: "Monitor fantasma", idioma: "Español" }],
     curiosidad: "En una carta a su amigo Vettori (10 de diciembre de 1513), Maquiavelo cuenta que de día cazaba pájaros y jugaba a las cartas en la taberna, pero que por la noche se quitaba la ropa sucia, se vestía con ropas elegantes y entraba en su estudio a «conversar» con los autores antiguos. De esas conversaciones nació El príncipe.",
     reflexion: "Maquiavelo dice que hay que ver la política como es, no como debería ser. ¿Crees que un buen gobernante puede ser siempre honesto? ¿Qué papel cumplen los jueces y la Constitución para que el poder no pueda hacer «lo que sea» por un fin?",
     quiz: [
@@ -217,14 +217,14 @@ const PARADAS = [
     ideas: [
       "Heliocentrismo: el Sol en el centro; la Tierra es un planeta más que gira.",
       "Revolución copernicana: la expresión hoy significa un cambio radical de punto de vista (Kant la usará para su filosofía).",
-      "Simplicidad: Copérnico buscaba un modelo más armonioso, aunque su sistema todavía usaba órbitas circulares (Kepler descubrirá que son elipses).",
+      "Simplicidad: Copérnico buscaba un modelo más armonioso, aunque su sistema todavía usaba órbitas circulares y círculos pequeños de ajuste (Kepler descubrirá que son elipses).",
       "¿Hipótesis o realidad? El prólogo de Osiander abrió un gran debate: ¿la ciencia describe la realidad o solo ofrece modelos útiles?"
     ],
     frases: [
       { o: "ἀγεωμέτρητος μηδεὶς εἰσίτω", t: "ageōmétrētos mēdeìs eisítō", l: "grc", es: "Que no entre nadie que no sepa geometría.", ref: "Portada de Sobre las revoluciones (1543)", nota: "Copérnico puso en griego en la portada este lema, que la tradición atribuye a la puerta de la Academia de Platón." },
       { o: "De revolutionibus I 10", l: "es", es: "En medio de todo reposa el Sol. ¿Quién, en este bellísimo templo, pondría esta lámpara en otro lugar mejor que aquel desde donde puede iluminarlo todo a la vez?", ref: "Copérnico, Sobre las revoluciones I 10 (versión en español)", nota: "Traducción propia a partir de la versión inglesa (E. Rosen). No cotejamos aquí el original latino." }
     ],
-    videos: [{ id: "gkvr4lRj-2w", t: "Renacimiento en el universo · This is Philosophy", canal: "La 2 (RTVE)" }],
+    videos: [{ id: "gkvr4lRj-2w", titulo: "Renacimiento en el universo · This is Philosophy", canal: "La 2 (RTVE)", idioma: "Español" }],
     curiosidad: "Copérnico también escribió sobre economía: en un tratado sobre la acuñación de moneda explicó, antes que Thomas Gresham, que cuando circulan monedas buenas y malas, la gente guarda las buenas y gasta las malas. Hoy se conoce como «ley de Gresham» (o de Copérnico-Gresham).",
     reflexion: "Durante siglos fue «obvio» que la Tierra estaba quieta: lo veíamos con nuestros ojos. ¿Qué cosas que hoy parecen obvias podrían ser falsas? ¿Cómo lo averiguaríamos?",
     quiz: [
@@ -253,7 +253,7 @@ const PARADAS = [
       { o: "La filosofia è scritta in questo grandissimo libro che continuamente ci sta aperto innanzi a gli occhi", l: "it", es: "La filosofía está escrita en este grandísimo libro que continuamente está abierto ante nuestros ojos…", ref: "Galileo, El ensayador (Il Saggiatore), 1623, cap. 6", nota: "Cotejado con la edición de L. Sosio (Feltrinelli, 1992). Para Galileo, «filosofía» incluye lo que hoy llamamos ciencia natural.", autor: "Galileo Galilei" },
       { o: "Egli è scritto in lingua matematica, e i caratteri son triangoli, cerchi, ed altre figure geometriche", l: "it", es: "Está escrito en lengua matemática, y sus caracteres son triángulos, círculos y otras figuras geométricas…", ref: "Galileo, El ensayador, cap. 6", nota: "El libro es «el universo». Sin esas figuras, dice, es imposible entender una palabra: es como «dar vueltas en vano por un oscuro laberinto».", autor: "Galileo Galilei" }
     ],
-    videos: [{ id: "gkvr4lRj-2w", t: "Renacimiento en el universo · This is Philosophy", canal: "La 2 (RTVE)" }],
+    videos: [{ id: "gkvr4lRj-2w", titulo: "Renacimiento en el universo · This is Philosophy", canal: "La 2 (RTVE)", idioma: "Español" }],
     curiosidad: "La famosa frase «Eppur si muove» («Y sin embargo, se mueve»), que Galileo habría susurrado tras abjurar, no aparece en ningún documento del juicio. Se publicó por primera vez en 1757, más de un siglo después. Es una leyenda… aunque resume bien su convicción.",
     reflexion: "Galileo dice que el universo está escrito en lengua matemática. ¿Para qué te sirven a ti las matemáticas para entender el mundo? ¿Hay cosas importantes que no se pueden medir?",
     quiz: [

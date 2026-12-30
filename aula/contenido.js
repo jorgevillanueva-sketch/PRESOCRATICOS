@@ -58,10 +58,10 @@ window.AULA = {
       ]
     },
     {
-      id: "idiomas", nombre: "Idiomas", emoji: "🌎",
+      id: "idiomas", nombre: "Formación Vital", emoji: "🌎",
       periodos: [
-        { n: 0, tema: "Lenguas para pensar mejor", recursos: [
-          { tipo: "app", nombre: "Ceiba", desc: "Inglés B1 con tareas tipo Cambridge y audios", url: I, icono: I + "icons/icon-192.png", color: "#29e7ff" },
+        { n: 0, tema: "Centro de interés: inglés, latín y griego", recursos: [
+          { tipo: "app", nombre: "Saray", desc: "Inglés de A1 a C1, con vuelos sobre paisajes, audios y escenas", url: I, icono: I + "icons/icon-192.png", color: "#29e7ff" },
           { tipo: "app", nombre: "Lucerna", desc: "Latín clásico con el método natural", url: I + "lucerna/", icono: I + "lucerna/icons/icon-192.png", color: "#ffd23f" },
           { tipo: "app", nombre: "Arjé griego", desc: "Griego bíblico desde el alfabeto", url: I + "arje/", icono: I + "arje/icons/icon-192.png", color: "#ff4fa3" }
         ]}

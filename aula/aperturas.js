@@ -7,7 +7,7 @@
      "10"            → todo Filosofía 10.º
      "10-P2"         → el periodo 2 de 10.º
      "10-P2-summa"   → solo la app SUMMA del periodo 2 de 10.º
-     "idiomas-ceiba" → solo Ceiba en Idiomas (los cursos sin periodos no llevan -P)
+     "idiomas-saray" → solo Saray en Formación Vital (los cursos sin periodos no llevan -P)
    Valores:
      "siempre"       → abierto desde ya
      "2027-04-12"    → se abre solo ese día (año-mes-día)

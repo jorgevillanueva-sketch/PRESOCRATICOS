@@ -67,6 +67,6 @@ const TEMA = {
    <div class="card click tile t-respira" onclick="ir('#/j/respira')"><div class="emo">🫁</div><h3>Pausa de ataraxía</h3><div class="muted">1 minuto para respirar</div></div>
    <div class="card click tile t-control" onclick="ir('#/j/control')"><div class="emo">⛓️</div><h3>¿Depende de mí?</h3><div class="muted">El reto de Epicteto</div></div>
    <div class="card click tile t-tiktok" onclick="ir('#/j/tiktok')"><div class="emo">📱</div><h3>¿Estoico o de TikTok?</h3><div class="muted">Caza mitos</div></div>
-   <div class="card click tile t-rank" onclick="ir('#/ranking')"><div class="emo">🏆</div><h3>Ranking</h3><div class="muted">Tu grupo ${esc(E.perfil.grupo)}</div></div>
+   <div class="card click tile t-rank" onclick="ir('#/ranking')"><div class="emo">🤝</div><h3>Mi equipo</h3><div class="muted">Tu grupo ${esc(E.perfil.grupo)}</div></div>
   </div>`
 };

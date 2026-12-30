@@ -99,6 +99,6 @@ const TEMA = {
    <div class="card click tile t-sosp" onclick="ir('#/j/sospechoso')"><div class="emo">🕵️</div><h3>¿Quién es el sospechoso?</h3><div class="muted">Marx, Nietzsche o Freud</div></div>
    <div class="card click tile t-pistas" onclick="ir('#/j/pistas')"><div class="emo">🧩</div><h3>Interroga al sospechoso</h3><div class="muted">Pistas</div></div>
    <div class="card click tile t-aparato" onclick="ir('#/j/aparato')"><div class="emo">🧊</div><h3>¿Ello, yo o superyó?</h3><div class="muted">Freud</div></div>
-   <div class="card click tile t-rank" onclick="ir('#/ranking')"><div class="emo">🏆</div><h3>Ranking</h3><div class="muted">Tu grupo ${esc(E.perfil.grupo)}</div></div>
+   <div class="card click tile t-rank" onclick="ir('#/ranking')"><div class="emo">🤝</div><h3>Mi equipo</h3><div class="muted">Tu grupo ${esc(E.perfil.grupo)}</div></div>
   </div>`
 };

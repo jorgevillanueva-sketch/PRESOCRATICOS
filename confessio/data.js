@@ -130,7 +130,7 @@ const PARADAS = [
     id: "alejandria", seccion: "oriente", quien: "Clemente de Alejandría", nombre: "Clemente y Orígenes", orig: "παιδαγωγός", l: "grc", emoji: "📚",
     fechas: "c. 150 – c. 254", lema: "La filosofía, maestra que conduce",
     bio: [
-      "Alejandría, en Egipto, era la gran ciudad del saber: allí estaba la Biblioteca, allí había trabajado Hipatia más tarde, allí convivían griegos, judíos y egipcios. Hacia el año 200 tenía también una escuela cristiana famosa.",
+      "Alejandría, en Egipto, era la gran ciudad del saber: allí estaba la Biblioteca, allí enseñaría Hipatia casi dos siglos después, allí convivían griegos, judíos y egipcios. Hacia el año 200 tenía también una escuela cristiana famosa.",
       "Clemente de Alejandría (c. 150 – c. 215) conocía de memoria a los poetas y filósofos griegos. En sus Stromata («tapices» o «retazos») defiende que la filosofía fue un regalo para preparar a los griegos, como la Ley de Moisés preparó a los judíos.",
       "Su sucesor, Orígenes (c. 185 – c. 254), fue uno de los sabios más productivos de la Antigüedad. Según Porfirio, oyó en Alejandría a Amonio Saco, el mismo maestro de Plotino. Leía la Biblia buscando varios sentidos (literal, moral, espiritual). Fue torturado en la persecución del emperador Decio y murió poco después en Tiro."
     ],
@@ -205,7 +205,7 @@ const PARADAS = [
       { o: "da mihi castitatem et continentiam, sed noli modo", l: "la", es: "Dame castidad y continencia, pero todavía no.", ref: "Agustín, Confesiones VIII 7, 17", nota: "Agustín cuenta con humor y honestidad lo que rezaba de joven. Es una de las frases más humanas de la literatura antigua.", autor: "Agustín de Hipona" },
       { o: "tolle lege, tolle lege", l: "la", es: "Toma y lee, toma y lee.", ref: "Agustín, Confesiones VIII 12, 29", nota: "La voz que oyó en el jardín de Milán: «no sé si de niño o de niña», dice. Abrió las cartas de Pablo al azar y leyó Romanos 13, 13-14.", autor: "Agustín de Hipona" }
     ],
-    videos: [{ id: "_6U7Moz9w3o", t: "Filosofía para 2.º de Bachillerato: Agustín de Hipona (más fácil de lo que piensas)", canal: "Titi CLB" }],
+    videos: [{ id: "_6U7Moz9w3o", titulo: "Filosofía para 2.º de Bachillerato: Agustín de Hipona (más fácil de lo que piensas)", canal: "Titi CLB", idioma: "Español" }],
     curiosidad: "Agustín escribió tanto (más de cien obras, unas 300 cartas y casi 400 sermones conservados) que su biógrafo Posidio dijo que nadie podría leerlo todo. Al final de su vida escribió las Retractaciones, donde revisa y corrige sus propios libros: un gran ejemplo de honestidad intelectual.",
     reflexion: "Un libro (el Hortensio) le cambió la vida a Agustín a los 19 años. ¿Hay algún libro, canción, película o conversación que haya cambiado tu manera de ver las cosas? ¿Qué cambió?",
     quiz: [
@@ -236,7 +236,7 @@ const PARADAS = [
       { o: "et ecce intus eras et ego foris", l: "la", es: "Y he aquí que tú estabas dentro, y yo fuera.", ref: "Agustín, Confesiones X 27, 38", nota: "La interioridad: buscaba afuera lo que estaba dentro.", autor: "Agustín de Hipona" },
       { o: "mihi quaestio factus sum", l: "la", es: "Me he convertido en una pregunta para mí mismo.", ref: "Agustín, Confesiones X 33, 50", nota: "Una frase que podría firmar cualquier adolescente… o cualquier filósofo existencialista del siglo XX.", autor: "Agustín de Hipona" }
     ],
-    videos: [{ id: "XlhHNs7KM6k", t: "¿Por qué no encuentras paz? La filosofía de San Agustín", canal: "Juan Miguel Zunzunegui" }],
+    videos: [{ id: "XlhHNs7KM6k", titulo: "¿Por qué no encuentras paz? La filosofía de San Agustín", canal: "Juan Miguel Zunzunegui", idioma: "Español" }],
     curiosidad: "Cuando Agustín describe cómo su amigo de la infancia murió y él sintió que «la mitad de su alma» se iba, está citando a un poeta pagano, Horacio, que dijo lo mismo de Virgilio. Agustín mezcla siempre la Biblia y los clásicos.",
     reflexion: "Agustín dice que nuestro corazón está «inquieto»: siempre quiere más. ¿Te pasa? ¿Hay algo que deseabas mucho y que, cuando lo tuviste, no te llenó tanto como esperabas?",
     quiz: [
@@ -360,7 +360,7 @@ const PARADAS = [
       { o: "pax hominum ordinata concordia", l: "la", es: "La paz entre los seres humanos es la concordia ordenada.", ref: "Agustín, La ciudad de Dios XIX 13", nota: "Para Agustín, la paz no es solo ausencia de guerra, sino acuerdo justo y ordenado.", autor: "Agustín de Hipona" }
     ],
     videos: [],
-    curiosidad: "La definición de paz de Agustín, «tranquillitas ordinis», sigue apareciendo en documentos internacionales y en el pensamiento político sobre la paz. En Colombia, donde se ha discutido tanto qué es construir paz, la pregunta de Agustín sigue viva: ¿basta con que no haya guerra, o hace falta un orden justo?",
+    curiosidad: "La definición de paz de Agustín, «tranquillitas ordinis», sigue viva en el pensamiento político y la recoge, por ejemplo, el Catecismo de la Iglesia católica (n. 2304). En Colombia, donde se ha discutido tanto qué es construir paz, la pregunta de Agustín sigue viva: ¿basta con que no haya guerra, o hace falta un orden justo?",
     reflexion: "Agustín dice que una comunidad se define por lo que ama. Si miras lo que tu colegio, tu barrio o tu país más valoran, ¿qué «ciudad» ves? ¿Qué te gustaría que amara más?",
     quiz: [
       { p: "¿Qué hecho histórico llevó a Agustín a escribir La ciudad de Dios?", o: ["El saqueo de Roma por Alarico en el 410", "La muerte de Sócrates", "La caída de Constantinopla", "El descubrimiento de América"], r: 0, e: "Los paganos culpaban al cristianismo; Agustín responde con 22 libros." },
@@ -389,7 +389,7 @@ const PARADAS = [
       { o: "quia et latrocinia quid sunt nisi parua regna?", l: "la", es: "Porque las bandas de ladrones, ¿qué son sino pequeños reinos?", ref: "Agustín, La ciudad de Dios IV 4", nota: "La comparación funciona en las dos direcciones.", autor: "Agustín de Hipona" },
       { o: "sed quia id ego exiguo nauigio facio, latro uocor; quia tu magna classe, imperator", l: "la", es: "Pero como yo lo hago con un barquito, me llaman ladrón; y como tú lo haces con una gran flota, emperador.", ref: "Agustín, La ciudad de Dios IV 4", nota: "La respuesta del pirata a Alejandro, que Agustín toma de Cicerón (República III).", autor: "Agustín de Hipona" }
     ],
-    videos: [{ id: "6_QAJOG0cgk", t: "Filosofía política de San Agustín", canal: "El Banquete" }],
+    videos: [{ id: "6_QAJOG0cgk", titulo: "Filosofía política de San Agustín", canal: "El Banquete", idioma: "Español" }],
     curiosidad: "La anécdota del pirata y Alejandro viene del libro III de La República de Cicerón, una obra que se perdió casi entera. Conocemos ese pasaje en gran parte porque Agustín lo citó. ¡Los autores antiguos también salvaban libros al citarlos!",
     reflexion: "Según Agustín, lo que hace legítimo a un poder es la justicia, no la fuerza. ¿Conoces casos (en la historia, en Colombia o en tu vida diaria) donde una autoridad actúe sin justicia? ¿Qué se puede hacer, según el derecho?",
     quiz: [
@@ -422,7 +422,7 @@ const PARADAS = [
       { o: "nam in omni aduersitate fortunae infelicissimum est genus infortunii fuisse felicem", l: "la", es: "Porque en toda adversidad de la fortuna, la desgracia más grande es haber sido feliz.", ref: "Boecio, Consolación de la filosofía II pr. 4", nota: "Dante retomará esta idea en el Infierno (canto V): no hay dolor mayor que recordar el tiempo feliz en la miseria.", autor: "Boecio" },
       { o: "adeo nihil est miserum nisi cum putes", l: "la", es: "Hasta tal punto nada es desdichado sino cuando lo crees así.", ref: "Boecio, Consolación de la filosofía II pr. 4", nota: "Eco de Epicteto: no nos perturban las cosas, sino nuestras opiniones sobre ellas.", autor: "Boecio" }
     ],
-    videos: [{ id: "hp9j-TIHf7g", t: "«La consolación de la filosofía» de Boecio (resumen)", canal: "palabras desde el sótano" }],
+    videos: [{ id: "hp9j-TIHf7g", titulo: "«La consolación de la filosofía» de Boecio (resumen)", canal: "palabras desde el sótano", idioma: "Español" }],
     curiosidad: "La famosa canción «O Fortuna» de los Carmina Burana (que suena en tráileres de películas y partidos) viene de poemas medievales sobre la rueda de la Fortuna, una imagen que Boecio hizo famosa. Además, el rey Alfredo de Inglaterra tradujo la Consolación al inglés antiguo, y también lo hicieron Chaucer y la reina Isabel I (en 1593).",
     reflexion: "Boecio pasó de ser el hombre más poderoso de Roma a estar preso. ¿Qué cosas de tu vida podría quitarte «la Fortuna» y cuáles no? ¿En cuáles estás poniendo tu felicidad?",
     quiz: [

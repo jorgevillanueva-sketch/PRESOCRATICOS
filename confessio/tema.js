@@ -84,6 +84,6 @@ const TEMA = {
    <div class="card click tile t-rueda" onclick="ir('#/j/rueda')"><div class="emo">🎡</div><h3>La rueda de la Fortuna</h3><div class="muted">Gira con Boecio</div></div>
    <div class="card click tile t-pirata" onclick="ir('#/j/pirata')"><div class="emo">🏴‍☠️</div><h3>¿Reino o banda?</h3><div class="muted">El pirata y Alejandro</div></div>
    <div class="card click tile t-tiempo" onclick="ir('#/j/tiempo')"><div class="emo">⏳</div><h3>¿Qué es el tiempo?</h3><div class="muted">Los tres presentes</div></div>
-   <div class="card click tile t-rank" onclick="ir('#/ranking')"><div class="emo">🏆</div><h3>Ranking</h3><div class="muted">Tu grupo ${esc(E.perfil.grupo)}</div></div>
+   <div class="card click tile t-rank" onclick="ir('#/ranking')"><div class="emo">🤝</div><h3>Mi equipo</h3><div class="muted">Tu grupo ${esc(E.perfil.grupo)}</div></div>
   </div>`
 };

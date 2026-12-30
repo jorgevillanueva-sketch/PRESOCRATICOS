@@ -59,7 +59,7 @@ const CHATS = {
     { f: "¿Qué esperan de ti que no quieres cumplir? Piénsalo… sin dañar a nadie, ¿eh? 😉" }
   ],
   jardin: [
-    { f: "¡Hola, amig@! Bienvenid@ al Jardín 🌿 Aquí hay pan, agua y buena conversación." },
+    { f: "¡Hola! Te doy la bienvenida al Jardín 🌿 Aquí hay pan, agua y buena conversación." },
     { f: "Soy Epicuro. Compré esta casa con huerto en Atenas y vivo aquí con mis amigos. Sí: también mujeres y esclavos. Aquí todos filosofamos 🥖💧" },
     { yo: [
       { t: "¿Para qué filosofar si estoy joven?", r: "«Que nadie, siendo joven, aplace el filosofar». Nunca es demasiado pronto para cuidar la salud del alma 🧠💚" },

@@ -407,7 +407,7 @@ const PARADAS = [
   },
   {
     id: "etica", seccion: "aristoteles", quien: "Aristóteles", nombre: "Felicidad y justo medio", griego: "εὐδαιμονία", emoji: "⚖️",
-    fechas: "Ética a Nicómaco", lema: "Somos lo que hacemos repetidamente",
+    fechas: "Ética a Nicómaco", lema: "Una golondrina no hace primavera",
     bio: [
       "Todo lo que hacemos busca un fin, y el fin último que todos buscan es la felicidad (eudaimonía). Pero no es placer, ni fama, ni riqueza: es vivir realizando de manera excelente lo propio del ser humano, la actividad racional (Ética a Nicómaco I 7, 1097b22-1098a20).",
       "La virtud ética no viene de nacimiento ni de leer: se forma con hábitos (II 1). Uno se hace justo haciendo cosas justas, y valiente haciendo cosas valientes. La palabra «ética» viene de êthos, carácter, emparentada con éthos, costumbre.",

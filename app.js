@@ -74,12 +74,12 @@ async function enviar() {
   enviando = true;
   const lote = E.cola.slice(0, 150), cuerpo = JSON.stringify({ eventos: lote });
   try {
-    await fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: cuerpo, keepalive: cuerpo.length < 60000 });
+    if (!(await enviarLote(url, cuerpo))) throw new Error("la hoja no confirmó");
     const ids = new Set(lote.map(e => e.id));
     E.cola = E.cola.filter(e => !ids.has(e.id));
     localStorage.setItem("arje_ultimo_envio", new Date().toISOString());
     guardar();
-  } catch (e) { /* sin conexión: se reintenta luego */ }
+  } catch (e) { /* sin conexión o sin confirmación: se reintenta luego */ }
   enviando = false;
   if (E.cola.length) programarEnvio(20000);
 }
@@ -94,12 +94,6 @@ function cerrarTiempo() {
 }
 document.addEventListener("visibilitychange", () => { if (document.hidden) { cerrarTiempo(); musica(false); } else { marca = Date.now(); if (E.ajustes.musica) musica(true); } });
 
-function racha() {
-  const d = hoy(); if (E.racha.ultimo === d) return;
-  const ayer = new Date(Date.now() - 864e5).toLocaleDateString("en-CA");
-  E.racha.dias = E.racha.ultimo === ayer ? E.racha.dias + 1 : 1; E.racha.ultimo = d; guardar();
-  registrar("ingreso", "app", `racha ${E.racha.dias} días`, null, E.racha.dias);
-}
 
 /* ------------------------------ sonido -------------------------------- */
 let ac = null;
@@ -195,8 +189,8 @@ function render() {
   $("#tabbar").style.display = r === "master" || !E.perfil ? "none" : "";
   pintarBarra();
   if (!E.perfil && r !== "master") { $("#app").innerHTML = vistaRegistro(); armarAvatares(); return; }
-  const vistas = { "": vistaInicio, ruta: vistaRuta, f: () => vistaFilosofo(partes[1], partes[2] || "chat"), juegos: vistaJuegos, j: () => vistaJuego(partes[1]), logros: vistaLogros, perfil: vistaPerfil, mapa: vistaMapa, diario: vistaDiario, fuentes: vistaFuentes, certificado: vistaCertificado, master: vistaMaster, ranking: vistaRanking };
-  (vistas[r] || vistaInicio)();
+  const vistas = { "": vistaInicio, ruta: vistaRuta, f: () => vistaFilosofo(partes[1], partes[2] || "chat"), juegos: vistaJuegos, j: () => vistaJuego(partes[1]), logros: vistaLogros, perfil: vistaPerfil, mapa: vistaMapa, diario: vistaDiario, fuentes: vistaFuentes, certificado: vistaCertificado, master: vistaMaster, ranking: vistaRanking, ...VISTAS_COMUN };
+  (vistas[r] || vistaInicio)(partes);
   window.scrollTo(0, 0);
 }
 function pinta(html) { $("#app").innerHTML = html; }
@@ -205,17 +199,17 @@ function pinta(html) { $("#app").innerHTML = html; }
 let avatarSel = AVATARES[0];
 function vistaRegistro(editar = false) {
   const p = (editar && E.perfil) || {};
-  return `${editar ? "" : `<div class="hero"><div class="big">🏛️</div><h1>¡Bienvenid@ a ARJÉ!</h1>
+  return `${editar ? "" : `<div class="hero"><div class="big">🏛️</div><h1>¡Te damos la bienvenida a ARJÉ!</h1>
   <p class="muted">Viaja 2600 años atrás, chatea con los primeros filósofos y descubre de qué está hecho TODO.</p></div>`}
   <div class="card"><h2>${editar ? "Editar mi perfil" : "Crea tu personaje"}</h2>
   <form onsubmit="crearPerfil(event, ${editar})">
   <label>Elige tu avatar</label><div class="avatares" id="avatares"></div>
-  <label>Tu apodo (lo verán tus compañeros en el ranking)</label><input id="rApodo" required minlength="3" maxlength="14" placeholder="Ej.: LaReinaDelLogos" value="${esc(p.apodo || "")}">
-  <label>Nombres y apellidos (solo los ve tu profe)</label><input id="rNombre" required minlength="3" maxlength="80" autocomplete="name" placeholder="Ej.: Ana María Pérez" value="${esc(p.nombre || "")}">
+  <label>Tu apodo (aparece en tus logros)</label><input id="rApodo" required minlength="3" maxlength="14" placeholder="Ej.: LaReinaDelLogos" value="${esc(p.apodo || "")}">
+  <label>Apellidos y nombres, como en la lista (solo los ve tu profe)</label><input id="rNombre" required minlength="3" maxlength="80" autocomplete="off" placeholder="Ej.: Pérez Gómez Ana María" value="${esc(p.nombre || "")}">
   <div class="grid2"><div><label>Grado</label><select id="rGrado" required><option value="">Elige</option>${["10", "11", "Otro"].map(g => `<option ${p.grado === g ? "selected" : ""}>${g}</option>`).join("")}</select></div>
   <div><label>Grupo</label><input id="rGrupo" maxlength="10" placeholder="Ej.: 10A" required value="${esc(p.grupo || "")}"></div></div>
   <label>Código o documento (si tu profe lo pide)</label><input id="rCodigo" maxlength="20" value="${esc(p.codigo || "")}">
-  <p class="aviso">🔒 Tu nombre y tu avance llegan solo a tu profe, para acompañar tu aprendizaje. En el ranking, tus compañeros ven solo tu apodo y tu XP. No uses tu nombre real como apodo.</p>
+  <p class="aviso">🔒 Tu nombre y tu avance llegan solo a tu profe, para acompañar tu aprendizaje. No uses tu nombre real como apodo.</p>
   <button class="btn rosa full" style="margin-top:8px">${editar ? "Guardar cambios" : "¡Empezar la aventura! 🚀"}</button></form></div>
   ${editar ? "" : `<p class="muted" style="text-align:center"><a href="#/master">Soy docente: panel del profe</a></p>`}`;
 }
@@ -243,18 +237,19 @@ function vistaInicio() {
   const hechas = ESTACIONES.filter(id => E.estaciones[id]?.hecha).length;
   const todos = FILOSOFOS.filter(x => x.id !== "intro").flatMap(x => x.fragmentos.filter(fr => (CAPITULO[x.id] || []).some(c => fr.dk.startsWith(c + " B"))).map(fr => ({ ...fr, quien: x.nombre })));
   const fd = todos[Math.floor(Date.now() / 864e5) % todos.length];
-  pinta(`<div class="hero"><p class="muted">🔥 Racha: <b>${E.racha.dias} día(s)</b> · ${hechas}/${ESTACIONES.length} estaciones</p><h1>${esc(NIVELES[nivel()].nombre)}</h1></div>
+  pinta(`<div class="hero"><p class="muted">${textoDias()} · ${hechas}/${ESTACIONES.length} estaciones</p><h1>${esc(NIVELES[nivel()].nombre)}</h1></div>
   ${f ? `<div class="card click continuar" onclick="ir('#/f/${f.id}')"><span class="chip" style="background:rgba(255,255,255,.2);color:#fff">▶ Sigue tu aventura</span>
   <div class="fila" style="margin-top:8px"><span style="font-size:3rem">${f.emoji}</span><div><h2 style="margin:0">${esc(f.nombre)}</h2><div class="muted">${esc(f.arje)}</div></div></div></div>`
       : `<div class="card click continuar" onclick="ir('#/j/oraculo')"><span class="chip">¡Ruta completa!</span><h2>Enfrenta al Oráculo 🏺</h2></div>`}
+  ${inicioComun()}
   <div class="grid2">
-   <div class="card click" onclick="ir('#/j/arena')" style="background:linear-gradient(135deg,#ff8a3d,#ff4fa3)"><div style="font-size:2.2rem">⚡</div><h3>Arena</h3><div style="font-size:.85rem">3 vidas. ¿Cuántas aguantas?</div></div>
-   <div class="card click" onclick="ir('#/ranking')" style="background:linear-gradient(135deg,#29e7ff,#5b8cff);color:#0d1b3d"><div style="font-size:2.2rem">🏆</div><h3>Ranking</h3><div style="font-size:.85rem">Tu grupo ${esc(E.perfil.grupo)}</div></div>
+   <div class="card click" onclick="ir('#/j/arena')" style="background:linear-gradient(135deg,#b9490f,#b3186a)"><div style="font-size:2.2rem">⚡</div><h3>Arena</h3><div style="font-size:.85rem">3 vidas. ¿Cuántas aguantas?</div></div>
+   <div class="card click" onclick="ir('#/ranking')" style="background:linear-gradient(135deg,#29e7ff,#5b8cff);color:#0d1b3d"><div style="font-size:2.2rem">🤝</div><h3>Mi equipo</h3><div style="font-size:.85rem">Tu grupo ${esc(E.perfil.grupo)}</div></div>
    <div class="card click" onclick="ir('#/juegos')"><div style="font-size:2.2rem">🎲</div><h3>Juegos</h3><div class="muted">8 retos</div></div>
    <div class="card click" onclick="ir('#/diario')"><div style="font-size:2.2rem">🖋️</div><h3>Diario</h3><div class="muted">${E.reflexiones.length} reflexiones</div></div>
   </div>
   <div class="card fragdia"><span class="chip" style="background:rgba(41,231,255,.2);color:var(--cian)">💬 Frase del día</span><q>«${esc(fd.texto)}»</q><div class="muted">— ${esc(fd.quien)} · ${esc(fd.dk.split(" (")[0])}</div>
-  <div class="fila" style="margin-top:8px"><button class="btn peq sec" onclick='leer(${JSON.stringify(fd.texto)})'>🔊 Escuchar</button></div></div>
+  <div class="fila" style="margin-top:8px"><button class="btn peq sec" onclick="leer(${paraOnclick(fd.texto)})">🔊 Escuchar</button></div></div>
   <div class="grid2"><div class="card click" onclick="ir('#/mapa')"><div style="font-size:2rem">🗺️</div><h3>Mapa griego</h3></div><div class="card click" onclick="ir('#/perfil')"><div style="font-size:2rem">${esc(E.perfil.avatar || "👤")}</div><h3>Mi perfil</h3></div></div>
   <p class="muted" style="text-align:center;margin-top:18px"><a href="#/fuentes">📚 Fuentes académicas</a></p>`);
 }
@@ -268,7 +263,7 @@ function vistaRuta() {
   FILOSOFOS.forEach((f) => {
     if (f.escuela !== escuela) { if (escuela) html += `</div>`; escuela = f.escuela; html += `<div style="text-align:center"><div class="escuela-titulo" style="background:${color(f)}">${ESCUELAS[f.escuela].nombre}</div></div><div class="camino">`; }
     const s = E.estaciones[f.id] || {}, lado = ["", "izq", "", "der"][k++ % 4];
-    html += `<button class="nodo ${lado} ${s.hecha ? "hecha" : ""} ${f.id === sig ? "siguiente" : ""}" onclick="ir('#/f/${f.id}')"><span class="bola" style="background:${color(f)}">${f.emoji}</span>${esc(corto(f))}<span class="estr">${s.intentos ? estrellas(s.quiz) : f.id === sig ? "¡Aquí!" : ""}</span></button>`;
+    html += `<button class="nodo ${lado} ${s.hecha ? "hecha" : ""} ${f.id === sig ? "siguiente" : ""}" onclick="ir('#/f/${f.id}')"><span class="bola" style="background:${color(f)}">${f.emoji}${caraNodo(f)}</span>${esc(corto(f))}<span class="estr">${s.intentos ? estrellas(s.quiz) : f.id === sig ? "¡Aquí!" : ""}</span></button>`;
   });
   pinta(html + `</div>`);
 }
@@ -279,7 +274,7 @@ function vistaFilosofo(id, paso) {
   const f = F(id); if (!f) return ir("#/ruta");
   const s = est(id), c = color(f);
   const visto = { chat: s.chat, historias: s.ficha, fragmentos: s.frag, reto: s.intentos > 0 };
-  pinta(`<div class="portada" style="background:linear-gradient(135deg,${c},#2b1763)"><div class="ico">${f.emoji}</div><h1 style="margin:.1em 0">${esc(f.nombre)}</h1><div class="gr">${esc(f.griego)} · ${esc(f.fechas)}</div><div style="margin-top:6px;font-weight:700">${esc(f.arje)}</div></div>
+  pinta(`<div class="portada" data-paso="${paso}" style="background:linear-gradient(135deg,${c},#2b1763)">${caraPortada(f)}<h1 style="margin:.1em 0">${esc(f.nombre)}</h1><div class="gr">${esc(f.griego)} · ${esc(f.fechas)}</div><div style="margin-top:6px;font-weight:700">${esc(f.arje)}</div></div>
   <div class="pasos">${PASOS.map(([k, e, n]) => `<button class="${k === paso ? "activo" : ""} ${visto[k] ? "visto" : ""}" onclick="ir('#/f/${id}/${k}')"><span>${visto[k] && k !== paso ? "✅" : e}</span>${n}</button>`).join("")}</div><div id="zona"></div>`);
   const z = $("#zona");
   if (paso === "chat") chat(z, f);
@@ -288,18 +283,20 @@ function vistaFilosofo(id, paso) {
   else retoTimer(z, f);
 }
 function chat(z, f) {
+  if (previa(z, f, chat)) return;
   const guion = (CHATS[f.id] || []).slice();
-  z.innerHTML = `<div class="chat" id="chat"></div><div id="chatFin"></div>`;
+  z.innerHTML = `<div class="chat-top"><span class="mini" style="background:${color(f)}">${retratoDe(f.id, 56) || f.emoji}</span><b>${esc(f.nombre)}</b></div><div class="chat" id="chat"></div><div id="chatFin"></div>`;
   const cont = $("#chat"); let i = 0;
+  const cabeza = (on) => z.querySelector(".chat-top")?.classList.toggle("habla", on);
   const bajar = (el) => { try { el.scrollIntoView({ behavior: "smooth", block: "end" }); } catch { } };
-  const burbuja = (t, quien) => { const d = document.createElement("div"); if (quien === "f") { d.className = "quien"; d.innerHTML = `<span class="mini" style="background:${color(f)}">${f.emoji}</span><div class="burbuja f">${esc(t)}</div>`; } else { d.className = "burbuja yo"; d.textContent = t; } cont.appendChild(d); bajar(d); };
+  const burbuja = (t, quien) => { const d = document.createElement("div"); if (quien === "f") { d.className = "quien"; d.innerHTML = `<span class="mini" style="background:${color(f)}">${retratoDe(f.id, 36) || f.emoji}</span><div class="burbuja f">${esc(t)}</div>`; } else { d.className = "burbuja yo"; d.textContent = t; } cont.appendChild(d); bajar(d); };
   const sigue = () => {
     if (!document.body.contains(cont)) return;
     if (i >= guion.length) return fin();
     const p = guion[i++];
     if (p.f) {
-      const tip = document.createElement("div"); tip.className = "escribiendo"; tip.innerHTML = "<i></i><i></i><i></i>"; cont.appendChild(tip); bajar(tip);
-      setTimeout(() => { tip.remove(); burbuja(p.f, "f"); sfx("msg"); setTimeout(sigue, 450); }, Math.min(1500, 450 + p.f.length * 14));
+      const tip = document.createElement("div"); tip.className = "escribiendo"; tip.innerHTML = "<i></i><i></i><i></i>"; cont.appendChild(tip); bajar(tip); cabeza(true);
+      setTimeout(() => { tip.remove(); cabeza(false); burbuja(p.f, "f"); sfx("msg"); setTimeout(sigue, 450); }, Math.min(1500, 450 + p.f.length * 14));
     } else if (p.yo) {
       const op = document.createElement("div"); op.className = "opciones";
       op.innerHTML = p.yo.map((o, k) => `<button data-k="${k}">${esc(o.t)}</button>`).join(""); cont.appendChild(op); bajar(op);
@@ -323,7 +320,7 @@ function historias(z, f) {
   const fondos = [`linear-gradient(160deg,${c},#2b1763)`, "linear-gradient(160deg,#ff4fa3,#7b2ff7)", "linear-gradient(160deg,#29e7ff,#3d3dbd)", "linear-gradient(160deg,#ff8a3d,#c2185b)"];
   z.innerHTML = `<div class="historias" id="hist">${tarjetas.map((t, i) => `<div class="historia" style="background:${fondos[i % fondos.length]}"><span class="num">${i + 1}/${tarjetas.length} · ${esc(t.tit)}</span><span class="grande">${t.e}</span><div>${esc(t.t)}</div></div>`).join("")}</div>
   <div class="puntos" id="pts">${tarjetas.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>
-  <div class="fila" style="justify-content:space-between;margin-top:12px"><button class="btn sec peq" id="ant" aria-label="Anterior">◀</button><button class="btn peq sec" onclick='leer(${JSON.stringify(tarjetas.map(t => t.t).join(". "))})'>🔊 Escuchar todo</button><button class="btn peq" id="sig" aria-label="Siguiente">▶</button></div><div id="histFin"></div>`;
+  <div class="fila" style="justify-content:space-between;margin-top:12px"><button class="btn sec peq" id="ant" aria-label="Anterior">◀</button><button class="btn peq sec" onclick="leer(${paraOnclick(tarjetas.map(t => t.t).join(". "))})">🔊 Escuchar todo</button><button class="btn peq" id="sig" aria-label="Siguiente">▶</button></div><div id="histFin"></div>`;
   const h = $("#hist"), pts = [...$("#pts").children]; let actual = 0;
   const mover = (k) => { k = Math.max(0, Math.min(tarjetas.length - 1, k)); h.scrollTo({ left: h.children[k].offsetLeft - h.offsetLeft - (h.clientWidth - h.children[k].offsetWidth) / 2, behavior: "smooth" }); };
   $("#ant").onclick = () => mover(actual - 1); $("#sig").onclick = () => mover(actual + 1);
@@ -343,13 +340,10 @@ function fragmentos(z, f) {
   const s = est(f.id);
   if (!s.frag) { s.frag = true; guardar(); registrar("fragmentos", f.id, "Leyó los fragmentos"); sumarXP(10, "Frases leídas"); }
   z.innerHTML = `<p class="aviso">📜 Frases reales que nos llegaron de hace unos 2500 años. <b>B</b> = palabras del filósofo. <b>A</b> = lo que otro autor contó de él. El número es la «dirección» del texto en la edición Diels-Kranz (DK).</p>
-  ${f.fragmentos.map(fr => `<div class="frag"><button class="oir" aria-label="Escuchar" onclick='leer(${JSON.stringify(fr.texto)})'>🔊</button><div class="dk">${esc(fr.dk)}</div><blockquote>«${esc(fr.texto)}»</blockquote>${fr.nota ? `<div class="nota">${esc(fr.nota)}</div>` : ""}</div>`).join("")}
+  ${f.fragmentos.map(fr => `<div class="frag"><button class="oir" aria-label="Escuchar" onclick="leer(${paraOnclick(fr.texto)})">🔊</button><div class="dk">${esc(fr.dk)}</div><blockquote>«${esc(fr.texto)}»</blockquote>${fr.nota ? `<div class="nota">${esc(fr.nota)}</div>` : ""}</div>`).join("")}
   <button class="btn rosa full" onclick="ir('#/f/${f.id}/reto')">¡Al reto! ⚔️</button>`;
 }
-function retoTimer(z, f) {
-  z.innerHTML = `<div class="card" style="text-align:center"><div style="font-size:3rem">⚔️</div><h2>Reto: ${esc(corto(f))}</h2><p class="muted">${f.quiz.length} preguntas · 20 segundos cada una · responde rápido y haz combos 🔥 para ganar más puntos</p><button class="btn rosa full" id="go">¡Empezar!</button></div>`;
-  $("#go").onclick = () => quiz(z, f.quiz, { titulo: corto(f), item: f.id, tiempo: 20, alTerminar: (ac, tot, pts) => terminarEstacion(f, ac, tot, pts) });
-}
+function retoTimer(z, f) { entradaReto(z, f, corto(f)); }
 function terminarEstacion(f, ac, tot, pts) {
   const s = est(f.id), pct = Math.round(ac / tot * 100);
   const mejora = Math.max(0, ac - s.aciertos);
@@ -361,64 +355,15 @@ function terminarEstacion(f, ac, tot, pts) {
   revisarInsignias();
   const sig = ESTACIONES[ESTACIONES.indexOf(f.id) + 1];
   return `<div class="card" style="text-align:center"><div style="font-size:3.4rem">${pct >= 60 ? "🏅" : "💪"}</div><h2>${ac} de ${tot} · ${pts} puntos</h2><div style="font-size:1.8rem;color:var(--amarillo)">${estrellas(pct)}</div>
-  <p>${pct >= 60 ? "¡Estación superada! 🎉" : "Casi. Necesitas 60 %. Repasa las historias y vuelve 💪"}</p></div>
-  <div class="card"><h3>🖋️ Para tu diario (+15 XP)</h3><p>${esc(f.reflexion)}</p><textarea id="refl" rows="4" placeholder="Escribe lo que piensas y por qué (mínimo 20 letras)…"></textarea>
-  <button class="btn cian full" style="margin-top:8px" onclick="guardarReflexion('${f.id}')">Guardar reflexión</button></div>
+  <p>${pct >= 60 ? "¡Estación superada! 🎉" : "Necesitas 60 %. Mira abajo lo que conviene repasar, vuelve a las historias e inténtalo otra vez 💪"}</p></div>
+  ${cuadroDiario(f.id, f.reflexion)}
   <div class="fila"><button class="btn sec" onclick="ir('#/f/${f.id}/reto')">🔁 Repetir</button>${sig && pct >= 60 ? `<button class="btn" style="flex:1" onclick="ir('#/f/${sig}')">Siguiente: ${F(sig).emoji} ${esc(corto(F(sig)))} ➜</button>` : `<button class="btn" onclick="ir('#/f/${f.id}/historias')">Repasar</button>`}</div>`;
 }
-function guardarReflexion(fid, campo = "#refl", pregunta) {
-  const t = $(campo).value.trim();
-  if (t.length < 20) return toast("Escribe un poquito más (mínimo 20 letras) ✍️");
-  const norma = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9ñ]+/g, " ").trim();
-  if (E.reflexiones.some(r => norma(r.texto) === norma(t))) return toast("Esa reflexión ya está en tu diario. Escribe una idea nueva: las repetidas no cuentan ✍️");
-  const f = F(fid);
-  E.reflexiones.push({ id: uuid(), fid, pregunta: pregunta || f?.reflexion || "", texto: t, fecha: new Date().toISOString() }); guardar();
-  registrar("reflexion", fid, `${pregunta || f?.reflexion || ""} ⟶ ${t}`);
-  sumarXP(15, "Reflexión guardada"); revisarInsignias();
-  $(campo).closest(".card").innerHTML = `<h3>✅ ¡Guardada en tu diario!</h3><p class="muted">${esc(t)}</p>`;
-}
 
-/* --------------------------- motor de quiz ---------------------------- */
-function quiz(zona, preguntas, { titulo, item, alTerminar, n, tiempo = 0, vidas = 0 }) {
-  const preparar = (lista) => lista.map(q => ({ ...q, ops: barajar(q.o.map((t, k) => ({ t, ok: k === q.r }))) }));
-  let ps = preparar(barajar(preguntas).slice(0, n || preguntas.length));
-  let i = 0, ac = 0, combo = 0, pts = 0, vida = vidas, reloj = null;
-  const paso = () => {
-    clearInterval(reloj);
-    if (i >= ps.length || (vidas && vida <= 0)) { zona.innerHTML = alTerminar(ac, i, pts); return; }
-    if (vidas && i === ps.length - 1) ps = ps.concat(preparar(barajar(preguntas)));
-    const q = ps[i];
-    zona.innerHTML = `<div class="card"><div class="hud"><span class="chip">${esc(titulo)}</span><span class="combo ${combo >= 3 ? "fuego" : ""}">${combo >= 2 ? `🔥 x${Math.min(combo, 5)}` : ""}</span><span>${vidas ? `<span class="vidas">${"❤️".repeat(vida)}${"🖤".repeat(vidas - vida)}</span>` : `${i + 1}/${ps.length}`}</span></div>
-    ${tiempo ? `<div class="reloj"><i id="rl" style="width:100%"></i></div>` : `<div class="progreso"><i style="width:${i / ps.length * 100}%"></i></div>`}
-    <div class="muted" style="text-align:right;font-weight:700">⭐ ${pts} pts</div><div class="pregunta">${esc(q.p)}</div>
-    ${q.ops.map((o, k) => `<button class="opcion" data-k="${k}">${esc(o.t)}</button>`).join("")}<div id="expl"></div></div>`;
-    const t0 = Date.now();
-    let hecho = false;
-    const responder = (k) => {
-      if (hecho) return; hecho = true; clearInterval(reloj);
-      const ok = k >= 0 && q.ops[k].ok, seg = (Date.now() - t0) / 1000;
-      zona.querySelectorAll(".opcion").forEach((x, j) => { x.disabled = true; if (q.ops[j].ok) x.classList.add("ok"); });
-      if (k >= 0 && !ok) zona.querySelectorAll(".opcion")[k].classList.add("mal");
-      if (ok) { ac++; combo++; const bonus = tiempo ? Math.max(0, Math.round((tiempo - seg) * 5)) : 0; pts += (100 + bonus) * Math.min(combo, 5); sfx(combo >= 3 ? "combo" : "ok"); vibrar(30); }
-      else { combo = 0; if (vidas) vida--; sfx("mal"); vibrar([80, 40, 80]); }
-      registrar("respuesta", item, q.p, ok, Math.round(seg));
-      const ultimo = vidas ? vida <= 0 : i + 1 >= ps.length;
-      $("#expl", zona).innerHTML = `<div class="explica">${k < 0 ? "⏰ ¡Se acabó el tiempo! " : ok ? (combo >= 3 ? `🔥 ¡Combo x${Math.min(combo, 5)}! ` : "✅ ¡Correcto! ") : "❌ Casi. "}${esc(q.e || "")}</div><button class="btn full" style="margin-top:10px" id="sigQ">${ultimo ? "Ver resultado" : "Siguiente"} ➜</button>`;
-      $("#sigQ", zona).onclick = () => { i++; paso(); };
-    };
-    zona.querySelectorAll(".opcion").forEach(b => b.onclick = () => responder(+b.dataset.k));
-    if (tiempo) reloj = setInterval(() => {
-      const rl = $("#rl"); if (!rl || !document.body.contains(rl)) return clearInterval(reloj);
-      const r = 1 - (Date.now() - t0) / (tiempo * 1000); rl.style.width = Math.max(0, r * 100) + "%";
-      if (r <= 0) responder(-1); else if (r < .25 && Math.round(r * 40) % 2 === 0) sfx("tic");
-    }, 100);
-  };
-  paso();
-}
 
 /* ------------------------------- juegos ------------------------------- */
 const JUEGOS = [
-  { id: "arena", e: "⚡", n: "Arena", d: "Preguntas sin fin, 3 vidas y 15 segundos. ¡Bate tu récord!" },
+  { id: "arena", e: "⚡", n: "Arena", d: "Preguntas sin fin, 3 vidas y el reloj corriendo. ¡Bate tu récord!" },
   { id: "quien", e: "🔎", n: "¿Quién lo dijo?", d: "Lee una frase real y adivina el filósofo." },
   { id: "duelo", e: "⚔️", n: "Duelo: Heráclito vs. Parménides", d: "¿Todo cambia o nada cambia? Elige bando." },
   { id: "memoria", e: "🧩", n: "Parejas del arjé", d: "Une cada filósofo con su principio." },
@@ -448,7 +393,7 @@ function vistaJuego(id) {
 }
 function jArena(z) {
   const todas = FILOSOFOS.flatMap(f => f.quiz.map(q => ({ ...q, e: `${q.e} (${corto(f)})` })));
-  z.innerHTML = `<div class="card" style="text-align:center"><div style="font-size:3rem">❤️❤️❤️</div><p>Preguntas de <b>todos</b> los filósofos, una tras otra. Tienes <b>3 vidas</b> y <b>15 segundos</b> por pregunta. Los combos multiplican tus puntos 🔥</p><button class="btn rosa full" id="go">¡Entrar a la Arena!</button></div>`;
+  z.innerHTML = `<div class="card" style="text-align:center"><div style="font-size:3rem">❤️❤️❤️</div><p>Preguntas de <b>todos</b> los filósofos, una tras otra. Tienes <b>3 vidas</b> y un <b>reloj</b> por pregunta. Los combos multiplican tus puntos 🔥</p><button class="btn rosa full" id="go">¡Entrar a la Arena!</button></div>`;
   $("#go").onclick = () => quiz(z, todas, { titulo: "Arena", item: "arena", tiempo: 15, vidas: 3, alTerminar: (ac, t, pts) => resultadoJuego("arena", pts, `<p>Respondiste bien ${ac} preguntas.</p>`, true) });
 }
 function jQuien(z) {
@@ -548,34 +493,14 @@ function jAquiles(z) {
   pintar();
 }
 
-/* ------------------------------ ranking ------------------------------- */
-let rkGrupo = null;
-async function vistaRanking() {
-  if (rkGrupo === null) rkGrupo = E.perfil.grupo;
-  pinta(`<h1>🏆 Ranking</h1><div class="pasos" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="${rkGrupo ? "activo" : ""}" onclick="rkGrupo=E.perfil.grupo;vistaRanking()"><span>👥</span>Mi grupo ${esc(E.perfil.grupo)}</button><button class="${rkGrupo ? "" : "activo"}" onclick="rkGrupo='';vistaRanking()"><span>🌎</span>Todo el colegio</button></div><div id="rk"><div class="card muted" style="text-align:center">Cargando ranking… ⏳</div></div>
-  <p class="aviso">Solo se muestran apodos y XP. El ranking se actualiza cada pocos minutos.</p>`);
-  const z = $("#rk"), url = urlRegistro();
-  enviar();
-  if (!url || !navigator.onLine) { z.innerHTML = `<div class="card muted" style="text-align:center">📡 Necesitas internet para ver el ranking.</div>`; return; }
-  try {
-    const r = await (await fetch(`${url}?accion=ranking&grupo=${encodeURIComponent(rkGrupo)}`)).json();
-    const L = r.ranking || [];
-    if (!document.body.contains(z)) return;
-    if (!L.length) { z.innerHTML = `<div class="card muted" style="text-align:center">Todavía no hay nadie. ¡Sé el primero! 🚀</div>`; return; }
-    const mio = (x) => x.apodo === E.perfil.apodo && x.grupo === E.perfil.grupo;
-    const p = [L[1], L[0], L[2]];
-    z.innerHTML = `<div class="podio">${p.map((x, k) => x ? `<div class="p${[2, 1, 3][k]}"><span class="e">${["🥈", "🥇", "🥉"][k]}</span>${esc(x.apodo)}<br><small>${esc(x.xp)} XP</small></div>` : "<div></div>").join("")}</div>
-    ${L.map((x, i) => `<div class="rk ${mio(x) ? "yo2" : ""}"><span class="pos">${i + 1}</span><b>${esc(x.apodo)}</b>${rkGrupo ? "" : `<span class="muted">${esc(x.grupo)}</span>`}<span class="xp">${esc(x.xp)} XP</span></div>`).join("")}`;
-  } catch { if (document.body.contains(z)) z.innerHTML = `<div class="card muted" style="text-align:center">No se pudo cargar el ranking. Intenta más tarde.</div>`; }
-}
 
 /* ------------------------------ logros -------------------------------- */
 function vistaLogros() {
   const n = nivel();
   pinta(`<h1>🏅 Logros</h1><div class="card"><h3>Nivel ${n + 1}: ${esc(NIVELES[n].nombre)}</h3><p class="muted">${E.xp} XP${NIVELES[n + 1] ? ` · te faltan ${NIVELES[n + 1].xp - E.xp} XP para «${esc(NIVELES[n + 1].nombre)}»` : " · ¡Nivel máximo!"}</p>
-  <div class="kpis"><div class="kpi"><b>${ESTACIONES.filter(id => E.estaciones[id]?.hecha).length}/${ESTACIONES.length}</b>estaciones</div><div class="kpi"><b>${Object.keys(E.insignias).length}/${INSIGNIAS.length}</b>insignias</div><div class="kpi"><b>${E.reflexiones.length}</b>reflexiones</div><div class="kpi"><b>${E.racha.dias}🔥</b>racha</div></div></div>
+  <div class="kpis"><div class="kpi"><b>${ESTACIONES.filter(id => E.estaciones[id]?.hecha).length}/${ESTACIONES.length}</b>estaciones</div><div class="kpi"><b>${Object.keys(E.insignias).length}/${INSIGNIAS.length}</b>insignias</div><div class="kpi"><b>${E.reflexiones.length}</b>reflexiones</div><div class="kpi"><b>${E.racha.dias}</b>días de estudio</div></div></div>
   <h2>Insignias</h2><div class="insignias">${INSIGNIAS.map(b => `<div class="insignia click ${E.insignias[b.id] ? "si" : ""}" onclick="toast('${esc(b.desc)}')"><b>${b.emoji}</b>${esc(b.nombre)}</div>`).join("")}</div>
-  <h2 style="margin-top:20px">Niveles</h2><div class="card">${NIVELES.map((l, i) => `<div class="fila" style="margin:5px 0;${i > n ? "opacity:.45" : ""}"><span class="num">${i + 1}</span>${esc(l.nombre)} <span class="muted">(${l.xp} XP)</span></div>`).join("")}</div>
+  <h2 style="margin-top:20px">Niveles</h2><div class="card">${NIVELES.map((l, i) => `<div class="fila" style="margin:5px 0;${i > n ? "opacity:.92" : ""}"><span class="num">${i + 1}</span>${esc(l.nombre)} <span class="muted">(${l.xp} XP)</span></div>`).join("")}</div>
   ${E.certificado ? `<a class="btn full" href="#/certificado">📜 Ver mi certificado</a>` : ""}`);
 }
 function vistaCertificado() {
@@ -592,11 +517,11 @@ function vistaDiario() {
   const pendientes = FILOSOFOS.filter(f => !E.reflexiones.some(r => r.fid === f.id));
   pinta(`<h1>🖋️ Diario filosófico</h1><p class="muted">Tu profe lee tus reflexiones. Di qué piensas y <b>por qué</b>.</p>
   <div class="card"><label>Elige una pregunta</label><select id="dSel">${pendientes.concat(FILOSOFOS.filter(f => !pendientes.includes(f))).map(f => `<option value="${f.id}">${f.emoji} ${esc(f.nombre)}</option>`).join("")}</select>
-  <p id="dPreg" style="font-size:1.05rem;font-weight:600"></p><textarea id="dTxt" rows="4" placeholder="Tu reflexión…"></textarea><button class="btn cian full" style="margin-top:8px" id="dBtn">Guardar (+15 XP)</button></div>
+  <p id="dPreg" style="font-size:1.05rem;font-weight:600"></p><textarea id="dTxt" rows="5" placeholder="Di qué piensas y por qué…" oninput="contarPalabras(this)"></textarea>${ayudaDiario("#dTxt")}<button class="btn cian full" style="margin-top:8px" id="dBtn">Guardar (+15 XP)</button></div>
   ${E.reflexiones.slice().reverse().map(r => `<div class="card"><span class="chip">${esc(F(r.fid)?.nombre || r.fid)}</span> <span class="muted">${new Date(r.fecha).toLocaleDateString("es-CO")}</span><p class="muted"><i>${esc(r.pregunta)}</i></p><p>${esc(r.texto)}</p></div>`).join("") || `<p class="muted" style="text-align:center">Aún no tienes reflexiones.</p>`}`);
   const act = () => $("#dPreg").textContent = F($("#dSel").value).reflexion;
   $("#dSel").onchange = act; act();
-  $("#dBtn").onclick = () => { if ($("#dTxt").value.trim().length < 20) return toast("Escribe un poquito más (mínimo 20 letras) ✍️"); guardarReflexion($("#dSel").value, "#dTxt"); setTimeout(() => render(), 1300); };
+  $("#dBtn").onclick = () => { if (guardarReflexion($("#dSel").value, "#dTxt")) setTimeout(() => render(), 1300); };
 }
 
 /* -------------------------------- mapa -------------------------------- */
@@ -632,6 +557,7 @@ function vistaPerfil() {
   <div class="card"><h3>☁️ Mi progreso llega solo a mi profe</h3><p class="muted">${E.cola.length ? `Pendientes por enviar: ${E.cola.length} (se envían solos cuando hay internet).` : "✅ Todo enviado."}${ult ? ` Último envío: ${new Date(ult).toLocaleString("es-CO")}` : ""}</p>
   <button class="btn peq" onclick="enviar().then(()=>{toast('☁️ Sincronizado');render()})">Enviar ahora</button></div>
   <div class="card"><h3>🔊 Sonido</h3><div class="fila"><button class="btn peq ${E.ajustes.sfx ? "" : "sec"}" onclick="alternar('sfx');render()">Efectos: ${E.ajustes.sfx ? "sí" : "no"}</button><button class="btn peq ${E.ajustes.musica ? "" : "sec"}" onclick="alternar('musica');render()">Música: ${E.ajustes.musica ? "sí" : "no"}</button></div></div>
+  ${perfilComun()}
   <div class="card"><h3>📲 Instalar en tu teléfono</h3><p class="muted">En Chrome: menú ⋮ → <b>Instalar aplicación</b>. Funciona sin internet.</p>${instalable ? `<button class="btn peq" onclick="instalar()">Instalar ARJÉ</button>` : ""}</div>
   <div class="card"><p class="muted">ARJÉ v${esc(ARJE_CONFIG.VERSION)} · <a href="#/fuentes">Fuentes</a> · <a href="#/diario">Diario</a> · <a href="#/master">Panel del profe</a></p></div>`);
 }
@@ -710,11 +636,11 @@ async function verEstudiante(id) {
   try {
     const j = await (await fetch(`${urlRegistro()}?accion=estudiante&id=${encodeURIComponent(id)}&clave=${encodeURIComponent(claveProfe())}`)).json();
     const ev = (j.eventos || []).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
-    const et = { registro: "📝 Registro", chat: "💬 Chat", ficha: "📸 Historias", fragmentos: "📜 Frases", respuesta: "❓ Respuesta", reto: "⚔️ Reto", juego: "🎲 Juego", reflexion: "🖋️ Reflexión", insignia: "🏅 Insignia", nivel: "⬆️ Nivel", tiempo: "⏱️ Tiempo", ingreso: "🔥 Ingreso", mapa: "🗺️ Mapa", perfil: "✏️ Perfil" };
+    const et = { registro: "📝 Registro", chat: "💬 Chat", ficha: "📸 Historias", fragmentos: "📜 Frases", respuesta: "❓ Respuesta", reto: "⚔️ Reto", juego: "🎲 Juego", reflexion: "🖋️ Reflexión", insignia: "🏅 Insignia", nivel: "⬆️ Nivel", tiempo: "⏱️ Tiempo", ingreso: "🗓️ Ingreso", mapa: "🗺️ Mapa", perfil: "✏️ Perfil", lectura: "📖 Lectura crítica", previa: "🤔 Antes de empezar", plan: "🧭 Plan", escena: "🎬 Escena" };
     const z = $("#det"); if (!z) return;
-    z.innerHTML = `<div class="card"><h3>🖋️ Reflexiones</h3>${ev.filter(e => e.tipo === "reflexion").map(e => `<div style="margin:10px 0;border-left:3px solid var(--amarillo);padding-left:10px"><span class="muted">${new Date(e.fecha).toLocaleString("es-CO")} · ${esc(F(e.item)?.nombre || e.item)}</span><p>${esc(e.detalle)}</p></div>`).join("") || `<p class="muted">Sin reflexiones.</p>`}</div>
+    z.innerHTML = `<div class="card"><h3>🖋️ Reflexiones</h3>${ev.filter(e => e.tipo === "reflexion").map(e => `<div style="margin:10px 0;border-left:3px solid var(--amarillo);padding-left:10px"><span class="muted">${new Date(e.fecha).toLocaleString("es-CO")} · ${esc(F(e.item)?.nombre || ({ repaso: "Repaso", duelo_pares: "Duelo con un compañero", semana: "Plan semanal", app: "ARJÉ" })[e.item] || (LEC().find(l => l.id === e.item) || {}).t || e.item)}</span><p>${esc(e.detalle)}</p></div>`).join("") || `<p class="muted">Sin reflexiones.</p>`}</div>
     <div class="card"><h3>🧾 Trazabilidad (últimos ${ev.length} registros)</h3><div class="scroll-x"><table class="tabla"><tr><th>Fecha</th><th>Acción</th><th>Detalle</th><th></th></tr>
-    ${ev.map(e => `<tr><td class="muted">${new Date(e.fecha).toLocaleString("es-CO", { dateStyle: "short", timeStyle: "short" })}</td><td>${et[e.tipo] || esc(e.tipo)}</td><td>${esc(F(e.item)?.nombre || e.item)}${e.detalle && e.tipo !== "reflexion" ? `<div class="muted">${esc(String(e.detalle).slice(0, 140))}</div>` : ""}</td><td>${String(e.correcto) === "1" ? "✅" : String(e.correcto) === "0" ? "❌" : ""}</td></tr>`).join("")}</table></div></div>`;
+    ${ev.map(e => `<tr><td class="muted">${new Date(e.fecha).toLocaleString("es-CO", { dateStyle: "short", timeStyle: "short" })}</td><td>${et[e.tipo] || esc(e.tipo)}</td><td>${esc(F(e.item)?.nombre || ({ repaso: "Repaso", duelo_pares: "Duelo con un compañero", semana: "Plan semanal", app: "ARJÉ" })[e.item] || (LEC().find(l => l.id === e.item) || {}).t || e.item)}${e.detalle && e.tipo !== "reflexion" ? `<div class="muted">${esc(String(e.detalle).slice(0, 140))}</div>` : ""}</td><td>${String(e.correcto) === "1" ? "✅" : String(e.correcto) === "0" ? "❌" : ""}</td></tr>`).join("")}</table></div></div>`;
   } catch { const z = $("#det"); if (z) z.innerHTML = `<div class="card muted">No se pudo cargar el historial.</div>`; }
 }
 function csv(filas) { return "﻿" + filas.map(f => f.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\r\n"); }

@@ -170,3 +170,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--rosa);outline-of
 @supports not (backdrop-filter:blur(1px)){.card,.pergamino,.portada,.carta-burbuja{background:#2b3550}}
 @media (prefers-reduced-motion:reduce){#fondo::after,.espiral .niebla,.espiral .aura,.espiral .lechuza .ojo{animation:none}}
 @media print{body{background:#fff;color:#000}#fondo{display:none}.certificado{background:#fff;color:#000;box-shadow:none}.certificado h1{color:#5a4a20}}
+
+/* contraste revisado */
+.portada .sec-n,.nodo small,.cumbre small{color:var(--texto)}
+.pergamino .ref{color:var(--texto)}

@@ -153,3 +153,8 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--ultramar);outlin
 .video{border:1.5px solid var(--tinta);box-shadow:5px 5px 0 var(--tinta);border-radius:0}
 @media (prefers-reduced-motion:reduce){.vitruvio .luz{animation:none}}
 @media print{body{background:#fff;color:#000}#fondo{display:none}}
+
+/* contraste revisado */
+.t-rank{background:#80560f}
+.tile[class*=" t-"]{box-shadow:inset 0 0 0 999px rgba(0,0,0,.14)}
+.portada .sec-n{color:#a8321e}

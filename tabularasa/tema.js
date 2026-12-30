@@ -87,6 +87,6 @@ const TEMA = {
    <div class="card click tile t-idolos" onclick="ir('#/j/idolos')"><div class="emo">👻</div><h3>Caza de ídolos</h3><div class="muted">Los prejuicios de Bacon</div></div>
    <div class="card click tile t-pollo" onclick="ir('#/j/induccion')"><div class="emo">🐔</div><h3>El pollo inductivista</h3><div class="muted">¿Saldrá el sol mañana?</div></div>
    <div class="card click tile t-lev" onclick="ir('#/j/leviatan')"><div class="emo">🐉</div><h3>¿Hobbes o Locke?</h3><div class="muted">Dos ideas del Estado</div></div>
-   <div class="card click tile t-rank" onclick="ir('#/ranking')"><div class="emo">🏆</div><h3>Ranking</h3><div class="muted">Tu grupo ${esc(E.perfil.grupo)}</div></div>
+   <div class="card click tile t-rank" onclick="ir('#/ranking')"><div class="emo">🤝</div><h3>Mi equipo</h3><div class="muted">Tu grupo ${esc(E.perfil.grupo)}</div></div>
   </div>`
 };

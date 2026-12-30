@@ -57,6 +57,14 @@ h2{font-size:1.3rem;text-shadow:2px 2px 0 var(--tinta)} h3{font-size:1.08rem;tex
 .rec{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--texto);transition:transform .15s}
 .rec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--c,var(--morado));border-radius:14px 0 0 14px;border-right:3px solid var(--tinta)}
 .rec{padding-left:22px}
+/* carteles de las apps de la serie: cada una con su propio mundo */
+.recs:has(.con-cartel){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,210px),1fr));gap:16px 14px;margin-top:12px}
+.recs:has(.con-cartel)>.rec{margin:0}.recs:has(.con-cartel)>.rec:not(.con-cartel){grid-column:1/-1}
+.rec.con-cartel{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}.rec.con-cartel::before{display:none}
+.rec .marco{position:relative;display:block;border-bottom:3px solid var(--tinta)}.rec .cartel{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.rec.cerrado .cartel{filter:grayscale(1) brightness(.55)}.rec .marco i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:3.4rem}
+.rec.con-cartel .txt{padding:10px 12px 6px}.rec.con-cartel .ir{margin:auto 12px 14px;text-align:center}
+@media (max-width:479px){.recs>.con-cartel:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:46% 1fr;grid-template-rows:1fr auto}.recs>.con-cartel:last-child:nth-child(odd)>:first-child{grid-row:1/3}.recs>.con-cartel:last-child:nth-child(odd) .txt{align-self:end}.recs>.con-cartel:last-child:nth-child(odd) .marco{border-bottom:0;border-right:3px solid var(--tinta)}}
 a.rec:active{transform:translate(3px,3px)}
 .rec .ico{width:58px;height:58px;border-radius:14px;flex:none;display:grid;place-items:center;font-size:1.8rem;background:#fff;border:3px solid var(--tinta);overflow:hidden}
 .rec .ico img{width:100%;height:100%;object-fit:cover}
@@ -136,6 +144,7 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;margin-top:30px}
 .ir-hoy{display:inline-block;margin:6px 6px 0 0;background:var(--amarillo);color:var(--tinta);border:2px solid var(--tinta);border-radius:12px;padding:4px 10px;font-weight:700;text-decoration:none;box-shadow:2px 2px 0 var(--tinta)}
 .tarea-al{border-top:2px dashed rgba(255,255,255,.2);padding:8px 0}.tarea-al:first-of-type{border-top:0}
 body.sin-sesion #cursos,body.sin-sesion #buscar,body.sin-sesion #profe,body.sin-sesion #migrupo,body.sin-sesion #classroom,body.sin-sesion #contenido{display:none}
+html{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -299,7 +308,7 @@ body.sin-sesion #cursos,body.sin-sesion #buscar,body.sin-sesion #profe,body.sin-
       ["🧭", "Explorador", "Abriste todo lo de un periodo", abiertosTodos],
       ["🏅", "App conquistada", "Superaste todas las estaciones de una app", term >= 1],
       ["✍️", "Pluma filosófica", "Escribiste 10 reflexiones", sum("reflexiones") >= 10],
-      ["🔥", "Constancia", "5 días seguidos de estudio", racha >= 5],
+      ["🔥", "Constancia", "5 días de estudio", racha >= 5],
       ["🏛️", "Periodo 1 superado", "Terminaste todas las apps del periodo 1", periodoListo("10", 1) || periodoListo("11", 1)],
       ["⛪", "Periodo 2 superado", "Terminaste todas las apps del periodo 2", periodoListo("10", 2) || periodoListo("11", 2)],
       ["💡", "Periodo 3 superado", "Terminaste todas las apps del periodo 3", periodoListo("10", 3) || periodoListo("11", 3)],
@@ -327,16 +336,17 @@ body.sin-sesion #cursos,body.sin-sesion #buscar,body.sin-sesion #profe,body.sin-
   function tarjeta(cid, r, abierto, est) {
     const k = clave(cid, r), visto = !!vistos[k], url = r.url || "";
     const ico = r.icono ? `<img src="${esc(r.icono)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${ICON[r.tipo]||"📌"}'))">` : (ICON[r.tipo] || "📌");
-    if (!abierto) return `<div class="card rec cerrado" style="--c:${esc(r.color||"#9b5cff")}">
-      <span class="ico">🔒</span>
+    const cartel = r.tipo === "app" && /\/PRESOCRATICOS\//.test(url) ? `<img class="cartel" src="../carteles/${esc(K.slug(r.nombre))}.jpg" alt="" width="400" height="500" loading="lazy">` : "";
+    if (!abierto) return `<div class="card rec cerrado${cartel ? " con-cartel" : ""}" style="--c:${esc(r.color||"#9b5cff")}">
+      ${cartel ? `<span class="marco">${cartel}<i>🔒</i></span>` : `<span class="ico">🔒</span>`}
       <span class="txt"><span class="tipo">${TIPO[r.tipo]||"Recurso"}</span><b>${esc(r.nombre)}</b><span>${esc(est.falta || cuando(est))}</span></span>
       <span class="ir">Cerrada</span></div>`;
     const pr = progresoDe(r);
     const ir = !url ? "Pronto" : pr && pr.terminada ? "✓ Repasar" : pr && pr.hechas ? "Seguir" : (visto ? "✓ Abrir" : "Abrir");
     const linea = pr ? `<span class="prog">⭐ ${pr.hechas} de ${pr.total} estaciones · ${pr.xp} XP</span><span class="mini"><i style="width:${Math.round(100*pr.hechas/pr.total)}%"></i></span>` : "";
     const tag = url ? `a href="${esc(url)}" target="_blank" rel="noopener"` : "div";
-    return `<${tag} class="card rec${visto?" visto":""}${url?"":" sinurl"}" style="--c:${esc(r.color||"#9b5cff")}" data-k="${esc(k)}">
-      <span class="ico">${ico}</span>
+    return `<${tag} class="card rec${cartel ? " con-cartel" : ""}${visto?" visto":""}${url?"":" sinurl"}" style="--c:${esc(r.color||"#9b5cff")}" data-k="${esc(k)}">
+      ${cartel ? `<span class="marco">${cartel}</span>` : `<span class="ico">${ico}</span>`}
       <span class="txt"><span class="tipo">${TIPO[r.tipo]||"Recurso"}</span><b>${esc(r.nombre)}</b><span>${esc(r.desc)}</span>${linea}</span>
       <span class="ir">${ir}</span></${url?"a":"div"}>`;
   }
@@ -395,7 +405,7 @@ body.sin-sesion #cursos,body.sin-sesion #buscar,body.sin-sesion #profe,body.sin-
       let cuerpo;
       if (!profe && !algunoAbierto && !q) cuerpo = `<div class="card cand"><span class="ico">🔒</span><span>${p.n ? "Este periodo" : "Este espacio"} todavía está cerrado. ${esc(cuando(ep))}</span></div>`;
       else if (!lista.length) cuerpo = `<div class="card vacio">Tu profe está preparando este espacio. ¡Vuelve pronto!</div>`;
-      else cuerpo = lista.map(x => tarjeta(c.id, x.r, x.ok, x.e)).join("");
+      else cuerpo = `<div class="recs">${lista.map(x => tarjeta(c.id, x.r, x.ok, x.e)).join("")}</div>`;
       html += `<section class="periodo">${chip}${marca}
         <h2>${esc(p.tema)}</h2>
         ${conUrl.length && !q ? `<div class="barra"><i style="width:${pct}%"></i></div><span class="avance">Llevas el ${pct} % de este periodo</span>` : ""}
@@ -424,7 +434,7 @@ body.sin-sesion #cursos,body.sin-sesion #buscar,body.sin-sesion #profe,body.sin-
   });
 
   /* ---------------- Entrada: usuario y clave de cada estudiante ---------------- */
-  const PRIV = `<div class="priv"><b>🔒 Aviso de privacidad.</b> Tu profe de Filosofía recoge tu nombre, tu grado, tu grupo y tu avance en las apps solo para acompañar tu aprendizaje. Se guardan en su hoja de Google y no se comparten con nadie más. Tú y tu acudiente pueden pedirle en cualquier momento conocerlos, corregirlos o borrarlos (Ley 1581 de 2012). Tu clave no se guarda: solo una huella cifrada que nadie puede leer.</div>`;
+  const PRIV = `<div class="priv"><b>🔒 Aviso de privacidad.</b> Tu profe de Filosofía recoge tu nombre, tu grado, tu grupo y tu avance en las apps para acompañar tu aprendizaje y poner tu nota. Se guardan en su hoja de Google, y solo la nota pasa a la plataforma de calificaciones del colegio. Tú y tu acudiente pueden pedirle en cualquier momento conocerlos, corregirlos o borrarlos (Ley 1581 de 2012). Tu clave no se guarda: solo una huella cifrada que nadie puede leer.</div>`;
   let modoActual = "";
   function entrada(modo, aviso, ok) {
     modoActual = modo;
@@ -436,7 +446,7 @@ body.sin-sesion #cursos,body.sin-sesion #buscar,body.sin-sesion #profe,body.sin-
       <label for="cNombre">Nombres y apellidos</label><input id="cNombre" required minlength="5" maxlength="80" autocomplete="name" placeholder="Ej.: Pérez Gómez Ana María">
       <div class="dos"><div><label for="cGrado">Grado</label><select id="cGrado" required><option value="">Elige</option><option>10</option><option>11</option></select></div>
       <div><label for="cGrupo">Grupo</label><input id="cGrupo" required maxlength="4" placeholder="10B"></div></div>
-      <label for="cApodo">Apodo para el ranking</label><input id="cApodo" required minlength="3" maxlength="14" placeholder="Ej.: Lechuza Sabia"><p class="ayuda">Tus compañeros verán solo tu apodo. No pongas tu nombre real.</p>
+      <label for="cApodo">Tu apodo</label><input id="cApodo" required minlength="3" maxlength="14" placeholder="Ej.: Lechuza Sabia"><p class="ayuda">Es el nombre que ves en tus apps. No pongas tu nombre real.</p>
       <label for="cCodigo">Código o documento (solo si tu profe lo pide)</label><input id="cCodigo" maxlength="20">
       <label for="cUsuario">Inventa tu usuario</label><input id="cUsuario" required minlength="4" maxlength="24" autocapitalize="none" autocomplete="username" placeholder="Ej.: ana.perez"><p class="ayuda">De 4 a 24 letras o números, sin espacios ni tildes. Puedes usar punto.</p>
       <div class="dos"><div><label for="cClave">Crea tu clave</label><input id="cClave" type="password" required minlength="6" maxlength="40" autocomplete="new-password"></div>

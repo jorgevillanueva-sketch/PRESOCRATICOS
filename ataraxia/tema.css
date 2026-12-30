@@ -13,7 +13,7 @@
 @font-face{font-family:"GFS Didot";src:url(fonts/didot-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+02BB-02BC,U+2000-206F}
 :root{
   --bg:#fbf6ef; --bg2:#fffaf4; --card:rgba(255,255,255,.72); --card2:rgba(255,255,255,.9); --linea:rgba(44,74,110,.12);
-  --acento:#2f7fb8; --acento2:#ef7f6a; --acento3:#7d68cf; --texto:#23364d; --suave:#5d6f86; --ok:#3f9d6e; --mal:#d9534f;
+  --acento:#286d9f; --acento2:#ef7f6a; --acento3:#7d68cf; --texto:#23364d; --suave:#4f6076; --ok:#3f9d6e; --mal:#d9534f;
   --btn-txt:#fff; --btn-sombra:rgba(47,127,184,.35); --r:28px; --rb:999px;
   --f:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --tit:"Cormorant","Cormorant Garamond",Georgia,serif; --orig:"GFS Didot","Cormorant",Georgia,serif;
   --barra-bg:rgba(251,246,239,.78); --tab-bg:rgba(255,255,255,.86);
@@ -139,3 +139,16 @@ h1,h2,h3{font-family:var(--tit);font-weight:700} h2{font-size:1.5rem} h3{font-si
 #toast{background:#23364d;color:#fff}
 input,textarea,select{background:rgba(255,255,255,.8);border:1.5px solid var(--linea);border-radius:18px}
 @media print{body{background:#fff}}
+
+/* contraste revisado */
+.btn.prim{background:linear-gradient(135deg,#c4543f,#a94a68);color:#fff}
+.continuar{background:linear-gradient(135deg,color-mix(in srgb,var(--c,#2f6fa3) 55%,#23364d),#4f3f94)}
+.continuar h2,.continuar .sec-n{color:#fff}
+.portada{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 60%,#2d3f63),#54449a)}
+.historia{box-shadow:inset 0 0 0 999px rgba(25,30,60,.36),0 14px 30px rgba(44,74,110,.18)}
+.btn.sec3{background:linear-gradient(135deg,#6650bd,#3d6cbb)}
+.isla small{color:var(--texto)}
+.chip{color:#1d5c88}
+.pergamino .ref,.pergamino .lengua{color:var(--texto)}
+.portada .deco{opacity:.3}
+html .tile[class*=" t-"] h3,html .tile[class*=" t-"] .muted{color:#22264a;opacity:1}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ATARAXÍA · Filosofías para tiempos difíciles</title>
 <meta name="claude:search" content="App educativa gamificada sobre las filosofías helenísticas y romanas: cínicos, Epicuro, estoicos (Epicteto, Séneca, Marco Aurelio), escépticos, Plotino e Hipatia. 14 estaciones con chats, textos en griego y latín con su cita, videos y retos; juegos como ¿Depende de mí?, ¿Estoico o de TikTok?, La escalera de Plotino y una pausa de respiración. Estética clara de app de bienestar, amanecer sobre el mar. Panel docente con el progreso de cada estudiante.">
-<meta name="description" content="Aprende a cínicos, epicúreos, estoicos, escépticos y Plotino jugando: chats, griego y latín, videos y retos.">
+<meta name="description" content="Conoce a cínicos, epicúreos, estoicos, escépticos y Plotino jugando: chats, griego y latín, videos y retos.">
 <meta name="theme-color" content="#fbf6ef">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -13,6 +13,7 @@
 <link rel="preload" href="fonts/nunito-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cormorant-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="../comun/comun.css">
 <link rel="stylesheet" href="tema.css">
 </head>
 <body>
@@ -27,7 +28,7 @@
   <button data-r="#/" onclick="ir('#/')"><span>🌅</span>Inicio</button>
   <button data-r="#/ruta" onclick="ir('#/ruta')"><span>⛵</span>Travesía</button>
   <button data-r="#/juegos" onclick="ir('#/juegos')"><span>🎲</span>Juegos</button>
-  <button data-r="#/ranking" onclick="ir('#/ranking')"><span>🏆</span>Ranking</button>
+  <button data-r="#/ranking" onclick="ir('#/ranking')"><span>🤝</span>Equipo</button>
   <button data-r="#/logros" onclick="ir('#/logros')"><span>🏅</span>Logros</button>
 </nav>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -36,8 +37,12 @@
 <script src="../serie.js"></script>
 <script src="tema.js"></script>
 <script src="data.js"></script>
+<script src="retos.js"></script>
+<script src="escena.js"></script>
 <script src="chats.js"></script>
 <script src="juegos.js"></script>
+<script src="../comun/retratos.js"></script>
+<script src="../comun/comun.js"></script>
 <script src="motor.js"></script>
 </body>
 </html>

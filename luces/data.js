@@ -191,7 +191,7 @@ const PARADAS = [
       { o: "L'homme est né libre, et partout il est dans les fers.", l: "fr", es: "El hombre ha nacido libre, y en todas partes está encadenado.", ref: "Rousseau, El contrato social I, cap. 1", nota: "Cotejado con el texto francés en el sitio de la Universidad China de Hong Kong (CUHK).", autor: "Rousseau" },
       { o: "Chacun de nous met en commun sa personne et toute sa puissance sous la suprême direction de la volonté générale;", l: "fr", es: "Cada uno de nosotros pone en común su persona y todo su poder bajo la suprema dirección de la voluntad general…", ref: "Rousseau, El contrato social I, cap. 6", nota: "Cotejado con la misma fuente. Sigue: «…y recibimos a cada miembro como parte indivisible del todo».", autor: "Rousseau" }
     ],
-    videos: [{ id: "M8Pp56ARKe4", t: "Rousseau: política y filosofía", canal: "El Edén de los Cínicos" }],
+    videos: [{ id: "M8Pp56ARKe4", titulo: "Rousseau: política y filosofía", canal: "El Edén de los Cínicos", idioma: "Español" }],
     curiosidad: "Antonio Nariño y otros próceres neogranadinos leyeron a Rousseau a escondidas, porque sus libros estaban prohibidos en los dominios españoles. Simón Bolívar lo admiraba, y su maestro Simón Rodríguez lo educó siguiendo ideas del Emilio.",
     reflexion: "Rousseau distingue la «voluntad general» (el bien común) de la «voluntad de todos» (la suma de intereses). Piensa en una decisión de tu curso. ¿Votaron pensando en el bien de todos o cada uno en lo suyo? ¿Qué cambiaría?",
     quiz: [
@@ -251,7 +251,7 @@ const PARADAS = [
       { o: "Le premier qui, ayant enclos un terrain, s'avisa de dire : Ceci est à moi, et trouva des gens assez simples pour le croire, fut le vrai fondateur de la société civile.", l: "fr", es: "El primero que, habiendo cercado un terreno, se le ocurrió decir «esto es mío», y encontró gente lo bastante ingenua para creerle, fue el verdadero fundador de la sociedad civil.", ref: "Rousseau, Discurso sobre la desigualdad, segunda parte (1755)", nota: "Cotejado con una edición del texto francés en PDF.", autor: "Rousseau" },
       { o: "vous êtes perdus, si vous oubliez que les fruits sont à tous, et que la terre n'est à personne.", l: "fr", es: "…estáis perdidos si olvidáis que los frutos son de todos y que la tierra no es de nadie.", ref: "Rousseau, Discurso sobre la desigualdad, segunda parte", nota: "Cotejado con la misma fuente. Es lo que alguien debió gritar al primer propietario.", autor: "Rousseau" }
     ],
-    videos: [{ id: "M8Pp56ARKe4", t: "Rousseau: política y filosofía", canal: "El Edén de los Cínicos" }],
+    videos: [{ id: "M8Pp56ARKe4", titulo: "Rousseau: política y filosofía", canal: "El Edén de los Cínicos", idioma: "Español" }],
     curiosidad: "Voltaire le respondió con ironía, en una carta de 1755, que leyendo su libro daban ganas de caminar en cuatro patas, pero que él había perdido esa costumbre hacía más de sesenta años. Los dos genios de la Ilustración terminaron enemistados.",
     reflexion: "Rousseau dice que en sociedad vivimos pendientes de la mirada de los demás y nos comparamos sin parar. ¿Pasa eso en las redes sociales? ¿Cómo se relaciona con la desigualdad y la envidia?",
     quiz: [

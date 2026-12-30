@@ -101,7 +101,7 @@
   /* La cuenta del aula (usuario, grado y grupo que confirma la hoja del profe). */
   function cuenta() { try { var s = JSON.parse(localStorage.getItem("aula_sesion") || "null"); return s && s.perfil ? s : null; } catch (e) { return null; } }
   function gradoActual() { var s = cuenta(); return s ? String(s.perfil.grado) : ""; }
-  /* ¿Este curso le corresponde al estudiante? 10.º y 11.º son de su grado; Idiomas, Ética y Religión son de todos. */
+  /* ¿Este curso le corresponde al estudiante? 10.º y 11.º son de su grado; Formación Vital, Ética y Religión son de todos. */
   function suCurso(curso) { var g = gradoActual(); curso = String(curso); return !(curso === "10" || curso === "11") || !g || curso === g; }
 
   function esProfe() { try { return !!(sessionStorage.getItem("arje_clave") || localStorage.getItem("arje_clave")); } catch (e) { return false; } }
@@ -155,7 +155,7 @@
     else if (est.motivo === "grado") { titulo = nom + " es de " + est.curso + ".º"; cuando = "Tu aula es la de " + gradoActual() + ".º. Allí están las apps que te corresponden."; boton = "Ir a mi aula"; }
     else { titulo = nom + " todavía está cerrada"; cuando = est.falta || (est.desde ? "Se abre el " + fechaLarga(est.desde) + "." : (AP.mensaje || "Tu profe la abrirá cuando llegue su momento.")); }
     d.innerHTML = '<div style="max-width:420px"><div style="font-size:64px;line-height:1">🔒</div>' +
-      '<h2 style="margin:14px 0 8px;font-size:1.5rem">' + titulo + '</h2>' +
+      '<h2 style="margin:14px 0 8px;font-size:1.5rem;color:#fff7ff;font-family:inherit">' + titulo + '</h2>' +
       '<p style="margin:0 0 20px;color:#c9b8f0;font-size:1.05rem">' + cuando.replace(/[<>&]/g, "") + '</p>' +
       '<a href="' + base + '" style="display:inline-block;background:#ffd23f;color:#2a0f5c;font-weight:700;text-decoration:none;border-radius:16px;padding:14px 22px;box-shadow:0 4px 0 #c49a00">' + boton + '</a>' +
       '<p style="margin-top:26px;font-size:.85rem"><a href="#/master" style="color:#c9b8f0">Soy docente</a></p></div>';

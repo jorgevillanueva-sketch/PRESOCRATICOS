@@ -182,3 +182,15 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--rosa);outline-of
 .mapa .lugar circle:first-child{stroke:#1d1d1b;stroke-width:.5}
 #toast{background:var(--amarillo);color:var(--tinta);border:2px solid var(--tinta);border-radius:0;font-family:var(--tit);font-weight:800;box-shadow:4px 4px 0 var(--tinta)}
 @media (prefers-reduced-motion:reduce){.fanzine-hero .haz-g,.torre-svg .haz{animation:none}}
+
+/* contraste revisado */
+.continuar{background:#0067a5}
+.continuar h2{color:#fff}
+.continuar .sec-n,.continuar .muted{color:#fff}
+.portada .gr,.portada .lema{color:var(--papel);background:var(--tinta);display:table;margin:6px auto 0;padding:1px 8px}
+.portada .gr *{color:inherit}
+.portadilla i{color:var(--tinta)}
+.portadilla{box-shadow:inset 0 0 0 999px rgba(255,253,248,.28)}
+.portada .sec-n{display:table;margin:6px auto}
+html .tile[class*=" t-"]:not(.t-decons) h3,html .tile[class*=" t-"]:not(.t-decons) .muted{color:#1d1d1b;opacity:1}
+html .kpi b{color:#c4006f}
