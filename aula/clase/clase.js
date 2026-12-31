@@ -863,7 +863,7 @@
       res.innerHTML = '<div class="alerta amarilla">' + (r && /desconocida/i.test(r.error || "") ? "A tu hoja le falta la versión 9 del archivo Aula. Pégala siguiendo la guía y vuelve a intentarlo." : esc((r && r.error) || "La hoja no respondió bien. Intenta de nuevo.")) + '</div>';
     }).catch(function () { res.innerHTML = '<div class="alerta roja">No pude llegar a tu hoja. Revisa el internet e intenta de nuevo.</div>'; });
   }
-  function notasGrupo() { return (N.datos ? N.datos.notas : []).filter(function (x) { return x.grupo === V.grupo && x.asignatura === N.asig && String(x.periodo) === String(N.per); }); }
+  function notasGrupo() { return (N.datos ? N.datos.notas : []).filter(function (x) { return x.grupo === V.grupo && x.asignatura === N.asig && String(x.periodo) === String(N.per) && (!x.grado || x.grado === String(V.grupo).slice(0, 2)); }); }
   function pintarNotas() {
     var res = $("#nRes"); if (!res || !N.datos) return;
     var ns = notasGrupo(), sinFechas = N.asig === "Formación Vital" && N.datos.notas.some(function (x) { return x.periodo === "sin fechas"; });

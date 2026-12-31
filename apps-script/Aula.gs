@@ -29,8 +29,10 @@
  *      Las notas se calculan solas cada 10 minutos, únicamente en las apps donde alguien trabajó.
  *      Para encenderlo, ejecute UNA vez la función activarNotas.
  *      "Angela – Casillas"      → a qué periodo y casilla va cada app. La puede cambiar el profe.
- *      "Para Angela"            → Filosofía: una fila por estudiante y periodo, con las notas 1, 2 y 3.
+ *      "Para Angela – 10.º"     → Filosofía de décimo: una fila por estudiante y periodo, con las notas 1, 2 y 3.
+ *      "Para Angela – 11.º"     → Filosofía de undécimo, en su propia pestaña (pedido del docente, 31/12/2026).
  *      "Para Angela – Formación Vital" → aparte, el centro de interés: inglés, latín y griego.
+ *      Cada app conserva además su propia pestaña de registro y de notas ("<APP> – Eventos", "<APP> – Notas").
  * La última columna de cada pestaña "Clase – …" es técnica (está oculta): no la borre.
  * Estas pestañas tienen datos de menores de edad: no comparta la hoja (Ley 1581 de 2012).
  */
@@ -380,7 +382,12 @@ function clasePublico_() {
  * Usa el cálculo de Code.gs (notasDe_ y escribirNotas_): la fórmula y los pesos no cambian.
  * ========================================================================== */
 const ANG_CAS = 'Angela – Casillas', ANG_FIL = 'Filosofía', ANG_FV = 'Formación Vital';
-const ANG_HOJAS = {}; ANG_HOJAS[ANG_FIL] = 'Para Angela'; ANG_HOJAS[ANG_FV] = 'Para Angela – Formación Vital';
+/* Filosofía va en una pestaña por grado (10.º y 11.º); Formación Vital, aparte. */
+const ANG_GRADOS = ['10', '11'];
+function angHoja_(asignatura, grado) {
+  if (asignatura === ANG_FV) return 'Para Angela – Formación Vital';
+  return 'Para Angela – ' + (ANG_GRADOS.indexOf(String(grado)) >= 0 ? grado + '.º' : 'otros grados');
+}
 const ENC_ANG_CAS = ['app', 'nombre', 'asignatura', 'grado', 'periodo', 'casilla de la nota (1 a 3)'];
 const ENC_ANG = ['grupo', 'apellidos y nombres', 'periodo', 'nota 1', 'nota 2', 'nota 3', 'apps de cada nota', 'revisar antes de pasarla'];
 /* Mallas 2027: [app, grado, periodo, casilla]. En el periodo 3 de 11.º la casilla 3 es el proyecto y se pone a mano. */
@@ -423,7 +430,7 @@ function notasAlDia(todo) {
       try { escribirNotas_(app); pr.setProperty('NOTAS_N_' + app, n); hechas.push(app); } catch (e) { fallas.push(app); }
     });
     if (!fallas.length) pr.setProperty('NOTAS_CONF', hc);
-    if (hechas.length || todo || !l.getSheetByName(ANG_HOJAS[ANG_FIL])) escribirAngela_();
+    if (hechas.length || todo || ANG_GRADOS.some(g => !l.getSheetByName(angHoja_(ANG_FIL, g)))) escribirAngela_();
     return (hechas.length ? 'Actualizadas: ' + hechas.join(', ') + '.' : 'No había registros nuevos.') + (fallas.length ? ' Con problemas: ' + fallas.join(', ') + '.' : '');
   } finally { lock.releaseLock(); }
 }
@@ -491,8 +498,10 @@ function angFilas_() {
     h.getRange(2, 1, h.getLastRow() - 1, ENC_NOTAS.length).getValues().forEach(r => {
       const grupo = String(r[0]).toUpperCase().replace(/[^0-9A-Z]/g, ''), nombre = String(r[1]).trim().replace(/\s+/g, ' '), nota = Number(r[8]);
       if (!nombre || !(nota >= 1 && nota <= 5) || /\bprueba\b/i.test(nombre)) return;   /* salta al estudiante de prueba */
-      const k = c.asignatura + '|' + grupo + '|' + angClave_(nombre) + '|' + periodo;
-      const s = out[k] || (out[k] = { asignatura: c.asignatura, grupo: grupo, nombre: nombre, periodo: periodo, notas: ['', '', ''], apps: ['', '', ''], revisar: [[], [], []] });
+      /* grado de la fila: el de la app; si la app no lo dice, el del grupo del estudiante */
+      const grado = c.asignatura === ANG_FV ? '' : (c.grado || grupo.slice(0, 2));
+      const k = c.asignatura + '|' + grado + '|' + grupo + '|' + angClave_(nombre) + '|' + periodo;
+      const s = out[k] || (out[k] = { asignatura: c.asignatura, grado: grado, grupo: grupo, nombre: nombre, periodo: periodo, notas: ['', '', ''], apps: ['', '', ''], revisar: [[], [], []] });
       const i = c.casilla - 1, m = /^(\d+) de (\d+)$/.exec(String(r[4])), av = [], doble = s.notas[i] !== '';
       const dos = c.nombre + ': tiene dos registros, va la nota más alta';
       if (doble && nota <= s.notas[i]) { if (s.revisar[i].indexOf(dos) < 0) s.revisar[i].push(dos); return; }
@@ -507,12 +516,18 @@ function angFilas_() {
     .sort((a, b) => String(a.periodo).localeCompare(String(b.periodo)) || (a.grupo + a.nombre).localeCompare(b.grupo + b.nombre));
 }
 function escribirAngela_() {
-  const todas = angFilas_(), pa = notasPeriodoActual_();
-  Object.keys(ANG_HOJAS).forEach(asig => {
-    const h = hoja_(ANG_HOJAS[asig], ENC_ANG);
-    let filas = todas.filter(s => s.asignatura === asig).map(s => [s.grupo, limpiar_(s.nombre), s.periodo, s.notas[0], s.notas[1], s.notas[2], s.apps.map(a => a || '—').join(' · '), limpiar_(s.revisar.join('; '))]);
+  const todas = angFilas_(), pa = notasPeriodoActual_(), l = libro_();
+  const destinos = {};
+  ANG_GRADOS.forEach(g => { destinos[angHoja_(ANG_FIL, g)] = []; });
+  destinos[angHoja_(ANG_FV)] = [];
+  todas.forEach(s => { const n = angHoja_(s.asignatura, s.grado); (destinos[n] = destinos[n] || []).push(s); });
+  Object.keys(destinos).forEach(nombre => {
+    const lista = destinos[nombre];
+    if (!lista.length && /otros grados$/.test(nombre) && !l.getSheetByName(nombre)) return;
+    const h = hoja_(nombre, ENC_ANG);
+    let filas = lista.map(s => [s.grupo, limpiar_(s.nombre), s.periodo, s.notas[0], s.notas[1], s.notas[2], s.apps.map(a => a || '—').join(' · '), limpiar_(s.revisar.join('; '))]);
     /* Formación Vital: las notas de los periodos que ya terminaron se conservan como quedaron */
-    if (asig === ANG_FV) filas = angCerradas_(pa).concat(filas);
+    if (nombre === angHoja_(ANG_FV)) filas = angCerradas_(pa).concat(filas);
     if (h.getLastRow() > 1) h.getRange(2, 1, h.getLastRow() - 1, ENC_ANG.length).clearContent();
     if (filas.length) {
       h.getRange(2, 1, filas.length, ENC_ANG.length).setValues(filas);
@@ -522,7 +537,7 @@ function escribirAngela_() {
   });
 }
 function angCerradas_(pa) {
-  const h = libro_().getSheetByName(ANG_HOJAS[ANG_FV]); if (!h || h.getLastRow() < 2) return [];
+  const h = libro_().getSheetByName(angHoja_(ANG_FV)); if (!h || h.getLastRow() < 2) return [];
   return h.getRange(2, 1, h.getLastRow() - 1, ENC_ANG.length).getValues().filter(r => Number(r[2]) && !(pa && Number(r[2]) === pa.n));
 }
 /** Para el modo clase (solo con la clave del profe): calcula lo pendiente y entrega las notas. */

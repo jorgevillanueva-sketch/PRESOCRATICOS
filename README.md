@@ -37,7 +37,7 @@ Nunca subir datos reales de estudiantes: el repositorio es público (Ley 1581 de
 
 1. Cada acción del estudiante sale sola hacia la hoja de registros (retos, reflexiones y examen a los 3 segundos; el resto a los 45). Sin internet espera en el celular. Los repetidos se descartan por su `id`.
 2. `apps-script/Aula.gs` (versión 9) recalcula las notas cada 10 minutos, solo en las apps con registros nuevos. Se enciende ejecutando una vez `activarNotas`. La fórmula sigue en `Code.gs` y no cambió.
-3. La pestaña «Para Angela» junta las tres notas de Filosofía por estudiante y periodo. «Para Angela – Formación Vital» lleva aparte inglés, latín y griego. El periodo y la casilla de cada app se cambian en «Angela – Casillas».
+3. Las pestañas «Para Angela – 10.º» y «Para Angela – 11.º» juntan, cada una para su grado, las tres notas de Filosofía por estudiante y periodo. «Para Angela – Formación Vital» lleva aparte inglés, latín y griego. El periodo y la casilla de cada app se cambian en «Angela – Casillas».
 4. En el modo clase del aula, pestaña 📤 Angela, el docente trae las notas, revisa los nombres, llena la planilla .xlsx y la sube él mismo.
 
 Pruebas, sin tocar la hoja real: `NOTAS=1 node herramientas/robot.js todas 390 corto` (la nota de la hoja debe coincidir con lo jugado), `node herramientas/angela.js 390` (de la hoja a la planilla). Ambas usan `herramientas/registro-falso.js`, que ejecuta el código de `apps-script/` en memoria.
