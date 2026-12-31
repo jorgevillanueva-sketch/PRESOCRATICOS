@@ -29,7 +29,8 @@
  *      Las notas se calculan solas cada 10 minutos, únicamente en las apps donde alguien trabajó.
  *      Para encenderlo, ejecute UNA vez la función activarNotas.
  *      "Angela – Casillas"      → a qué periodo y casilla va cada app. La puede cambiar el profe.
- *      "Para Angela – 10.º"     → Filosofía de décimo: una fila por estudiante y periodo, con las notas 1, 2 y 3.
+ *      "Para Angela – 10.º"     → Filosofía de décimo, agrupada por curso (10A, 10B, 10C, 10D): una fila por
+ *                                 estudiante y periodo, con las notas 1, 2 y 3, y un título antes de cada curso.
  *      "Para Angela – 11.º"     → Filosofía de undécimo, en su propia pestaña (pedido del docente, 31/12/2026).
  *      "Para Angela – Formación Vital" → aparte, el centro de interés: inglés, latín y griego.
  *      Cada app conserva además su propia pestaña de registro y de notas ("<APP> – Eventos", "<APP> – Notas").
@@ -525,7 +526,15 @@ function escribirAngela_() {
     const lista = destinos[nombre];
     if (!lista.length && /otros grados$/.test(nombre) && !l.getSheetByName(nombre)) return;
     const h = hoja_(nombre, ENC_ANG);
-    let filas = lista.map(s => [s.grupo, limpiar_(s.nombre), s.periodo, s.notas[0], s.notas[1], s.notas[2], s.apps.map(a => a || '—').join(' · '), limpiar_(s.revisar.join('; '))]);
+    const fila = s => [s.grupo, limpiar_(s.nombre), s.periodo, s.notas[0], s.notas[1], s.notas[2], s.apps.map(a => a || '—').join(' · '), limpiar_(s.revisar.join('; '))];
+    let filas;
+    if (nombre === angHoja_(ANG_FV)) filas = lista.map(fila);
+    else {
+      /* Filosofía: dentro del grado, agrupada por curso (10A, 10B, 10C…), con un título antes de cada curso */
+      filas = [];
+      lista.slice().sort((a, b) => a.grupo.localeCompare(b.grupo) || String(a.periodo).localeCompare(String(b.periodo)) || a.nombre.localeCompare(b.nombre))
+        .forEach((s, i, t) => { if (!i || t[i - 1].grupo !== s.grupo) filas.push([s.grupo, '── Curso ' + s.grupo + ' ──', '', '', '', '', '', '']); filas.push(fila(s)); });
+    }
     /* Formación Vital: las notas de los periodos que ya terminaron se conservan como quedaron */
     if (nombre === angHoja_(ANG_FV)) filas = angCerradas_(pa).concat(filas);
     if (h.getLastRow() > 1) h.getRange(2, 1, h.getLastRow() - 1, ENC_ANG.length).clearContent();
