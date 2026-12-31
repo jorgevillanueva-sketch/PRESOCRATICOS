@@ -24,15 +24,26 @@ class Hoja {
   appendRow(r) { new Rango(this, this.getLastRow() + 1, 1, 1, r.length).setValues([r]); return this; }
   deleteRow(n) { this.d.splice(n - 1, 1); }
   setFrozenRows() { } hideColumns() { } setColumnWidth() { } autoResizeColumns() { }
+  setName(n) { this.n = n; return this; }
+  clearContents() { this.d = []; return this; }
 }
 function crear() {
   const hojas = {}, props = {}, cache = {}, activadores = [];
   const libro = { getSheetByName: n => hojas[n] || null, insertSheet: n => hojas[n] = new Hoja(n), getSheets: () => Object.values(hojas), deleteSheet: h => delete hojas[h.n] };
+  /* archivos aparte que crea el código (SpreadsheetApp.create): cada uno con sus pestañas */
+  const libros = {};
+  const nuevoLibro = titulo => {
+    const id = "falso-" + crypto.randomUUID(), lista = [new Hoja("Hoja 1")];
+    const lb = { id, titulo, lista, getId: () => id, getName: () => titulo, getUrl: () => "https://docs.google.com/spreadsheets/d/" + id + "/edit",
+      getSheetByName: n => lista.find(h => h.n === n) || null, insertSheet: n => { const h = new Hoja(n); lista.push(h); return h; }, getSheets: () => lista.slice(),
+      ver: n => { const h = lista.find(x => x.n === n); return h ? h.getDataRange().getValues() : []; } };
+    return libros[id] = lb;
+  };
   const lock = { waitLock() { }, tryLock: () => true, releaseLock() { } };
   const P = { getProperty: k => props[k] ?? null, setProperty: (k, v) => { props[k] = String(v); }, deleteProperty: k => delete props[k], getProperties: () => ({ ...props }) };
   const cadena = f => new Proxy({}, { get: (_, k) => k === "create" ? () => activadores.push({ getHandlerFunction: () => f }) : () => cadena(f) });
   const G = {
-    console, SpreadsheetApp: { openById: () => libro }, PropertiesService: { getScriptProperties: () => P },
+    console, SpreadsheetApp: { openById: id => { if (/^falso-/.test(String(id))) { if (!libros[id]) throw new Error("No se encontró el archivo"); return libros[id]; } return libro; }, create: nuevoLibro }, PropertiesService: { getScriptProperties: () => P },
     LockService: { getScriptLock: () => lock, getUserLock: () => lock },
     CacheService: { getScriptCache: () => ({ get: k => cache[k] ?? null, put: (k, v) => { cache[k] = v; }, remove: k => delete cache[k] }) },
     Session: { getScriptTimeZone: () => "America/Bogota" },
@@ -49,7 +60,7 @@ function crear() {
   vm.runInContext(["Code.gs", "Aula.gs"].map(f => fs.readFileSync(path.join(R, f), "utf8")).join("\n"), G);
   const clave = vm.runInContext("CLAVE_MASTER", G);
   const reg = {
-    hojas, props, activadores, clave, G, ver: n => hojas[n] ? hojas[n].getDataRange().getValues() : [],
+    hojas, props, activadores, clave, G, libros, ver: n => hojas[n] ? hojas[n].getDataRange().getValues() : [],
     post: t => G.doPost({ postData: { contents: t } }).t, get: q => G.doGet({ parameter: Object.fromEntries(new URLSearchParams(q)) }).t
   };
   /* para Playwright: contesta como la dirección /exec */

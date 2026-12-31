@@ -34,6 +34,11 @@
  *      "Para Angela – 11.º"     → Filosofía de undécimo, en su propia pestaña (pedido del docente, 31/12/2026).
  *      "Para Angela – Formación Vital" → aparte, el centro de interés: inglés, latín y griego.
  *      Cada app conserva además su propia pestaña de registro y de notas ("<APP> – Eventos", "<APP> – Notas").
+ *      ARCHIVOS APARTE (pedido del docente, 31/12/2026): además, el código llena archivos de hoja de cálculo
+ *      separados, que se crean solos la primera vez en el Drive de la cuenta dueña de este Apps Script:
+ *        "Notas Filosofía 10.º" y "Notas Filosofía 11.º" → un curso por pestaña (A, B, C, D) y el registro de cada app del grado.
+ *        "Notas SARAY (inglés)", "Notas LUCERNA (latín)", "Notas ARJÉ (griego)" → uno por app de idiomas.
+ *      La pestaña "Archivos de notas" de esta hoja guarda el enlace de cada uno. Las apps siguen enviando aquí.
  * La última columna de cada pestaña "Clase – …" es técnica (está oculta): no la borre.
  * Estas pestañas tienen datos de menores de edad: no comparta la hoja (Ley 1581 de 2012).
  */
@@ -431,7 +436,11 @@ function notasAlDia(todo) {
       try { escribirNotas_(app); pr.setProperty('NOTAS_N_' + app, n); hechas.push(app); } catch (e) { fallas.push(app); }
     });
     if (!fallas.length) pr.setProperty('NOTAS_CONF', hc);
-    if (hechas.length || todo || ANG_GRADOS.some(g => !l.getSheetByName(angHoja_(ANG_FIL, g)))) escribirAngela_();
+    if (hechas.length || todo || ANG_GRADOS.some(g => !l.getSheetByName(angHoja_(ANG_FIL, g)))) {
+      escribirAngela_();
+      /* los archivos aparte nunca frenan el cálculo: si fallan, se anota y se intenta en la próxima vuelta */
+      try { escribirArchivos_(); } catch (e) { fallas.push('archivos aparte: ' + e.message); }
+    }
     return (hechas.length ? 'Actualizadas: ' + hechas.join(', ') + '.' : 'No había registros nuevos.') + (fallas.length ? ' Con problemas: ' + fallas.join(', ') + '.' : '');
   } finally { lock.releaseLock(); }
 }
@@ -544,6 +553,74 @@ function escribirAngela_() {
     }
     h.getRange(1, ENC_ANG.length + 2).setValue('Actualizado: ' + Utilities.formatDate(new Date(), 'America/Bogota', 'dd/MM/yyyy HH:mm'));
   });
+}
+/* ============================================================================
+ * ARCHIVOS DE NOTAS APARTE (pedido del docente, 31/12/2026)
+ * Copia lo de esta hoja en archivos separados: uno por grado de Filosofía (un curso por pestaña)
+ * y uno por app de idiomas. Se rehacen cada vez que cambian las notas. No los edite a mano:
+ * lo que escriba ahí se borra en la próxima vuelta (edite esta hoja o las casillas).
+ * ========================================================================== */
+const ARCH_HOJA = 'Archivos de notas', ARCH_PROP = 'aula_archivos_notas', ARCH_CURSOS = ['A', 'B', 'C', 'D'];
+const ENC_ARCH = ['archivo', 'enlace', 'qué trae', 'actualizado'];
+function archivosPlan_() {
+  const l = libro_(), cas = angCasillas_(), plan = [];
+  const leer = n => { const h = l.getSheetByName(n); return h && h.getLastRow() >= 1 ? h.getDataRange().getValues() : null; };
+  const corta = r => r.slice(0, ENC_ANG.length);
+  const notasApp = c => { const n = (APPS[c.app] || c.app.toUpperCase()) + ' – Notas', v = leer(n); return v ? { nombre: n, valores: v } : null; };
+  ANG_GRADOS.forEach(g => {
+    const filas = (leer(angHoja_(ANG_FIL, g)) || [ENC_ANG]).slice(1).filter(r => r[1] && !/^── Curso/.test(String(r[1])));
+    const cursos = ARCH_CURSOS.map(c => g + c);
+    filas.forEach(r => { const gr = String(r[0]); if (gr.indexOf(g) === 0 && cursos.indexOf(gr) < 0) cursos.push(gr); });
+    cursos.sort();
+    const pest = cursos.map(cu => ({ nombre: cu, valores: [ENC_ANG].concat(filas.filter(r => String(r[0]) === cu).map(corta)) }));
+    const otros = filas.filter(r => String(r[0]).indexOf(g) !== 0);
+    if (otros.length) pest.push({ nombre: 'Otros grados', valores: [ENC_ANG].concat(otros.map(corta)) });
+    cas.filter(c => c.asignatura === ANG_FIL && c.grado === g).forEach(c => { const p = notasApp(c); if (p && !pest.some(x => x.nombre === p.nombre)) pest.push(p); });
+    plan.push({ clave: 'fil' + g, titulo: 'Notas Filosofía ' + g + '.º', trae: 'Un curso por pestaña y el registro de cada app de ' + g + '.º', pestanas: pest });
+  });
+  const fv = (leer(angHoja_(ANG_FV)) || [ENC_ANG]).slice(1).filter(r => r[1]);
+  cas.filter(c => c.asignatura === ANG_FV).forEach(c => {
+    if (plan.some(x => x.clave === c.app)) return;
+    const pest = [{ nombre: 'Para Angela', valores: [ENC_ANG].concat(fv.filter(r => String(r[6]).split(' · ').indexOf(c.nombre) >= 0).map(corta)) }];
+    const p = notasApp(c); if (p) pest.push(p);
+    plan.push({ clave: c.app, titulo: 'Notas ' + c.nombre, trae: 'Notas para Angela (Formación Vital) y registro de ' + c.nombre, pestanas: pest });
+  });
+  return plan;
+}
+function escribirArchivos_() {
+  const pr = PropertiesService.getScriptProperties();
+  let ids = {}; try { ids = JSON.parse(pr.getProperty(ARCH_PROP) || '{}'); } catch (e) { ids = {}; }
+  const hora = Utilities.formatDate(new Date(), 'America/Bogota', 'dd/MM/yyyy HH:mm'), indice = [];
+  archivosPlan_().forEach(a => {
+    let ss = null;
+    if (ids[a.clave]) { try { ss = SpreadsheetApp.openById(ids[a.clave]); } catch (e) { ss = null; } }
+    if (!ss) {
+      ss = SpreadsheetApp.create(a.titulo);
+      ss.getSheets()[0].setName(a.pestanas[0].nombre);
+      ids[a.clave] = ss.getId(); pr.setProperty(ARCH_PROP, JSON.stringify(ids));
+    }
+    a.pestanas.forEach(p => {
+      const h = ss.getSheetByName(p.nombre) || ss.insertSheet(p.nombre);
+      h.clearContents();
+      const w = Math.max.apply(null, p.valores.map(r => r.length));
+      const v = p.valores.map(r => r.concat(Array(w - r.length).fill('')));
+      if (v.length && w) {
+        h.getRange(1, 1, v.length, w).setValues(v);
+        h.getRange(1, 1, 1, w).setFontWeight('bold').setBackground('#2b1055').setFontColor('#ffd166');
+        h.setFrozenRows(1);
+      }
+    });
+    indice.push([a.titulo, ss.getUrl(), a.trae, hora]);
+  });
+  const h = hoja_(ARCH_HOJA, ENC_ARCH);
+  if (h.getLastRow() > 1) h.getRange(2, 1, h.getLastRow() - 1, ENC_ARCH.length).clearContent();
+  if (indice.length) h.getRange(2, 1, indice.length, ENC_ARCH.length).setValues(indice);
+  return indice.length;
+}
+/** Ejecútela solo si borró uno de los archivos aparte: los vuelve a crear desde cero en la próxima vuelta. */
+function rehacerArchivosNotas() {
+  PropertiesService.getScriptProperties().deleteProperty(ARCH_PROP);
+  return 'Listo: ' + escribirArchivos_() + ' archivos de notas creados de nuevo.';
 }
 function angCerradas_(pa) {
   const h = libro_().getSheetByName(angHoja_(ANG_FV)); if (!h || h.getLastRow() < 2) return [];
